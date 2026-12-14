@@ -12,38 +12,46 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans',sans-serif;-webkit-font-smoothing:antialiased}
 .page{width:787mm;height:1092mm;padding:14mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7mm;overflow:hidden}
-.hero{background:var(--hero-bg);color:var(--hero-ink);padding:10mm 12mm;display:grid;grid-template-columns:minmax(0,1fr) 55mm;gap:4mm 12mm}
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:10mm 12mm;display:flex;flex-direction:column;gap:4mm}
 .hero h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:58pt;line-height:1.18;letter-spacing:.01em}
-.hero .subtitle{font-size:32pt;margin-top:2mm;font-weight:500}
-.hero .meta{display:flex;justify-content:space-between;align-items:baseline;gap:8mm;margin-top:4mm;font-size:18pt}
-.hero .auth{opacity:.92}
-.hero .qr-cap{text-align:right;color:#C9E8D2}
-.hero .verdict{grid-column:1/-1;font-size:26pt;font-weight:600;line-height:1.45}
+.hero .subtitle{font-size:32pt;margin-top:-1mm;font-weight:500}
+.hero .auth{font-size:18pt;opacity:.92;margin-bottom:2mm}
+.hero .verdict{font-size:26pt;font-weight:600;line-height:1.45}
 .tag{display:inline-block;background:#AF352D;color:#FFF;padding:.5mm 4mm;margin-right:3mm}
-.hero .gist{grid-column:1/-1;font-size:21pt;line-height:1.55;padding:4mm 6mm;background:rgba(255,255,255,.08);border-left:2mm solid #87C99A}
+.hero .gist{font-size:21pt;line-height:1.55;padding:4mm 6mm;background:rgba(255,255,255,.08);border-left:2mm solid #87C99A}
 .hero .gist b{font-size:16pt;letter-spacing:.06em;margin-right:3mm;color:#C9E8D2}
-.hero .def{grid-column:1/-1;font-size:19pt;line-height:1.5;opacity:.95}
-.qr-box{grid-row:1;grid-column:2;align-self:start;background:#FFF;padding:4mm;text-align:center;color:var(--ink)}
-.qr-box svg{display:block;width:100%;height:auto}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9mm;min-height:0}
+.hero .def{font-size:19pt;line-height:1.5;opacity:.95}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12mm;min-height:0}
 /* Sections spread to fill each column; the exporter measures slack with this switched off. */
 .col{display:flex;flex-direction:column;justify-content:space-between;gap:6mm;min-height:0}
 .c{border-top:1.6mm solid var(--ink);padding-top:3mm}
 .c.result{border-top-color:var(--accent)}
+.c.cont{border-top:0;padding-top:0}
+.c.cont>h3:first-child{margin-top:0}
 .c.method{border-top-color:var(--positive)}
-.c h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:32pt;line-height:1.25;margin-bottom:2.5mm}
-.c h3{font-size:23pt;line-height:1.35;margin:4mm 0 1.5mm;font-weight:700}
-.c p{font-size:21pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
+.c h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:34pt;line-height:1.25;margin-bottom:2.5mm}
+.c h3{font-size:25pt;line-height:1.35;margin:5mm 0 1.5mm;font-weight:700}
+.c p,.c li{font-size:21pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
 .c p.lead{color:var(--ink);font-weight:500}
-.c p.plain{color:var(--ink);border-left:1.2mm solid var(--positive);padding-left:3.5mm;background:var(--pbg);padding:1.5mm 3mm 1.5mm 3.5mm}
+.c p.plain{color:var(--ink);border-left:1.2mm solid var(--positive);background:var(--pbg);padding:1.5mm 3mm 1.5mm 3.5mm}
 .plain b{margin-right:2mm;color:var(--positive)}
+.c ul.concl{margin-left:8mm}
+.c ul.concl li{color:var(--ink)}
 .note{font-size:15.5pt;line-height:1.45;color:var(--ink-3);margin-top:1.5mm}
-.check{font-size:21pt;line-height:1.5;color:var(--ink);border:.5mm solid var(--positive);padding:2.5mm 4mm;margin-top:2mm}
+.box{border:.5mm solid var(--positive);padding:3mm 4.5mm;margin:3mm 0}
+.box h3{margin-top:0;color:var(--positive)}
+.box p:last-child{margin-bottom:0}
 svg{display:block;width:100%;height:auto}
 /* Noto Sans TC lacks Greek (Δ, δ, τ) and modifier letters (ᵐᵏᵗ); without Noto Sans they fall back to system fonts. */
 svg text{font-family:'Noto Sans TC','Noto Sans',sans-serif}
 figure{margin:2mm 0 1mm}
-table{width:100%;border-collapse:collapse;font-size:17pt;line-height:1.35;font-variant-numeric:tabular-nums;margin:2mm 0}
+figure.w65{width:65%;margin-inline:auto}
+/* Figure beside its reading notes, so a tall chart does not take the full column width. */
+.side{display:grid;grid-template-columns:63% minmax(0,1fr);gap:6mm;align-items:start}
+.side figure{margin:0}
+.side.s65{grid-template-columns:65% minmax(0,1fr)}
+.side p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:16.5pt;line-height:1.35;font-variant-numeric:tabular-nums;margin:2mm 0}
 th,td{padding:1.2mm 1.5mm;border-bottom:.3mm solid var(--grid);vertical-align:top;color:var(--ink-2);text-align:left}
 th{color:var(--ink);font-weight:600;border-bottom:.6mm solid var(--border)}
 caption{text-align:left;font-size:15.5pt;color:var(--ink-3);margin-bottom:1mm;caption-side:bottom;margin-top:1mm}
@@ -54,52 +62,38 @@ caption{text-align:left;font-size:15.5pt;color:var(--ink-3);margin-bottom:1mm;ca
 .fail,.na{font-weight:600;white-space:nowrap}
 .st td:first-child{white-space:nowrap}
 .key-row td{background:var(--bg);color:var(--ink)}
-.lg{display:flex;gap:6mm;font-size:15.5pt;color:var(--ink-2);margin:1.5mm 0}
-.sw{display:inline-block;width:5mm;height:3.5mm;margin-right:1.5mm;background:var(--accent);border:.6mm solid var(--accent)}
-.sw.outline{background:transparent;border-color:var(--neg)}
-.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.2mm 4mm;font-size:16pt;line-height:1.4;color:var(--ink-2)}
+.gloss{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.2mm 4mm;font-size:17pt;line-height:1.4;color:var(--ink-2)}
 .gloss dt{font-weight:600;color:var(--ink)}
-.references{list-style:none;font-size:14pt;line-height:1.4;color:var(--ink-2)}
-.references li{margin:0 0 1.2mm 6mm;text-indent:-6mm}
+.references{list-style:none;columns:2;column-gap:8mm}
+.c .references li{break-inside:avoid;font-size:13pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere}
 footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
-#interpretation .fw td,#interpretation .fw th{white-space:normal}#interpretation .fw td:first-child,#interpretation .fw th:first-child{width:42%}
-#interpretation .fw .grp th{width:auto;background:var(--bg);font-weight:600;border-bottom:.3mm solid var(--grid)}
+#discussion .fw td,#discussion .fw th{white-space:normal}#discussion .fw td:first-child,#discussion .fw th:first-child{width:42%}
+#discussion .fw .grp th{width:auto;background:var(--bg);font-weight:600;border-bottom:.3mm solid var(--grid)}
 </style>
 </head>
 <body><div class="page">
 <header class="hero">
-<div>
 <h1>去偏的 ETF 共同持股與價格共動網路能改善股票報酬的橫斷面排序嗎？</h1>
 <div class="subtitle">臺灣上市半導體與金融保險業的樣本外檢驗</div>
-<div class="meta"><div class="auth">黃晨瑋、鐘珮甄、黃苡晴｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題｜2026</div><div class="qr-cap">完整網頁版（含 GAT、經濟顯著性、文獻回顧與參考文獻）→</div></div>
-</div>
-<div class="qr-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="qr"><path class="qrline" stroke="#1b2a4a" d="M0 0.5h7m1 0h1m5 0h1m1 0h5m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h2m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m1 0h2m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h8m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m5 0h1m1 0h1m1 0h1m1 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m7 0h2m1 0h1m-20 1h1m1 0h2m1 0h3m2 0h4m3 0h2m3 0h1m2 0h1m1 0h2m-27 1h3m2 0h1m2 0h1m5 0h4m1 0h2m1 0h1m3 0h1m-27 1h1m3 0h2m2 0h1m3 0h1m1 0h2m3 0h2m1 0h1m1 0h2m-28 1h3m1 0h2m1 0h3m1 0h3m1 0h2m2 0h1m1 0h2m5 0h1m-29 1h2m2 0h4m1 0h1m5 0h3m1 0h3m1 0h1m1 0h2m-27 1h1m1 0h1m1 0h2m1 0h1m3 0h9m1 0h2m3 0h3m-27 1h1m3 0h2m1 0h2m3 0h1m3 0h2m2 0h1m3 0h3m-28 1h1m2 0h2m4 0h1m2 0h1m2 0h1m6 0h1m3 0h1m-28 1h1m1 0h1m3 0h5m4 0h1m2 0h1m4 0h3m1 0h1m-27 1h1m1 0h2m6 0h3m1 0h1m4 0h2m1 0h1m1 0h3m-28 1h1m1 0h3m1 0h3m3 0h1m2 0h1m1 0h2m1 0h2m1 0h1m2 0h1m-24 1h1m1 0h1m1 0h1m1 0h1m7 0h1m1 0h3m2 0h1m1 0h1m-26 1h1m1 0h1m1 0h2m2 0h1m2 0h2m3 0h1m1 0h8m-19 1h2m2 0h3m1 0h3m1 0h1m3 0h5m-29 1h7m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h4m3 0h1m4 0h1m3 0h2m-26 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m3 0h2m2 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m1 0h2m5 0h2m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m4 0h1m1 0h1m3 0h1m3 0h2m1 0h1m-28 1h7m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1"/></svg></div>
+<div class="auth">黃晨瑋、鐘珮甄、黃苡晴｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題｜2026</div>
 <p class="verdict"><span class="tag">主要發現：未建立增量</span>加入兩種網路後，事前指定的 Ridge 模型排序股票的準確度（ΔIC）在 24 個組合（三種去偏基準 × 兩產業 × 四個預測期距）全部下降，且未顯著勝過隨機亂配的網路；多數組合可排除事後設定的有意義改善。</p>
 <p class="gist"><b>一分鐘版本</b>ETF（指數股票型基金：追蹤某個指數、在交易所買賣的基金）相對大盤多配或少配哪些股票，主要來自各自事先訂好的編製規則。兩檔股票若在多檔 ETF 中一起被多配或少配，就被同一批規則歸為同一類，也會一起承受 ETF 申購贖回帶來的買賣。把此類連結與股價連動建構成網路、加進事前指定的 Ridge 模型後，預測哪些股票之後漲得比較多的排序反而變差；但隨機亂配的網路同樣變差，真實網路並未明顯勝出。</p>
-<p class="def">比較無網路基線 M0（只用個股與市場資訊）與完整模型 M1（M0 再加上兩種網路的特徵）。IC 是每天依預測排出的股票名次與實際報酬名次的 Spearman 秩相關，在評估期取平均；增量排序資訊 ΔIC = IC(M1) − IC(M0)。ΔIC 為事後補充判準（理由見第六節）。事前列出的五項命題（網路能預測半導體報酬、去偏為必要、半導體的網路效果強於金融保險、ETF 重疊越多網路效果越強、產業差異來自價格軌道；第三節表的 P1–P5），依事前規則第二至四項不支持，第五項因前提不成立而不予裁定；第一項另經執行階段的安慰劑（隨機亂配網路後重做的對照）判讀後沒有可用的期距，正式為無法裁定（實質判讀：不支持）。</p>
+<p class="def">依事前規則，研究計畫列出的五項命題（網路能預測半導體報酬、去偏為必要、半導體的網路效果強於金融保險、ETF 重疊越多網路效果越強、產業差異來自價格軌道）中，第二至四項不支持，第五項因前提不成立而不予裁定，第一項正式為無法裁定（第三節表的 P1–P5）；ΔIC 為事後補充判準（理由見第二節）。</p>
 </header>
 
 <main class="cols">
 <div class="col">
-<section class="c" id="question">
-<h2>一、研究問題與去偏方法</h2>
-<p class="lead">本研究檢驗雙軌網路特徵（軌道 A：ETF 去偏共同持股網路；軌道 B：因子殘差價格共動網路）能否在既有個股與市場資訊之外，改善每日個股報酬排序；以半導體為主場域，金融保險業為比較產業（看改善是否因產業而不同）。</p>
-<p><b>排序的定義。</b>每個交易日，在同一產業當天有預測的股票中依預測由高到低排名，再與之後 H 個交易日（從隔日起算）累積報酬的實際名次比較；只看同一天股票之間的相對高低，不看大盤漲跌或報酬幅度。</p>
-<p><b>去偏的目的。</b>市值加權的 ETF 都大量持有台積電等大型股，只看「誰被同一批 ETF 持有」，大型股會和所有股票相連，這只反映規模。去偏是把每檔 ETF 對某股的持股比重減去一個基準比重，差額即相對基準<b>多配或少配</b>的部分。</p>
-<p><b>偏離的來源。</b>來自各 ETF 的編製規則：選股範圍（0050 只含大型股）、選股與加權方式（0056 依預估殖利率）、權重上限。規則事先訂好、一體適用，通常不是針對個別公司當下前景的判斷；樣本自 2025Q2 起另含少數主動式 ETF，是例外。</p>
-<p><b>欲檢驗的關聯。</b>一起被多配或少配的股票，在資金流入或流出這些 ETF 時可能會被一起買賣（共同基金的類似證據見 Anton &amp; Polk, 2014；ETF 資金流見 Brown et al., 2021）。軌道 A 衡量此類配置上的相似，軌道 B 衡量移除共同因子（大盤、規模、價值等多數股票共同承受的報酬來源）後的股價連動。</p>
-<table class="st">
-<thead><tr><th>基準</th><th>減去的基準權重</th><th>保留的成分</th></tr></thead>
-<tbody>
-<tr><td>市場<br/>（主規格）<br/>B − w<sup>mkt</sup></td><td>該股占全體上市股票總市值的比重</td><td>ETF 對產業的配置與產業內的選股，兩者混在一起</td></tr>
-<tr><td>產業<br/>（敏感度）<br/>B − c</td><td>該股占所屬產業總市值的比重</td><td>產業內選股的偏離；各 ETF 投入該產業的總比重不同，這個差異仍在</td></tr>
-<tr><td>配置<br/>（敏感度）<br/>B − a·c</td><td>該 ETF 投入該產業的總比重 a，乘上 c</td><td>最純的產業內選股</td></tr>
-</tbody>
-<caption>產業與配置基準是結果出來後加做的敏感度檢查。兩檔股票的相似度，是它們在各檔 ETF 多配少配方向的一致程度（餘弦：+1 完全同向、−1 完全反向）。</caption>
-</table>
-<h3>2023Q4 示例：去偏基準對股票相似度的影響</h3>
-<p>同樣五檔半導體股、同樣三檔 ETF，只換基準，誰和誰相似就會改變。例如台積電與聯發科，三圖依序為弱正相似、強正相似、負相似。</p>
-<figure><svg aria-labelledby="network-title network-desc" id="network-chart" role="img" viewbox="0 0 660 362">
+<section class="c" id="background">
+<h2>一、研究背景與動機</h2>
+<p class="lead">本研究檢驗雙軌網路特徵（軌道 A：ETF 去偏共同持股網路；軌道 B：移除大盤、規模、價值等共同因子後的價格共動網路）能否在既有個股與市場資訊之外，改善每日個股報酬排序；以半導體為主場域，金融保險業為比較產業（看改善是否因產業而不同）。</p>
+<p>ETF 相對大盤多配或少配哪些股票，主要來自編製規則：選股範圍（0050 只含大型股）、選股與加權方式（0056 依預估殖利率）、權重上限。規則事先訂好、一體適用，通常不是針對個別公司當下前景的判斷（樣本自 2025Q2 起另含少數主動式 ETF）。一起被多配或少配的股票，在資金流入或流出這些 ETF 時可能會被一起買賣（Anton &amp; Polk, 2014; Brown et al., 2021）；若此類連結帶有資訊，加入網路應能改善報酬排序。</p>
+</section>
+
+<section class="c" id="method">
+<h2>二、研究方法</h2>
+<h3>（一）去偏與網路建構</h3>
+<p><b>去偏的目的。</b>只看「誰被同一批 ETF 持有」，台積電等大型股會和所有股票相連，只反映規模。去偏是把每檔 ETF 對某股的持股比重減去一個基準比重，差額即<b>多配或少配</b>的部分。主規格的基準是該股占全體上市股票總市值的比重（市場基準 B − w<sup>mkt</sup>）；事後另以產業基準（B − c：占所屬產業總市值的比重）與配置基準（B − a·c：再乘上該 ETF 投入該產業的總比重 a）做敏感度檢查。兩檔股票的相似度，是它們在各檔 ETF 多配少配方向的一致程度（餘弦：+1 完全同向、−1 完全反向）。</p>
+<div class="side s65"><figure><svg aria-labelledby="network-title network-desc" id="network-chart" role="img" viewbox="0 0 660 362">
 <title id="network-title">同五檔股票、同三檔 ETF，三種去偏基準下的餘弦相似度網路</title>
 <desc id="network-desc">邊依 2023Q4 示例的實際餘弦相似度繪製：實線為餘弦至少 +0.5，虛線為至多 −0.5，線寬隨絕對值增加；絕對值低於 0.5 不繪。主要數值標於各圖下方。</desc>
 <rect fill="var(--bg)" height="300" rx="6" stroke="var(--border)" width="210" x="5" y="5"></rect>
@@ -179,15 +173,11 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <line stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="3" x1="250" x2="280" y1="329" y2="329"></line>
 <text fill="var(--ink-2)" font-size="12" text-anchor="start" x="288" y="333">餘弦 ≤ −0.5；絕對值低於 0.5 不繪</text>
 <text fill="var(--ink-2)" font-size="12" text-anchor="start" x="8" y="355">圖中只畫 |餘弦| ≥ 0.5；預測用的軌道 A 則連餘弦 &gt; τ = 0.05 的正相似鄰居，負相似不連。</text>
-</svg></figure>
-<div class="note"><b>非估計結果。</b>持股取 MOPS 2023Q4；餘弦只以圖中三檔 ETF 為維度，管線使用當季全部 ETF。0050、0053、0056 皆非主動管理。</div>
-</section>
-
-<section class="c" id="design">
-<h2>二、研究設計</h2>
-<p class="lead">以事前指定的 Ridge 迴歸裁定事前命題中以預測為基礎的三項（第三節表的 P1、P2、P5），並以 XGBoost（梯度提升決策樹）提供非線性參照。</p>
-<p class="plain"><b>白話</b>同一套模型做兩次預測，一次不給網路資訊（M0）、一次給（M1），比較誰把股票之後的漲跌高低排得更準。</p>
-<figure><svg aria-label="Research design flowchart: the same model is fit without (M0) and with (M1) the two network tracks, and the two rankings of future returns are compared" role="img" style="width:100%;height:auto;margin:0 0 8px" viewbox="0 0 440 252">
+</svg></figure><div><p><b>2023Q4 示例。</b>同樣五檔半導體股、同樣三檔 ETF，只換基準，誰和誰相似就會改變。例如台積電與聯發科，三圖依序為弱正相似、強正相似、負相似。</p>
+<div class="note"><b>非估計結果。</b>持股取 MOPS 2023Q4；餘弦只以圖中三檔 ETF 為維度，管線使用當季全部 ETF。</div></div></div>
+<p><b>網路特徵。</b>雙軌合計 24 個候選特徵，在看到任何報酬結果之前就已固定，每季再刪除高度重複者（數量見下圖）。軌道 A 每檔股票保留相似度高於 τ = 0.05、最高的至多 K=30 檔作為鄰居，軌道 B 以過去 52 週的因子殘差相關挑選鄰居。</p>
+<h3>（二）研究設計</h3>
+<div class="side s65"><figure><svg aria-label="Research design flowchart: the same model is fit without (M0) and with (M1) the two network tracks, and the two rankings of future returns are compared" role="img" style="width:100%;height:auto;margin:0 0 8px" viewbox="0 0 440 252">
 <defs><marker id="fa" markerheight="5" markerwidth="7" orient="auto" refx="7" refy="2.5"><polygon fill="var(--ink-3)" points="0,0 7,2.5 0,5"></polygon></marker></defs>
 <rect fill="var(--grid)" height="22" rx="4" stroke="var(--border)" stroke-width="1" width="300" x="70" y="2"></rect>
 <text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="220" y="17">資料：ETF 季度持股、個股股價與成交、外資進出、市場指數</text>
@@ -224,18 +214,16 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="220" y="226">期距 H＝5／20／30／60 個交易日；五項命題依事前判準（合併 R² 與 Clark–West 檢定）裁定</text>
 <!-- Timeline annotation -->
 <text fill="var(--ink-3)" font-size="9" text-anchor="middle" x="220" y="247">初始訓練 2012–2017，之後逐季擴張重訓 ｜ 樣本外評估 2018–2025（約 1,948 個交易日）</text>
-</svg></figure>
-<p>雙軌合計 24 個網路候選特徵；軌道 A 每檔股票保留相似度高於 τ = 0.05、最高的至多 K=30 檔作為鄰居（kNN），軌道 B 以過去 52 週的因子殘差相關挑選鄰居。預測 H=5／20／30／60 個交易日的報酬。候選特徵在看到任何報酬結果之前就已固定，每季再刪除高度重複者（數量見上圖）。</p>
-<p>初始訓練期 2012Q4–2017Q4，之後逐季擴張重訓；評估期 2018Q1–2025Q4。半導體業評估期平均 36.4 檔、金融保險業約 22–26 檔。每天只排約 22–36 檔股票，排序指標的雜訊大。</p>
+</svg></figure><div><p>同一種模型做兩次預測：M0 不含網路特徵，M1 再加上雙軌網路特徵。以事前指定的 Ridge 迴歸裁定事前命題中以預測為基礎的三項（第三節表的 P1、P2、P5），並以 XGBoost（梯度提升決策樹；Chen &amp; Guestrin, 2016）提供非線性參照。預測 H=5／20／30／60 個交易日的報酬；初始訓練期 2012Q4–2017Q4，之後逐季擴張重訓；評估期 2018Q1–2025Q4。每天只排約 22–36 檔股票，排序指標的雜訊大。</p></div></div>
+<h3>（三）評估指標</h3>
+<p>每個交易日，把同一產業股票的預測名次與之後 H 個交易日（從隔日起算）累積報酬的實際名次比較，只看同一天股票之間的相對高低。IC 是兩種名次的 Spearman 秩相關，在評估期取平均；增量排序資訊 ΔIC = IC(M1) − IC(M0)，大於 0 才表示網路帶來額外的排序資訊。事前判準為合併 R²（M1 相對 M0 減少的預測誤差平方比例）與 Clark–West 檢定（Clark &amp; West, 2007）；因合併 R² 可在選股未改善時上升（見第四節），另以只看名次的 ΔIC 為事後補充判準，不取代正式裁定。</p>
 </section>
-</div>
 
-<div class="col">
 <section class="c result" id="results">
-<h2>三、主要結果與命題裁定</h2>
+<h2>三、研究結果</h2>
+<h3>（一）增量排序資訊</h3>
 <p class="lead">Ridge 的雙軌 ΔIC 在三種基準下皆八個組合全負，未建立增量排序資訊。</p>
-<p class="plain"><b>白話</b>加入網路後，Ridge 在 24 種組合的排序準確度全部下降；把股票與網路的對應隨機打亂再加入也同樣下降，真實網路沒有明顯勝過亂配。</p>
-<p><b>判讀方式。</b>每個數值是 M1 與 M0 平均 IC 的差，負值代表加入網路後排序較差；24 個組合＝三種基準 × 兩產業 × 四期距。以市場基準為例，相對 M0 的 IC，半導體少了 26%–74% 的排序能力，金融保險少了 8%–14%。</p>
+<p><b>判讀方式。</b>每格為 M1 與 M0 平均 IC 的差，負值代表加入網路後排序較差；以市場基準為例，半導體少了 M0 排序能力的 26%–74%，金融保險少了 8%–14%。</p>
 <table class="nt" id="delta-table">
 <thead>
 <tr><th scope="col">產業 × 期距</th><th scope="col">M0 的 IC<br/>（各基準相同）</th><th scope="col">市場 B − w<sup>mkt</sup></th><th scope="col">產業 B − c</th><th scope="col">配置 B − a·c</th></tr>
@@ -254,8 +242,13 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <tr class="key-row"><td>排名 p：亂配網路不輸真實網路的比例（無條件排列）</td><td></td><td>0.08</td><td>0.54</td><td>0.42</td></tr>
 </tbody>
 </table>
-<div class="note">單尾 p 接近 1，表示資料幾乎不支持「網路有幫助」（Newey–West 標準誤，落後期 H−1）。末列亂配：讓每檔股票換用同產業、同季另一檔股票的整組網路特徵，重抽 99 次；排名 p 見名詞解釋。亂配網路的 ΔIC 中位數也是負的，所以「全部為負」不足以判定網路無用；關鍵是真實網路未顯著勝過亂配。</div>
-<h3>命題裁定（P1–P5）</h3>
+<div class="note">單尾 p 接近 1，表示資料幾乎不支持「網路有幫助」（Newey–West 標準誤，落後期 H−1；Newey &amp; West, 1987）。末列亂配：讓每檔股票換用同產業、同季另一檔股票的整組網路特徵，重抽 99 次。亂配網路的 ΔIC 中位數也是負的，所以「全部為負」不足以判定網路無用；關鍵是真實網路未顯著勝過亂配。</div>
+</section>
+</div>
+
+<div class="col">
+<section class="c result cont" id="results-cont">
+<h3>（二）命題裁定（P1–P5）</h3>
 <table class="st">
 <thead><tr><th>命題</th><th>裁定</th><th>依據</th></tr></thead>
 <tbody>
@@ -266,15 +259,10 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <tr><td>P5<br/>差異來自價格軌道</td><td class="na">不予裁定</td><td>以 P3 成立為前提。</td></tr>
 </tbody>
 </table>
-</section>
-
-<section class="c result" id="equivalence">
-<h2>四、等效界限與檢定力</h2>
+<h3>（三）等效界限與檢定力</h3>
 <p class="plain"><b>白話</b>「沒有顯著」只表示沒看到效果；資料能否排除「排序明顯變好」？</p>
-<p class="lead">多數組合可排除達到有意義幅度的改善：Bonferroni 校正（每種基準八個組合為一族）後，ΔIC 單尾上界低於依主動管理基本定律推得之事後界限 δ<sub>H</sub>（Grinold, 1989）者，Hansen–Hodrick 下為 18/24、Newey–West（圖中所用）下為 23/24；前者未能排除三種基準的半導體 H=60 與市場基準的金融保險 H=20／30／60。未校正時 24 個組合皆可排除；固定 0.01 界限下，兩者依序為 16/24 與 18/24。</p>
-<h3>ΔIC 單尾上界與等效界限</h3>
-<p><b>判讀方式。</b>線段右端是 95% 信心下仍允許的最大改善；落在紅線左側即排除「改善達到紅線」。δ<sub>H</sub> 是每期排約 30 檔、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC：δ<sub>H</sub> = 0.25／√(30·252／H)，H=5／20／30／60 依序為 0.0064／0.0129／0.0157／0.0223。</p>
-<figure><svg aria-labelledby="eq-title eq-desc" id="equivalence-chart" role="img" viewbox="0 0 660 544">
+<p class="lead">多數組合可排除達到有意義幅度的改善：Bonferroni 校正（每種基準八個組合為一族）後，ΔIC 單尾上界低於依主動管理基本定律推得之事後界限 δ<sub>H</sub>（Grinold, 1989）者，Hansen–Hodrick 標準誤下為 18/24、Newey–West（圖中所用）下為 23/24。</p>
+<div class="side"><figure><svg aria-labelledby="eq-title eq-desc" id="equivalence-chart" role="img" viewbox="0 0 660 544">
 <title id="eq-title">Ridge 雙軌 ΔIC 的單尾上界與事後等效界限（24 個組合）</title>
 <desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到未校正單尾 95% 上界，虛線再延伸到 Bonferroni-8 上界；紅色短豎線為該期距的基本定律界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>
 <circle cx="14" cy="12" fill="var(--accent)" r="3.5"></circle><text fill="var(--ink-2)" font-size="12" x="24" y="16">ΔIC 點估計</text>
@@ -415,120 +403,57 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <line data-baseline="allocation" data-horizon="60" data-industry="金融保險業" data-ub-bonf8="0.0009498512360608391" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="416.118" x2="489.496" y1="488" y2="488"></line>
 <line data-baseline="allocation" data-horizon="60" data-industry="金融保險業" data-ub-unadj="-0.012758264781641413" stroke="var(--accent)" stroke-width="2" x1="274.596" x2="416.118" y1="488" y2="488"></line>
 <circle data-baseline="allocation" data-horizon="60" data-industry="金融保險業" cx="274.596" cy="488" data-value="-0.0391964373874911" fill="var(--accent)" r="3.5"></circle>
-</svg></figure>
-<p><b>半合成檢定力。</b>注入強度已知的人造訊號、重訓 4,800 次：H=5 時平均 ΔIC 約 +0.014 即有 97% 以上判定顯著改善，H=20 時 +0.017 只有 20%；長期距的顯著性檢定幾乎沒有檢定力，只能依賴界限。達到界限的注入（皆在 H=5／20）未被錯誤排除，長期距則未經檢查。</p>
+</svg></figure><div><p>Hansen–Hodrick 下未能排除的是三種基準的半導體 H=60 與市場基準的金融保險 H=20／30／60。</p>
+<p><b>判讀方式。</b>線段右端是 95% 信心下仍允許的最大改善；落在紅線左側即排除「改善達到紅線」。δ<sub>H</sub> 是每期排約 30 檔、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC：δ<sub>H</sub> = 0.25／√(30·252／H)。</p>
+<p><b>半合成檢定力。</b>注入強度已知的人造訊號、重訓 4,800 次：H=5 時平均 ΔIC 約 +0.014 即有 97% 以上判定顯著改善，H=20 時 +0.017 只有 20%；長期距的顯著性檢定幾乎沒有檢定力，只能依賴界限。達到界限的注入（皆在 H=5／20）未被錯誤排除，長期距則未經檢查。</p></div></div>
+<h3>（四）安慰劑與穩健性</h3>
+<p>亂配再限同規模三分位時，24 個組合的 Ridge ΔIC 排名 p 最小為 0.09（無條件 0.08）。只保留單一軌道、十一個事後設計變體，或只保留每季都有預測的股票，Ridge 皆未建立增量；唯一為正的是只用 ETF 軌道時市場基準的金融保險四個組合（+0.0016 至 +0.0039，單尾 p=0.26–0.43），皆不顯著。最保守成本下 H=20，淨夏普為正的多空組合（共 16 個）M1 為 0 個、M0 為 1 個。</p>
 </section>
+
+<section class="c" id="discussion">
+<h2>四、討論與研究限制</h2>
+<p class="lead">結論限於已測市場、樣本、模型與訓練協定；現有診斷不足以判定是哪一種機制使預期效果未出現。</p>
+<div class="box">
+<h3>方法論觀察：合併 R² 可在選股未改善時上升</h3>
+<p>市場基準下合併 R² 為正的 18 個組合皆屬三種樹模型（含 XGBoost），其中 13 個組合的增益，只需把 M0 預測縮放到 M1 的離散度、名次不變，即可完整重現（或超過）。合併 R² 混合擇時與選股的誤差且對預測離散度敏感，為平方損失的一般性質（Campbell &amp; Thompson, 2008; Gu et al., 2020）；上述縮放為事後診斷，非因果歸因。</p>
+<p><b>可移植的檢查程序：</b>對預測施加一個不增加排序資訊的尺度改動，觀察指標是否反應。</p>
 </div>
-
-<div class="col">
-<section class="c" id="placebo">
-<h2>五、排列安慰劑與穩健性檢驗</h2>
-<p class="lead">排列安慰劑、單軌比較、設計變體與固定母體四類檢驗下，Ridge 皆未建立增量。條件排列（第三節的亂配再限同規模三分位）下，24 個組合的 Ridge ΔIC 排名 p 最小為 0.09（無條件 0.08）。</p>
-<p class="plain"><b>白話</b>隨機打亂股票與網路的對應 99 次，Ridge 下真實網路無明確優勢。</p>
-<p>主規格下，Ridge 只保留 ETF 軌道時，市場基準的金融保險四個組合 ΔIC 為 +0.0016 至 +0.0039（單尾 p=0.26–0.43），皆不顯著；Ridge 其餘單軌組合皆負。這是事後單軌比較，不能解讀為 ETF 網路在金融保險業有效。</p>
-<p>十一個事後設計變體（當日排序或去均值標籤、延伸懲罰網格、只取多配、依 ETF 規模加權等）下，Ridge 的雙軌 ΔIC 全為負；連同單軌版本與 XGBoost，無一組合的單尾 p &lt; 0.05。另一組 23 個設定（K、τ、估計窗口等）的 Ridge 184 個組合中 5 個為正，與亂配 14/792 相近。只保留每季都有預測的股票（半導體 18 檔、金融保險 17 檔），24 個組合 ΔIC 亦全為負。</p>
-<p><b>經濟顯著性。</b>最保守成本下 H=20，淨夏普為正的多空組合（兩產業 × 四種模型 × 三／五分位，共 16 個）M1 為 0 個、M0 為 1 個；差異未經檢定。</p>
-</section>
-
-<section class="c method" id="method">
-<h2>六、方法論觀察</h2>
-<p class="lead">合併 R² 可在選股未改善時上升：市場基準下合併 R² 為正的 18 個組合皆屬三種樹模型（含 XGBoost），其中 13 個組合的增益，只需把 M0 預測縮放到 M1 的離散度、名次不變，即可完整重現（或超過）。</p>
-<p class="plain"><b>白話</b>只把預測等比例縮小、不改任何排序，合併 R² 就可能變好。所以我們改看排序，並檢查合併 R² 的增益是否只來自尺度。</p>
-<h3>XGBoost 合併 R² 與選股 R² 的比較</h3>
-<div class="lg"><span><span class="sw"></span>合併 R²</span><span><span class="sw outline"></span>選股 R²（同一天股票之間的相對高低）</span></div>
-<figure><svg aria-label="XGBoost 主規格 M1 對 M0 的增量 R 平方。藍色實心為合併 R²，紅色空心為選股 R²；共用線性尺度，百分比。" id="decomposition-chart" role="img" viewbox="0 0 660 340">
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="18">合併 R²</text>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="18">選股 R²</text>
-<line stroke="var(--ink-3)" stroke-dasharray="3 4" stroke-opacity=".45" x1="187.5" x2="187.5" y1="30" y2="302"></line>
-<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="187.5" y="328">-1.5%</text>
-<line stroke="var(--ink-3)" stroke-dasharray="3 4" stroke-opacity=".45" x1="235" x2="235" y1="30" y2="302"></line>
-<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="235" y="328">-1%</text>
-<line stroke="var(--ink-3)" stroke-dasharray="3 4" stroke-opacity=".45" x1="282.5" x2="282.5" y1="30" y2="302"></line>
-<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="282.5" y="328">-0.5%</text>
-<line stroke="var(--ink-3)" stroke-dasharray="3 4" stroke-opacity=".45" x1="330" x2="330" y1="30" y2="302"></line>
-<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="330" y="328">0%</text>
-<line stroke="var(--ink-3)" stroke-dasharray="3 4" stroke-opacity=".45" x1="377.5" x2="377.5" y1="30" y2="302"></line>
-<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="377.5" y="328">0.5%</text>
-<line stroke="var(--ink-3)" stroke-dasharray="3 4" stroke-opacity=".45" x1="425" x2="425" y1="30" y2="302"></line>
-<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="425" y="328">1%</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="end" x="140" y="52">半導體 5日</text>
-<rect data-horizon="5" data-industry="半導體業" data-metric="r2_pooled" data-value="0.001293350323706921" fill="var(--accent)" height="8" stroke="var(--accent)" stroke-width="1.5" width="12.286828" x="330.000000" y="38"></rect>
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="52">+0.13%</text>
-<rect data-horizon="5" data-industry="半導體業" data-metric="r2_cross_sectional" data-value="-0.0005504447753252872" fill="none" height="8" stroke="var(--neg)" stroke-width="1.5" width="5.229225" x="324.770775" y="49"></rect>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="52">−0.06%</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="end" x="140" y="84">半導體 20日</text>
-<rect data-horizon="20" data-industry="半導體業" data-metric="r2_pooled" data-value="0.0032957771961501514" fill="var(--accent)" height="8" stroke="var(--accent)" stroke-width="1.5" width="31.309883" x="330.000000" y="70"></rect>
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="84">+0.33%</text>
-<rect data-horizon="20" data-industry="半導體業" data-metric="r2_cross_sectional" data-value="-0.0036890367965312088" fill="none" height="8" stroke="var(--neg)" stroke-width="1.5" width="35.045850" x="294.954150" y="81"></rect>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="84">−0.37%</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="end" x="140" y="116">半導體 30日</text>
-<rect data-horizon="30" data-industry="半導體業" data-metric="r2_pooled" data-value="0.000598801825401285" fill="var(--accent)" height="8" stroke="var(--accent)" stroke-width="1.5" width="5.688617" x="330.000000" y="102"></rect>
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="116">+0.06%</text>
-<rect data-horizon="30" data-industry="半導體業" data-metric="r2_cross_sectional" data-value="-0.008951435881657588" fill="none" height="8" stroke="var(--neg)" stroke-width="1.5" width="85.038641" x="244.961359" y="113"></rect>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="116">−0.90%</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="end" x="140" y="148">半導體 60日</text>
-<rect data-horizon="60" data-industry="半導體業" data-metric="r2_pooled" data-value="-0.0037211481713090855" fill="var(--accent)" height="8" stroke="var(--accent)" stroke-width="1.5" width="35.350908" x="294.649092" y="134"></rect>
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="148">−0.37%</text>
-<rect data-horizon="60" data-industry="半導體業" data-metric="r2_cross_sectional" data-value="-0.007769137651232105" fill="none" height="8" stroke="var(--neg)" stroke-width="1.5" width="73.806808" x="256.193192" y="145"></rect>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="148">−0.78%</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="end" x="140" y="180">金融保險 5日</text>
-<rect data-horizon="5" data-industry="金融保險業" data-metric="r2_pooled" data-value="-0.0004951637455283819" fill="var(--accent)" height="8" stroke="var(--accent)" stroke-width="1.5" width="4.704056" x="325.295944" y="166"></rect>
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="180">−0.05%</text>
-<rect data-horizon="5" data-industry="金融保險業" data-metric="r2_cross_sectional" data-value="0.00042612448367496114" fill="none" height="8" stroke="var(--neg)" stroke-width="1.5" width="4.048183" x="330.000000" y="177"></rect>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="180">+0.04%</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="end" x="140" y="212">金融保險 20日</text>
-<rect data-horizon="20" data-industry="金融保險業" data-metric="r2_pooled" data-value="0.00775465202593828" fill="var(--accent)" height="8" stroke="var(--accent)" stroke-width="1.5" width="73.669194" x="330.000000" y="198"></rect>
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="212">+0.78%</text>
-<rect data-horizon="20" data-industry="金融保險業" data-metric="r2_cross_sectional" data-value="-0.011520088332066969" fill="none" height="8" stroke="var(--neg)" stroke-width="1.5" width="109.440839" x="220.559161" y="209"></rect>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="212">−1.15%</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="end" x="140" y="244">金融保險 30日</text>
-<rect data-horizon="30" data-industry="金融保險業" data-metric="r2_pooled" data-value="0.0016302307411641959" fill="var(--accent)" height="8" stroke="var(--accent)" stroke-width="1.5" width="15.487192" x="330.000000" y="230"></rect>
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="244">+0.16%</text>
-<rect data-horizon="30" data-industry="金融保險業" data-metric="r2_cross_sectional" data-value="-0.0158243494009338" fill="none" height="8" stroke="var(--neg)" stroke-width="1.5" width="150.331319" x="179.668681" y="241"></rect>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="244">−1.58%</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="end" x="140" y="276">金融保險 60日</text>
-<rect data-horizon="60" data-industry="金融保險業" data-metric="r2_pooled" data-value="0.007038037809673048" fill="var(--accent)" height="8" stroke="var(--accent)" stroke-width="1.5" width="66.861359" x="330.000000" y="262"></rect>
-<text fill="var(--accent)" font-size="12" text-anchor="end" x="527" y="276">+0.70%</text>
-<rect data-horizon="60" data-industry="金融保險業" data-metric="r2_cross_sectional" data-value="0.0007857690111383597" fill="none" height="8" stroke="var(--neg)" stroke-width="1.5" width="7.464806" x="330.000000" y="273"></rect>
-<text fill="var(--neg)" font-size="12" text-anchor="end" x="650" y="276">+0.08%</text>
-</svg></figure>
-<div class="note">XGBoost 主規格，M1 對 M0；補充模型，不是裁定依據。合併 R² = 1 − MSE(M1)／MSE(M0)（MSE：預測誤差平方的平均），選股 R² 用同一公式，但先把每天的平均報酬與平均預測都扣掉，只比較股票之間的相對誤差；兩者都看誤差大小，IC 只看名次。Ridge 八個組合的合併 R² 與選股 R² 都是負的。</div>
-<p>合併 R² 把預測整體漲跌（擇時）與股票之間相對高低（選股）的誤差混在一起，且對預測離散度敏感，此為平方損失的一般性質（Campbell &amp; Thompson, 2008; Gu et al., 2020）；上述縮放為事後診斷，非因果歸因。</p>
-<p class="check"><b>可移植的檢查程序：</b>對預測施加一個不增加排序資訊的尺度改動，觀察指標是否反應。</p>
-</section>
-
-<section class="c" id="interpretation">
-<h2>七、結果解讀、研究限制與未來研究</h2>
-<p class="lead">已測設計下未建立增量；多數組合中，達到事後設定之有意義幅度的改善可被排除（第四節）。結論限於已測市場、樣本、模型與訓練協定，現有診斷不足以判定是哪一種機制使預期效果未出現。</p>
+<p><b>可能原因與未來研究（僅探討，未經檢驗）。</b>效果可能不存在或微弱：連結只反映編製規則；資訊在持股揭露時已反映於價格（Jiang et al., 2014）；資金壓力與資訊擴散互相抵銷；被既有動量控制吸收。也可能存在但本設計無法偵測：橫斷面小，且訓練目標（平方誤差）與評估目標（排序）不一致。可依編製規則重建「規則應有的權重」以分離規則成分、引入 ETF 申購贖回資金流，或在橫斷面大一至兩個數量級的市場以排序目標重做。</p>
 <p><b>研究限制。</b>市場相對權重仍混合編製規則與追蹤差距；產業分類回填與持股、市值的時點差異限制辨識；雙軌結果不能單獨歸因於任一軌道；ΔIC 與等效界限皆為事後判準。</p>
-<table class="st fw">
-<thead><tr><th>可能原因（僅探討，未經檢驗）</th><th>未來研究可如何檢驗</th></tr></thead>
-<tbody>
-<tr class="grp"><th colspan="2">實質面：效果可能不存在或微弱</th></tr>
-<tr><td>連結只反映編製規則、不帶資訊</td><td>依公開編製規則重建「規則應有的權重」，將偏離拆成規則與其餘部分分別檢驗</td></tr>
-<tr><td>資訊在持股揭露時已反映於價格（Jiang et al., 2014）</td><td>改用更即時的持股來源或不同落後期，看增量是否隨落後縮短而出現</td></tr>
-<tr><td>資金壓力反轉與資訊擴散兩條通道互相抵銷</td><td>引入 ETF 申購贖回資金流，分開建構「資金流壓力」與「基本面連結」特徵</td></tr>
-<tr><td>被既有動量控制吸收</td><td>以不含動量的較弱基線重做 M1 對 M0</td></tr>
-<tr class="grp"><th colspan="2">方法面：效果可能存在，但本設計無法偵測</th></tr>
-<tr><td>橫斷面小，且訓練目標（平方誤差）與評估目標（排序）不一致</td><td>在橫斷面大一至兩個數量級的市場，以事前一致的排序目標與更高容量模型重做</td></tr>
-<tr><td>連結定義不對，或效果只在特定時期存在</td><td>事前定義多種連結並校正多重比較；固定成分股分期重做；只預先指定少數核心特徵，以新資料檢驗</td></tr>
-</tbody>
-</table>
-<div class="note">整理自論文第 11 章、§12.2、§13.4、§13.5 與網頁版第十一節；檢驗方向皆未經本研究執行。</div>
+</section>
+
+<section class="c" id="conclusion">
+<h2>五、結論</h2>
+<ul class="concl">
+<li>在已測的樣本、模型與訓練協定下，加入去偏 ETF 共同持股與價格共動網路未建立增量排序資訊，也未顯著勝過隨機亂配的網路；多數組合可排除事後設定之有意義幅度的改善。</li>
+<li>評估預測增量時，合併 R² 可能只反映預測尺度；應同時檢查排序指標。</li>
+</ul>
 </section>
 
 <section class="c" id="glossary">
-<h2 style="font-size:22pt">名詞解釋</h2>
+<h2 style="font-size:24pt">名詞解釋</h2>
 <dl class="gloss">
-<dt>IC／ΔIC</dt><dd>預測排出的股票名次與之後實際報酬名次的秩相關，在評估期取平均；ΔIC = IC(M1) − IC(M0)，大於 0 才表示網路帶來額外的排序資訊。</dd>
 <dt>單尾 p</dt><dd>假設網路沒有作用，仍觀察到至少同樣好結果的機率；只檢驗「變好」的方向。</dd>
 <dt>排名 p</dt><dd>（不輸真實網路的亂配次數 + 1）／（99 + 1）；越接近 0，真實網路越突出。</dd>
 <dt>無法裁定</dt><dd>事前條款與執行階段的安慰劑排除後無可用期距；「不予裁定」指前提命題不成立。</dd>
-<dt>等效界限</dt><dd>選定一個「有意義的改善」幅度，看資料能否排除達到該幅度的改善。</dd>
 <dt>基準與基線</dt><dd>「基準」只指去偏時減去的持股基準（市場／產業／配置）；「基線」指預測的比較模型 M0，它不含網路，不受去偏影響。</dd>
 </dl>
 </section>
 
+<section class="c" id="references">
+<h2 style="font-size:24pt">參考文獻</h2>
+<ul class="references">
+<li>Anton, M., &amp; Polk, C. (2014). Connected stocks. <em>Journal of Finance</em>, <em>69</em>(3), 1099–1127.</li>
+<li>Brown, D. C., Davies, S. W., &amp; Ringgenberg, M. C. (2021). ETF arbitrage, non-fundamental demand, and return predictability. <em>Review of Finance</em>, <em>25</em>(4), 937–972.</li>
+<li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting excess stock returns out of sample: Can anything beat the historical average? <em>Review of Financial Studies</em>, <em>21</em>(4), 1509–1531.</li>
+<li>Chen, T., &amp; Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em> (pp. 785–794).</li>
+<li>Clark, T. E., &amp; West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. <em>Journal of Econometrics</em>, <em>138</em>(1), 291–311.</li>
+<li>Grinold, R. C. (1989). The fundamental law of active management. <em>Journal of Portfolio Management</em>, <em>15</em>(3), 30–37.</li>
+<li>Gu, S., Kelly, B., &amp; Xiu, D. (2020). Empirical asset pricing via machine learning. <em>Review of Financial Studies</em>, <em>33</em>(5), 2223–2273.</li>
+<li>Jiang, H., Verbeek, M., &amp; Wang, Y. (2014). Information content when mutual funds deviate from benchmarks. <em>Management Science</em>, <em>60</em>(8), 2038–2053.</li>
+<li>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica</em>, <em>55</em>(3), 703–708.</li>
+</ul>
+</section>
 </div>
 </main>
 

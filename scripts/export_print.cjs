@@ -58,8 +58,8 @@ const FLOOR_PT = { body: 18, table: 14, note: 12, figure: 11 };
       }).map(e => e.tagName + ':' + e.textContent.trim().slice(0, 30));
       return {
         fonts, cols, pageOverflow, svgCount: svgs.length, clipped, escapes: escapes.slice(0, 10),
-        // Header prose (verdict, gist, definitions, author and QR lines) is read at the same distance as the columns.
-        min_pt: { body: pt(minOf('.c p, .hero p, .hero .meta > div')), table: pt(minOf('.c td, .c th')), note: pt(minOf('.note, caption')), figure: pt(figureMin) },
+        // Header prose (verdict, gist, definitions, author line) is read at the same distance as the columns.
+        min_pt: { body: pt(minOf('.c p, .c ul.concl li, .hero p, .hero .auth')), table: pt(minOf('.c td, .c th')), note: pt(minOf('.note, caption, .references li, .gloss')), figure: pt(figureMin) },
       };
     }, { MM });
     report.layout = m;
@@ -67,7 +67,7 @@ const FLOOR_PT = { body: 18, table: 14, note: 12, figure: 11 };
     for (const [f, ok] of m.fonts) assert(ok, `font not loaded: ${f}`);
     assert.equal(m.pageOverflow, 0, 'page content overflows');
     for (const c of m.cols) assert(c.slack_mm >= 0, `column ${c.col} overflows by ${-c.slack_mm} mm`);
-    assert.equal(m.svgCount, 4, 'expected 4 figures in the poster body');
+    assert.equal(m.svgCount, 3, 'expected 3 figures in the poster body (network example, design, equivalence)');
     assert.deepEqual(m.clipped, [], 'clipped SVG labels');
     assert.deepEqual(m.escapes, [], 'elements wider than their column');
     for (const k of Object.keys(FLOOR_PT)) assert(m.min_pt[k] >= FLOOR_PT[k], `${k} text ${m.min_pt[k]} pt < ${FLOOR_PT[k]} pt`);

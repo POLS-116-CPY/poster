@@ -572,6 +572,78 @@ for lit in ['1/4、四基線 0/4', '第 10 百分位', '六種注入強度 × 10
     assert lit in visible, lit
 checks.append({'label': 'reader definitions', 'value': 'gates 1/4 0/4; inclusion 60 days, 10th pct; injection 8 × 6 × 100 = 4,800; costs 0.1425% 0.3% 30 bp (s14_economic.py)'})
 
+# ---- Print edition: the only published output from 2026-12; its numbers and references are checked here ----
+pdoc = BeautifulSoup((poster / 'print' / 'zenkai.html').read_text(encoding='utf-8'), 'html.parser')
+# Figures and the ΔIC table are copied from index.html, whose copies were verified above; prove the copies are verbatim.
+for sel in ['#network-chart', '#delta-table', '#equivalence-chart', 'svg[aria-label^="Research design flowchart"]']:
+    assert pdoc.select_one(sel) is not None and str(pdoc.select_one(sel)) == str(soup.select_one(sel)), sel
+    pdoc.select_one(sel).decompose()
+plist = [li.get_text(' ', strip=True) for li in pdoc.select('.references li')]
+for li in pdoc.select('.references'):
+    li.decompose()
+for s in pdoc(['style', 'title']):
+    s.decompose()
+ptext = pdoc.get_text(' ', strip=True)
+# Print-only figures quoted from the paper (they appear in index.html but were never checked there).
+p3 = re.search(r'交互作用 F 檢定四期距 \$p\$ 為 ([\d.]+)/([\d.]+)/([\d.]+)/([\d.]+)', paper).groups()
+eq('P3 interaction p range (paper §12)', f'{min(map(float, p3)):.2f}–{max(map(float, p3)):.2f}', '0.17–0.75')
+for label, lit in [('training period (paper ch. 5)', '| 訓練 | 2012Q4 -- 2017Q4 |'), ('evaluation period (paper ch. 5)', '| 樣本外評估 | 2018Q1 -- 2025Q4 |'),
+                   ('track B window (paper ch. 5)', '再以滾動 52 週窗口計算配對相關'), ('track A kNN (paper ch. 5)', '選取相似度超過 $\\tau=0.05$ 的前 $K=30$ 個鄰居'),
+                   ('network features (paper ch. 3)', 'M1 的 24 個網路特徵')]:
+    assert lit in paper, lit
+    checks.append({'label': label, 'value': lit})
+assert eqj['delta_fl_formula'] == '0.25 / sqrt(N*252/H), N=30'
+checks.append({'label': 'δ_H formula', 'value': '0.25 / sqrt(30*252/H)'})
+checks.append({'label': 'HH not excluded', 'value': 'semiconductor H=60 in all benchmarks; market financial H=20/30/60'})
+# Each number in the print prose sits in a phrase bound to the checks that verified it: changing a number in
+# print breaks the phrase, and changing a phrase here requires every bound check's value inside it.
+PRINT_CLAIMS = [
+    ('以市場基準為例，半導體少了 M0 排序能力的 26%–74%，金融保險少了 8%–14%', ['ranking ability lost/半導體業', 'ranking ability lost/金融保險業']),
+    ('產業 × 網路特徵交互作用 p=0.17–0.75', ['P3 interaction p range (paper §12)']),
+    ('實際 22.4%–60.4%），校準後排名 p 為 0.45–0.85', ['P4 over-rejection', 'P4 rank p']),
+    ('Hansen–Hodrick 標準誤下為 18/24、Newey–West（圖中所用）下為 23/24', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
+    ('Hansen–Hodrick 下未能排除的是三種基準的半導體 H=60 與市場基準的金融保險 H=20／30／60', ['HH not excluded']),
+    ('每期排約 30 檔、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC：δH = 0.25／√(30·252／H)', ['δ_H formula']),
+    ('重訓 4,800 次：H=5 時平均 ΔIC 約 +0.014 即有 97% 以上判定顯著改善，H=20 時 +0.017 只有 20%', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
+    ('24 個組合的 Ridge ΔIC 排名 p 最小為 0.09（無條件 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
+    ('（+0.0016 至 +0.0039，單尾 p=0.26–0.43）', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
+    ('最保守成本下 H=20，淨夏普為正的多空組合（共 16 個）M1 為 0 個、M0 為 1 個', ['H20 positive/M1', 'H20 positive/M0']),
+    ('市場基準下合併 R² 為正的 18 個組合皆屬三種樹模型（含 XGBoost），其中 13 個組合', ['positive pooled cells', 'matching >= 100% cells']),
+    ('初始訓練期 2012Q4–2017Q4', ['training period (paper ch. 5)']),
+    ('評估期 2018Q1–2025Q4', ['evaluation period (paper ch. 5)']),
+    ('每天只排約 22–36 檔股票', ['cross-section size']),
+    ('雙軌合計 24 個候選特徵', ['network features (paper ch. 3)']),
+    ('軌道 A 每檔股票保留相似度高於 τ = 0.05、最高的至多 K=30 檔作為鄰居，軌道 B 以過去 52 週', ['track A kNN (paper ch. 5)', 'track B window (paper ch. 5)']),
+]
+structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '99', '95', '0050', '0056', '2023', '2025', '2026', '116'}
+numtok = lambda s: {x.replace(',', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s)}
+by_label = {}
+for c in checks:
+    by_label.setdefault(c['label'], []).append(str(c['value']))
+residual = norm(ptext)
+for phrase, labels in PRINT_CLAIMS:
+    assert norm(phrase) in residual, f'print claim missing or changed: {phrase}'
+    allowed = set().union(*(numtok(v) for label in labels for v in by_label[label]))
+    for label in labels:
+        assert any(numtok(v) & numtok(phrase) for v in by_label[label]), f'{label} not reflected in: {phrase}'
+    assert numtok(phrase) - structural_print <= allowed, f'unverified numbers {sorted(numtok(phrase) - structural_print - allowed)} in: {phrase}'
+    residual = residual.replace(norm(phrase), ' ')
+# What is left may hold only structural numbers: horizons, the 24 = 3 × 2 × 4 combinations, 99 draws, 95%,
+# proposition and quarter labels, ETF codes, the cohort, and the years of works in the reference list.
+cited_years = {re.search(r'\((\d{4})\)', t).group(1) for t in plist}
+untraced = sorted(numtok(residual) - structural_print - cited_years)
+assert not untraced, f'untraced numbers in print: {untraced}'
+checks.append({'label': 'print number audit', 'value': f'{len(PRINT_CLAIMS)} claim phrases bound to their checks; the rest structural'})
+# References: each entry is the paper's APA line without its DOI; the list and the in-text citations match exactly.
+for text in plist:
+    line = next(l.replace('*', '') for l in paper.splitlines() if l.startswith(text.split(' (')[0]))
+    eq('print APA reference', text, re.sub(r' https://doi\.org/\S+$', '', line))
+listed = {(re.match(r'([^,]+),', t).group(1), re.search(r'\((\d{4})\)', t).group(1)) for t in plist}
+cited = {(m.group(1), m.group(2)) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
+eq('print citations match the reference list', sorted(cited), sorted(listed))
+for leak in ['/Users/', 'file://', 'data/tej', 'data/pipeline', '.venv', 'scratchpad', '網頁版']:
+    assert leak not in str(pdoc), leak
+
 research_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
 manifest = {'research_commit': research_sha, 'scope':'Aggregate export consistency; no model rerun, raw TEJ access, or provenance certification',
             'source_sha256_lf':sources, 'check_count':len(checks), 'checks':checks}
