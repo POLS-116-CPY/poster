@@ -92,7 +92,7 @@ const FLOOR_PT = { body: 18, table: 14, note: 12, figure: 11 };
   assert.deepEqual(foreign, [], 'non-Noto fonts in PDF');
   // Selectable text proves the page was not rasterised.
   const text = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
-  assert(text.includes('未建立增量'), 'PDF text is not selectable');
+  assert(text.includes('研究背景與動機'), 'PDF text is not selectable');
 
   report.pdf = { pages, size_mm: [+(w / 72 * 25.4).toFixed(1), +(h / 72 * 25.4).toFixed(1)] };
   fs.writeFileSync(path.join(out, 'export.json'), JSON.stringify(report, null, 2) + '\n');
