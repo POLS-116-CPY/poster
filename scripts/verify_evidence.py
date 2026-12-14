@@ -443,6 +443,7 @@ for v in ['6/8', '0.074', '0.041', '0.020–0.071', '0.253–0.990']:
 p4 = js('docs/findings/25-p4-overlap-placebo.json')
 p4r = csvrows('docs/findings/25-p4-overlap-placebo.csv')
 eq('P4 over-rejection', f'{p4["reject_rate_range"][0]:.1%}–{p4["reject_rate_range"][1]:.1%}', '22.4%–60.4%')
+eq('P4 placebo draws', p4['draws'], 500)
 eq('P4 rank p', f'{min(float(r["p_rank"]) for r in p4r):.2f}–{max(float(r["p_rank"]) for r in p4r):.2f}', '0.45–0.85')
 p4row = [c for c in cells('verdict-table') if c[0] == 'P4'][0][3]
 for v in ['22.4%–60.4%', '0.45–0.85', 'H=60']:
@@ -620,6 +621,7 @@ PRINT_CLAIMS = [
     ('ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
     ('（H=20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
     ('（市場基準下三種樹模型的 24 個組合中有 18 個）', ['positive pooled cells']),
+    ('P4 的重疊替換為 500 次', ['P4 placebo draws']),
     ('（18 個中的 13 個）', ['positive pooled cells', 'matching >= 100% cells']),
 ]
 structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
