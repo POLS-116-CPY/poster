@@ -58,7 +58,7 @@ th{color:var(--ink);font-weight:600;border-bottom:.6mm solid var(--border)}
 .c .gloss p{font-size:18pt;line-height:1.4;margin-bottom:1.2mm}
 .gloss b{color:var(--ink)}
 .references{list-style:none;columns:2;column-gap:8mm}
-.c .references li{break-inside:avoid;font-size:12.5pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere}
+.c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere}
 footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
 </style>
 </head>
@@ -67,14 +67,14 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <h1>去偏的 ETF 共同持股與價格共動網路能改善股票報酬的橫斷面排序嗎？</h1>
 <div class="subtitle">臺灣上市半導體與金融保險業的樣本外檢驗</div>
 <div class="auth">黃晨瑋、鐘珮甄、黃苡晴｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題｜2026</div>
-<p class="abstract"><b class="label">摘要</b>ETF 相對大盤的多配與少配主要由編製規則決定，被同一批 ETF 一起多配或少配的股票，可能因申購與贖回而被一起買賣。本研究以臺灣上市半導體業為主、金融保險業為比較，檢驗以去偏的 ETF 共同持股網路與價格共動網路作為特徵，能否在事前指定的 Ridge 迴歸中提升模型分辨「哪些股票之後報酬較高」的能力，並以資訊係數（IC，預測名次與實際報酬名次的等級相關）的變化衡量增量。<strong>結果顯示，加入網路後，此一能力在三種去偏基準、兩個產業與四個預測期距的 24 個組合中皆下降，也未顯著優於將股票與網路對應隨機置換的排列安慰劑；多數組合並可排除事後設定之有意義幅度的改善。</strong>依事前規則，五項研究命題中三項不支持，另兩項未予裁定。本研究亦發現，合併樣本外 R² 可在選股未改善時上升。</p>
+<p class="abstract"><b class="label">摘要</b>ETF 的持股主要由事先訂定的編製規則決定。市值加權的 ETF 都大量持有大型股，直接以共同持股建構的網路只會反映公司規模；因此本研究先將各 ETF 持股比重減去基準權重（去偏），只保留相對基準多配或少配的部分。被同一批 ETF 一起多配或少配的股票，可能因申購與贖回而被一起買賣，報酬或許因此相互牽動。本研究以臺灣上市半導體業為主、金融保險業為比較，檢驗以此建構的 ETF 共同持股網路及扣除共同因子的價格共動網路作為特徵，能否在事前指定的 Ridge 迴歸中提升模型分辨「哪些股票之後報酬較高」的能力，並以資訊係數（IC，預測名次與實際報酬名次的等級相關）的變化衡量增量。<strong>結果顯示，加入網路後此一能力在三種去偏基準、兩產業與四個預測期距的 24 個組合中皆下降，也未顯著優於將股票與網路對應隨機置換的排列安慰劑；多數組合並可排除事後設定之有意義改善。</strong>依事前規則，五項研究命題中三項不支持，另兩項未予裁定。此外，合併樣本外 R² 可在選股未改善時上升。</p>
 </header>
 
 <main class="cols">
 <div class="col">
 <section class="c" id="background">
 <h2>一、研究背景與動機</h2>
-<p class="lead">ETF 相對大盤多配或少配哪些股票，主要由各自事先訂定的編製規則決定，例如 0050 只納入大型股、0056 依預估殖利率選股與加權。一起被多配或少配的股票，會在資金流入或流出這些 ETF 時被一起買賣；過去研究發現，基金的共同持有與 ETF 的資金流量都與股票報酬的連動或其後的反轉有關（Anton &amp; Polk, 2014; Brown et al., 2021）。若這種連結帶有報酬資訊，知道哪些股票被一起多配或少配，應有助於判斷哪些股票之後的報酬較高。</p>
+<p class="lead">ETF 相對大盤多配或少配哪些股票，主要由各自事先訂定的編製規則決定，例如 0050 只納入大型股、0056 依預估殖利率選股與加權。一起被多配或少配的股票，會在資金流入或流出這些 ETF 時被一起買賣。過去研究發現，被同一批基金或 ETF 共同持有的股票，報酬會出現超出基本面的同步變動（Anton &amp; Polk, 2014; Da &amp; Shive, 2018）；在共同機構持股的脈絡下，一檔股票的報酬也可由其共同持有同儕的落後報酬部分預測（Ying, 2024）。本研究據此推論：若 ETF 的共同多配或少配同樣帶有報酬資訊，知道哪些股票被一起多配或少配，應有助於判斷哪些股票之後的報酬較高。此一推論尚無以 ETF 為對象的直接證據，正是本研究要檢驗的。</p>
 <p>以持股減去基準權重、只看刻意偏離的作法已見於指數需求與主動管理的研究：前者以此分離指數規則帶來的機械性買盤（Greenwood, 2008; Pavlova &amp; Sikorskaya, 2023），後者以偏離衡量經理人的資訊，但偏離能否預測超額報酬的結論不一（Cremers &amp; Petajisto, 2009; Jiang et al., 2014; Anton et al., 2021; Frazzini et al., 2016）。這些研究關心基金績效或個股自身的報酬；在本研究的搜尋範圍內，未見以基準相對權重建構股票網路，並在樣本外檢驗其預測增量的研究。</p>
 <p>本研究以臺灣上市半導體業為主要場域，並以供應鏈結構不同的金融保險業為比較產業；每天可比較的股票不多（約 22–36 檔），排序指標雜訊較大。研究問題是：在個股與市場資訊之外，這兩種網路能否提升股票報酬的橫斷面排序能力？</p>
 </section>
@@ -122,7 +122,7 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <text fill="var(--ink-3)" font-size="9" text-anchor="middle" x="220" y="247">初始訓練 2012–2017，之後逐季擴張重訓 ｜ 樣本外評估 2018–2025（約 1,948 個交易日）</text>
 </svg></figure><div><p>研究計畫在看到結果之前即指定 Ridge 迴歸為裁定模型，並列出五項命題與判定規則；XGBoost（Chen &amp; Guestrin, 2016）僅作為非線性參照。模型逐季擴張訓練窗口重新估計，只用當時已可取得的資料，預測之後 5、20、30 或 60 個交易日的累積報酬（初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4）。</p></div></div>
 <h3>（二）去偏與網路建構</h3>
-<p>去偏是為了讓網路反映 ETF 刻意的配置而非公司規模：市值加權的 ETF 都大量持有台積電等大型股，不去偏時大型股會與所有股票相連。本研究把每檔 ETF 對某股的持股比重減去基準比重，以差額代表多配或少配的程度，再以兩檔股票在各 ETF 偏離方向的一致程度（餘弦相似度）建立連結。</p>
+<p>去偏是為了讓網路反映 ETF 刻意的配置而非公司規模；不去偏時，大型股會與所有股票相連。本研究把各 ETF 對某股的持股比重減去基準比重，差額即多配或少配的程度，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。</p>
 <div class="side s60"><figure><svg aria-labelledby="network-title network-desc" id="network-chart" role="img" viewbox="0 0 660 362">
 <title id="network-title">同五檔股票、同三檔 ETF，三種去偏基準下的餘弦相似度網路</title>
 <desc id="network-desc">邊依 2023Q4 示例的實際餘弦相似度繪製：實線為餘弦至少 +0.5，虛線為至多 −0.5，線寬隨絕對值增加；絕對值低於 0.5 不繪。主要數值標於各圖下方。</desc>
@@ -401,7 +401,7 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <p>顯著性檢定只在短期距有足夠的檢定力：注入已知強度的訊號後，H=5 的改善幾乎都能被偵測，H=20 時即使改善稍大也多半測不到（重訓 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時只有 20%）。長期距的判斷因此主要依賴界限，而界限在長期距是否會錯誤排除改善未經檢查。</p>
 </div></div>
 <h3>（四）安慰劑與穩健性</h3>
-<p>上述結論在更嚴格的安慰劑與設計變化下皆不變：限制在同規模三分位內置換時，真實網路仍未明顯勝過置換網路（排名 p 最小為 0.09，無條件置換為 0.08）；只保留單一軌道、改用十一種事後設計變體或只保留每季都有預測的股票，排序能力皆未提升，唯一微幅為正的只用 ETF 軌道金融保險組合亦不顯著（ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43）。扣除最保守的成本後，網路也未增加可獲利的多空組合（H=20 的 16 個組合中，淨夏普為正者 M1 為 0 個、M0 為 1 個）。</p>
+<p>上述結論在更嚴格的安慰劑與設計變化下不變：限制在同規模三分位內置換時，真實網路仍未明顯勝過置換網路（排名 p 最小為 0.09，無條件置換為 0.08）；只保留單一軌道、改用十一種事後設計變體或只保留每季都有預測的股票，排序皆未改善，只用 ETF 軌道的金融保險組合雖微幅為正亦不顯著（ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43）。扣除最保守的成本後，網路也未增加獲利的多空組合（H=20 的 16 個組合中，淨夏普為正者 M1 為 0 個、M0 為 1 個）。</p>
 </section>
 
 <section class="c" id="discussion">
@@ -409,18 +409,17 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <div class="box">
 <h3>方法論觀察：合併 R² 可在選股未改善時上升</h3>
 <p>以合併樣本外 R² 評估時，網路看似對部分模型有幫助，但增益多半來自預測尺度而非排序：合併 R² 為正的組合全屬樹模型（含 XGBoost），且多數組合的增益只要把 M0 的預測縮放到 M1 的離散程度、名次不變，就能完整重現或超過（市場基準下 18 個組合中的 13 個）。這反映平方損失混合擇時與選股誤差、且對預測離散度敏感的一般性質（Campbell &amp; Thompson, 2008; Gu et al., 2020）；縮放屬事後診斷，不是因果歸因。</p>
-<p>研究者因此可對預測施加不增加排序資訊的尺度改動，檢查指標是否隨之變化。</p>
 </div>
 <p>網路未帶來增量的可能原因有兩類，皆未經本研究檢驗：一是效果本身不存在或微弱，例如連結只反映編製規則、資訊在持股揭露時已反映於價格（Jiang et al., 2014），或已被既有的動量特徵吸收；二是效果存在但本設計無法偵測，例如每天可比較的股票太少，或訓練目標（平方誤差）與評估目標（排序）不一致。後續研究可依編製規則重建規則應有的權重以分離規則成分、引入 ETF 申購贖回資金流，或在橫斷面更大的市場以排序為目標重做。</p>
-<p>本研究的限制包括：市場相對權重仍混合編製規則與追蹤差距，產業分類回填與資料時點差異限制辨識，雙軌結果不能歸因於單一軌道，且 ΔIC 與等效界限皆為事後判準。結論因此僅限於已測的市場、樣本、模型與訓練協定，現有診斷也不足以判定是哪一種機制使預期效果未出現。</p>
+<p>本研究的限制包括：市場相對權重仍混合編製規則與追蹤差距，產業分類回填與資料時點差異限制辨識，雙軌結果不能歸因於單一軌道，且 ΔIC 與等效界限皆為事後判準；現有診斷也不足以判定是哪一種機制使預期效果未出現。</p>
 </section>
 
 <section class="c" id="conclusion">
 <h2>五、結論</h2>
 <ul class="concl">
 <li>在本研究的樣本與設計下，加入去偏的 ETF 共同持股網路與價格共動網路，並未讓模型更能分辨哪些股票之後報酬較高，且多數情境可排除有意義的改善。這排除了一條原本可能的選股路徑，即以 ETF 共同持股關係作為報酬排序的增量資訊來源；但此結論受限於小橫斷面、季度持股與本研究的特徵設計。</li>
-<li>以持股偏離建構網路時，基準的選擇會改變股票之間相似度的正負，研究必須說明「相對於什麼算多配」。</li>
-<li>評估預測增量時，合併 R² 可能只反映預測的尺度，應同時檢查排序指標。</li>
+<li>以持股偏離建構網路時，基準的選擇會改變股票之間相似度的正負。若不說明「相對於什麼算多配」，同一份持股也可能建出方向相反的網路而得到無法比較的結論；基準因此應視為研究設計的一部分，事先指定並報告。</li>
+<li>評估預測增量時，合併 R² 可能只反映預測的尺度而非排序能力。若只看合併 R²，研究者可能把「預測變得較保守」誤判為「多了選股資訊」，在本研究中即會誤以為網路對部分樹模型有幫助；因此應同時檢查排序指標，並以不增加排序資訊的尺度改動檢驗指標本身。</li>
 </ul>
 </section>
 
@@ -430,7 +429,6 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <p><b>單尾 p</b> 是在網路沒有作用的假設下，觀察到至少同樣好結果的機率，只檢驗「變好」的方向。</p>
 <p><b>排名 p</b> 是置換網路不輸真實網路的比例，計算方式為（不輸真實網路的置換次數 + 1）／（99 + 1），越接近 0 代表真實網路越突出。</p>
 <p><b>無法裁定</b>指事前條款與執行階段的安慰劑排除全部期距後沒有可用的期距；<b>不予裁定</b>指命題的前提不成立。</p>
-<p><b>基準</b>只指去偏時減去的持股基準（市場、產業或配置）；<b>基線</b>指不含網路的比較模型 M0，它不受去偏影響。</p>
 </div>
 </section>
 
@@ -439,11 +437,11 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <ul class="references">
 <li>Anton, M., Cohen, R. B., &amp; Polk, C. (2021). <em>Best ideas</em> [Working paper]. London School of Economics.</li>
 <li>Anton, M., &amp; Polk, C. (2014). Connected stocks. <em>Journal of Finance</em>, <em>69</em>(3), 1099–1127.</li>
-<li>Brown, D. C., Davies, S. W., &amp; Ringgenberg, M. C. (2021). ETF arbitrage, non-fundamental demand, and return predictability. <em>Review of Finance</em>, <em>25</em>(4), 937–972.</li>
 <li>Campbell, J. Y., &amp; Thompson, S. B. (2008). Predicting excess stock returns out of sample: Can anything beat the historical average? <em>Review of Financial Studies</em>, <em>21</em>(4), 1509–1531.</li>
 <li>Chen, T., &amp; Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em> (pp. 785–794).</li>
 <li>Clark, T. E., &amp; West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. <em>Journal of Econometrics</em>, <em>138</em>(1), 291–311.</li>
 <li>Cremers, K. J. M., &amp; Petajisto, A. (2009). How active is your fund manager? A new measure that predicts performance. <em>Review of Financial Studies</em>, <em>22</em>(9), 3329–3365.</li>
+<li>Da, Z., &amp; Shive, S. (2018). Exchange traded funds and asset return correlations. <em>European Financial Management</em>, <em>24</em>(1), 136–168.</li>
 <li>Frazzini, A., Friedman, J., &amp; Pomorski, L. (2016). Deactivating active share. <em>Financial Analysts Journal</em>, <em>72</em>(2), 14–21.</li>
 <li>Greenwood, R. (2008). Excess comovement of stock returns: Evidence from cross-sectional variation in Nikkei 225 weights. <em>Review of Financial Studies</em>, <em>21</em>(3), 1153–1186.</li>
 <li>Grinold, R. C. (1989). The fundamental law of active management. <em>Journal of Portfolio Management</em>, <em>15</em>(3), 30–37.</li>
@@ -451,6 +449,7 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <li>Jiang, H., Verbeek, M., &amp; Wang, Y. (2014). Information content when mutual funds deviate from benchmarks. <em>Management Science</em>, <em>60</em>(8), 2038–2053.</li>
 <li>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica</em>, <em>55</em>(3), 703–708.</li>
 <li>Pavlova, A., &amp; Sikorskaya, T. (2023). Benchmarking intensity. <em>Review of Financial Studies</em>, <em>36</em>(3), 859–903.</li>
+<li>Ying, J. (2024). Gradual information diffusion across commonly owned firms. <em>Journal of Financial Economics</em>, <em>156</em>, Article 103852.</li>
 </ul>
 </section>
 </div>
