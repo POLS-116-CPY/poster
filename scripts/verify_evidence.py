@@ -486,6 +486,7 @@ nw, hh = rc['equivalence']['NW'], rc['equivalence']['HH']
 eq('NW Bonferroni FL (recomputed)', f"{nw['excl_fl_bonf8']}/24", f"{excl('excl_fl_bonf8')}/24")
 eq('HH Bonferroni FL', f"{hh['excl_fl_bonf8']}/24", '18/24')
 eq('HH Bonferroni fixed', f"{hh['excl_fixed_bonf8']}/24", '16/24')
+eq('HH Bonferroni FL market', f"{hh['excl_fl_bonf8_market']}/8", '4/8')
 eq('NW Bonferroni fixed', f"{nw['excl_fixed_bonf8']}/24", '18/24')
 eq('HH/NW SE ratio', '–'.join(f'{x:.2f}' for x in hh['se_ratio_hh_over_nw']), '1.14–1.26')
 eq('HH market financials long UB', '–'.join(f'{x:.3f}' for x in hh['market_fin_long_ub_bonf8']), '0.017–0.028')
@@ -600,23 +601,26 @@ checks.append({'label': 'HH not excluded', 'value': 'semiconductor H=60 in all b
 # Each number in the print prose sits in a phrase bound to the checks that verified it: changing a number in
 # print breaks the phrase, and changing a phrase here requires every bound check's value inside it.
 PRINT_CLAIMS = [
-    ('每天可比較的股票不多（約 22–36 檔）', ['cross-section size']),
+    ('每個交易日可比較的股票有限（約 22–36 檔）', ['cross-section size']),
+    ('僅排序約 22–36 檔股票', ['cross-section size']),
     ('初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4', ['training period (paper ch. 5)', 'evaluation period (paper ch. 5)']),
-    ('（相似度高於 τ = 0.05，至多 30 檔）', ['track A kNN (paper ch. 5)']),
+    ('（相似度高於 τ=0.05，至多 30 檔）', ['track A kNN (paper ch. 5)']),
     ('因子殘差相關挑選鄰居（52 週）', ['track B window (paper ch. 5)']),
-    ('兩軌合計 24 個網路特徵', ['network features (paper ch. 3)']),
-    ('半導體業失去 M0 原有排序能力的四分之一至四分之三（26%–74%），金融保險業約失去一成（8%–14%）', ['ranking ability lost/半導體業', 'ranking ability lost/金融保險業']),
+    ('兩軌合計 24 個候選網路特徵', ['network features (paper ch. 3)']),
+    ('半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）', ['ranking ability lost/半導體業', 'ranking ability lost/金融保險業']),
     ('（表末列，排名 p 最小為 0.08）', ['unconditional ΔIC rank min']),
     ('交互作用在四個期距皆不顯著（p=0.17–0.75）', ['P3 interaction p range (paper §12)']),
-    ('（名目 5%，實際 22.4%–60.4%），以排列校準後的排名 p 為 0.45–0.85', ['P4 over-rejection', 'P4 rank p']),
+    ('（名目 5%，實際 22.4%–60.4%），經排列校準後仍不顯著（排名 p 為 0.45–0.85）', ['P4 over-rejection', 'P4 rank p']),
     ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
+    ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
     ('三種基準的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60', ['HH not excluded']),
-    ('每期排約 30 檔、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25／√(30·252／H)）', ['δ_H formula']),
-    ('（重訓 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時只有 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
+    ('每期對約 30 檔股票排序、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25／√(30·252／H)）', ['δ_H formula']),
+    ('（重新訓練 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
     ('（排名 p 最小為 0.09，無條件置換為 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
-    ('（ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43）', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
-    ('（H=20 的 16 個組合中，淨夏普為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
-    ('（市場基準下 18 個組合中的 13 個）', ['positive pooled cells', 'matching >= 100% cells']),
+    ('ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
+    ('（H=20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
+    ('（市場基準下三種樹模型的 24 個組合中有 18 個）', ['positive pooled cells']),
+    ('（18 個中的 13 個）', ['positive pooled cells', 'matching >= 100% cells']),
 ]
 structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
 numtok = lambda s: {x.replace(',', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s)}

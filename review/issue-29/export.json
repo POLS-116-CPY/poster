@@ -18,12 +18,12 @@
       {
         "col": 1,
         "height_mm": 907.3,
-        "slack_mm": 8.3
+        "slack_mm": 6.3
       },
       {
         "col": 2,
         "height_mm": 907.3,
-        "slack_mm": 11.4
+        "slack_mm": 18
       }
     ],
     "pageOverflow": 0,

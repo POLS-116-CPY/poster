@@ -28,8 +28,11 @@ html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans
 .c.cont>h3:first-child{margin-top:0}
 .c h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:34pt;line-height:1.25;margin-bottom:2.5mm}
 .c h3{font-size:25pt;line-height:1.35;margin:5mm 0 1.5mm;font-weight:700}
-.c p,.c li{font-size:20pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
+.c p,.c li{font-size:19.5pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
 .c p.lead{color:var(--ink);font-weight:500}
+/* Chinese prose paragraphs open with a two-character indent; notes, glossary entries, tables and lists do not. */
+.c p{text-indent:2em}
+.c p.note,.c .gloss p{text-indent:0}
 .c ul.concl{margin-left:8mm}
 .c ul.concl li{color:var(--ink)}
 .c p.note,.note{font-size:15.5pt;line-height:1.45;color:var(--ink-3);margin-top:1.5mm}
@@ -59,30 +62,30 @@ th{color:var(--ink);font-weight:600;border-bottom:.6mm solid var(--border)}
 .gloss b{color:var(--ink)}
 .references{list-style:none;columns:2;column-gap:8mm}
 .c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere}
-footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
+footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
 </style>
 </head>
 <body><div class="page">
 <header class="hero">
-<h1>去偏的 ETF 共同持股與價格共動網路能改善股票報酬的橫斷面排序嗎？</h1>
-<div class="subtitle">臺灣上市半導體與金融保險業的樣本外檢驗</div>
+<h1>去偏的 ETF 共同持股網路與價格共動網路能改善股票報酬的橫斷面排序嗎？</h1>
+<div class="subtitle">臺灣上市半導體業與金融保險業的樣本外檢驗</div>
 <div class="auth">黃晨瑋、鐘珮甄、黃苡晴｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題｜2026</div>
-<p class="abstract"><b class="label">摘要</b>ETF 的持股主要由事先訂定的編製規則決定。市值加權的 ETF 都大量持有大型股，直接以共同持股建構的網路只會反映公司規模；因此本研究先將各 ETF 持股比重減去基準權重（去偏），只保留相對基準多配或少配的部分。被同一批 ETF 一起多配或少配的股票，可能因申購與贖回而被一起買賣，報酬或許因此相互牽動。本研究以臺灣上市半導體業為主、金融保險業為比較，檢驗以此建構的 ETF 共同持股網路及扣除共同因子的價格共動網路作為特徵，能否在事前指定的 Ridge 迴歸中提升模型分辨「哪些股票之後報酬較高」的能力，並以資訊係數（IC，預測名次與實際報酬名次的等級相關）的變化衡量增量。<strong>結果顯示，加入網路後此一能力在三種去偏基準、兩產業與四個預測期距的 24 個組合中皆下降，也未顯著優於將股票與網路對應隨機置換的排列安慰劑；多數組合並可排除事後設定之有意義改善。</strong>依事前規則，五項研究命題中三項不支持，另兩項未予裁定。此外，合併樣本外 R² 可在選股未改善時上升。</p>
+<p class="abstract"><b class="label">摘要</b>ETF 的持股主要由編製規則決定。市值加權的 ETF 大量持有大型股，直接以共同持股建構的網路主要反映公司規模；本研究因此將各 ETF 持股比重減去基準權重（去偏），僅保留多配或少配的部分。被同一批 ETF 共同多配或少配的股票，可能因申購贖回而同時被買賣，報酬或因而連動。本研究以臺灣上市半導體業為主、金融保險業為比較，檢驗以此建構的 ETF 共同持股網路及價格共動網路，能否在事前指定的 Ridge 迴歸中提升模型分辨「哪些股票之後報酬較高」的能力，並以資訊係數（IC，預測名次與實際名次的等級相關）的變化（ΔIC，事後補充判準）衡量增量。<strong>結果顯示，加入網路後此能力在三種去偏基準、兩產業與四個預測期距的 24 個組合中皆下降，也未顯著優於將股票與網路對應隨機置換的排列安慰劑；多數組合可排除達到事後界限的改善，但主規格在保守估計下僅半數可排除。</strong>依事前規則，五項命題中三項不支持，另兩項無法或不予裁定。樹模型的合併樣本外 R² 可在選股未改善時上升。</p>
 </header>
 
 <main class="cols">
 <div class="col">
 <section class="c" id="background">
 <h2>一、研究背景與動機</h2>
-<p class="lead">ETF 相對大盤多配或少配哪些股票，主要由各自事先訂定的編製規則決定，例如 0050 只納入大型股、0056 依預估殖利率選股與加權。一起被多配或少配的股票，會在資金流入或流出這些 ETF 時被一起買賣。過去研究發現，被同一批基金或 ETF 共同持有的股票，報酬會出現超出基本面的同步變動（Anton &amp; Polk, 2014; Da &amp; Shive, 2018）；在共同機構持股的脈絡下，一檔股票的報酬也可由其共同持有同儕的落後報酬部分預測（Ying, 2024）。本研究據此推論：若 ETF 的共同多配或少配同樣帶有報酬資訊，知道哪些股票被一起多配或少配，應有助於判斷哪些股票之後的報酬較高。此一推論尚無以 ETF 為對象的直接證據，正是本研究要檢驗的。</p>
-<p>以持股減去基準權重、只看刻意偏離的作法已見於指數需求與主動管理的研究：前者以此分離指數規則帶來的機械性買盤（Greenwood, 2008; Pavlova &amp; Sikorskaya, 2023），後者以偏離衡量經理人的資訊，但偏離能否預測超額報酬的結論不一（Cremers &amp; Petajisto, 2009; Jiang et al., 2014; Anton et al., 2021; Frazzini et al., 2016）。這些研究關心基金績效或個股自身的報酬；在本研究的搜尋範圍內，未見以基準相對權重建構股票網路，並在樣本外檢驗其預測增量的研究。</p>
-<p>本研究以臺灣上市半導體業為主要場域，並以供應鏈結構不同的金融保險業為比較產業；每天可比較的股票不多（約 22–36 檔），排序指標雜訊較大。研究問題是：在個股與市場資訊之外，這兩種網路能否提升股票報酬的橫斷面排序能力？</p>
+<p class="lead">ETF 相對大盤多配或少配哪些股票，主要由各自事先訂定的編製規則決定，例如 0050 僅納入大型股、0056 依預估殖利率選股與加權。共同被多配或少配的股票，可能在資金流入或流出這些 ETF 時被同時買賣。過去研究發現，被同一批基金或 ETF 共同持有的股票，報酬會出現超出基本面的同步變動（Anton &amp; Polk, 2014; Da &amp; Shive, 2018）；在共同機構持股的脈絡下，一檔股票的報酬可部分由其共同持有同儕的落後報酬預測（Ying, 2024）。本研究據此推論：若 ETF 的共同多配或少配同樣帶有報酬資訊，掌握哪些股票被共同多配或少配，應有助於判斷哪些股票之後的報酬較高。此一推論尚無以 ETF 為對象的直接證據，即為本研究所欲檢驗者。</p>
+<p>以持股減去基準權重、僅看刻意偏離的作法已見於指數需求與主動管理的研究：前者以此分離指數規則帶來的機械性買盤（Greenwood, 2008; Pavlova &amp; Sikorskaya, 2023），後者以偏離衡量經理人的資訊，但偏離能否預測超額報酬的結論不一（Anton et al., 2021; Cremers &amp; Petajisto, 2009; Frazzini et al., 2016; Jiang et al., 2014）。這些研究關心基金績效或個股自身的報酬；在搜尋範圍內，未見以基準相對權重建構股票網路，並在樣本外檢驗其預測增量的研究。</p>
+<p>本研究以臺灣上市半導體業為主要場域，並以供應鏈結構不同的金融保險業為比較；每個交易日可比較的股票有限（約 22–36 檔），排序雜訊較大。研究問題是：在個股與市場資訊之外，這兩種網路能否提升報酬的橫斷面排序能力？</p>
 </section>
 
 <section class="c" id="method">
 <h2>二、研究方法</h2>
 <h3>（一）研究設計</h3>
-<p>本研究想知道，當模型已掌握個股與市場資訊時，再提供哪些股票被 ETF 一起多配或少配、哪些股票的股價一起變動，能否更準確地判斷同一天哪些股票之後的報酬較高。因此同一種模型做兩次樣本外預測：無網路基線 M0 只用個股與市場特徵，完整模型 M1 再加上雙軌網路特徵（軌道 A 為去偏的 ETF 共同持股網路，軌道 B 為扣除大盤、規模、價值等共同因子後的價格共動網路），兩者的差異即網路帶來的增量。</p>
+<p>本研究檢驗：模型已納入個股與市場資訊後，加入 ETF 共同配置與股價共動資訊，能否更準確判斷哪些股票之後的報酬較高。為此，同一模型進行兩次樣本外預測：無網路基線 M0 僅用個股與市場特徵，完整模型 M1 另加雙軌網路特徵（軌道 A 為去偏的 ETF 共同持股網路，軌道 B 為扣除大盤、規模、價值等共同因子後的價格共動網路），兩者之差即為增量。</p>
 <div class="side s60"><figure><svg aria-label="Research design flowchart: the same model is fit without (M0) and with (M1) the two network tracks, and the two rankings of future returns are compared" role="img" style="width:100%;height:auto;margin:0 0 8px" viewbox="0 0 440 252">
 <defs><marker id="fa" markerheight="5" markerwidth="7" orient="auto" refx="7" refy="2.5"><polygon fill="var(--ink-3)" points="0,0 7,2.5 0,5"></polygon></marker></defs>
 <rect fill="var(--grid)" height="22" rx="4" stroke="var(--border)" stroke-width="1" width="300" x="70" y="2"></rect>
@@ -92,7 +95,7 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="290" x2="374" y1="24" y2="40"></line>
 <rect fill="var(--surface)" height="34" rx="4" stroke="var(--ink-3)" stroke-width="1.2" width="170" x="10" y="40"></rect>
 <text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="95" y="54">個股與市場資訊</text>
-<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="95" y="67">過去報酬、波動、周轉率、大盤等</text>
+<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="95" y="67">過去報酬、波動、週轉率、大盤等</text>
 <rect fill="none" height="34" rx="4" stroke="var(--accent)" stroke-width="1.5" width="112" x="200" y="40"></rect>
 <text fill="var(--accent)" font-size="9" font-weight="600" text-anchor="middle" x="256" y="54">軌道 A</text>
 <text fill="var(--accent)" font-size="9" text-anchor="middle" x="256" y="67">去偏 ETF 共同持股</text>
@@ -108,21 +111,21 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="95" y="123">不含網路特徵（共 20 個）</text>
 <rect fill="var(--grid)" height="34" rx="4" stroke="var(--border)" stroke-width="1" width="230" x="200" y="96"></rect>
 <text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="315" y="110">M1：M0 ＋ 雙軌網路</text>
-<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="315" y="123">再加鄰居的近期報酬、網路位置等（合計約 42 個）</text>
+<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="315" y="123">加入鄰居的近期報酬、網路位置等（合計約 42 個）</text>
 <line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="95" x2="95" y1="130" y2="150"></line>
 <line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="315" x2="315" y1="130" y2="150"></line>
 <rect fill="var(--grid)" height="22" rx="4" stroke="var(--border)" stroke-width="1" width="420" x="10" y="150"></rect>
-<text fill="var(--ink)" font-size="9" text-anchor="middle" x="220" y="165">M0 與 M1 用同一種模型比較：Ridge（事前指定的裁定模型）；XGBoost 為非線性參照</text>
+<text fill="var(--ink)" font-size="9" text-anchor="middle" x="220" y="165">M0 與 M1 採用同一種模型比較：Ridge（事前指定的裁定模型）；XGBoost 為非線性參照</text>
 <line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="220" x2="220" y1="172" y2="186"></line>
 <rect fill="none" height="48" rx="4" stroke="var(--accent)" stroke-width="1.5" width="420" x="10" y="186"></rect>
-<text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="220" y="200">每個預測日，兩者各排股票名次，與之後 H 日累積報酬的實際名次比對，再取平均（IC）</text>
+<text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="220" y="200">每個預測日，兩者各自排序股票，與之後 H 日累積報酬的實際名次比較，並於評估期取平均（IC）</text>
 <text fill="var(--ink)" font-size="9" text-anchor="middle" x="220" y="213">ΔIC = IC(M1) − IC(M0)（事後補充判準）；負值代表加入網路後排序較差</text>
-<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="220" y="226">期距 H＝5／20／30／60 個交易日；五項命題依事前判準（合併 R² 與 Clark–West 檢定）裁定</text>
+<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="220" y="226">期距 H=5／20／30／60 個交易日；五項命題依事前判準（合併 R² 與 Clark–West 檢定）裁定</text>
 <!-- Timeline annotation -->
-<text fill="var(--ink-3)" font-size="9" text-anchor="middle" x="220" y="247">初始訓練 2012–2017，之後逐季擴張重訓 ｜ 樣本外評估 2018–2025（約 1,948 個交易日）</text>
-</svg></figure><div><p>研究計畫在看到結果之前即指定 Ridge 迴歸為裁定模型，並列出五項命題與判定規則；XGBoost（Chen &amp; Guestrin, 2016）僅作為非線性參照。模型逐季擴張訓練窗口重新估計，只用當時已可取得的資料，預測之後 5、20、30 或 60 個交易日的累積報酬（初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4）。</p></div></div>
+<text fill="var(--ink-3)" font-size="9" text-anchor="middle" x="220" y="247">初始訓練 2012–2017，之後逐季擴張並重新訓練 ｜ 樣本外評估 2018–2025（約 1,948 個交易日）</text>
+</svg></figure><div><p>研究計畫在看到結果之前即指定 Ridge 迴歸為裁定模型，並列出五項命題與裁定規則；XGBoost（Chen &amp; Guestrin, 2016）等樹模型僅作為非線性參照。模型逐季擴張訓練窗口並重新訓練，僅用當時已可取得的資料，預測之後 5、20、30 或 60 個交易日的累積報酬（初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4）。</p></div></div>
 <h3>（二）去偏與網路建構</h3>
-<p>去偏是為了讓網路反映 ETF 刻意的配置而非公司規模；不去偏時，大型股會與所有股票相連。本研究把各 ETF 對某股的持股比重減去基準比重，差額即多配或少配的程度，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。</p>
+<p>去偏是為了讓網路反映 ETF 刻意的配置而非公司規模；不去偏時，大型股會與所有股票相連。本研究將各 ETF 對某股的持股比重減去基準比重，差額即多配或少配的程度，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。</p>
 <div class="side s60"><figure><svg aria-labelledby="network-title network-desc" id="network-chart" role="img" viewbox="0 0 660 362">
 <title id="network-title">同五檔股票、同三檔 ETF，三種去偏基準下的餘弦相似度網路</title>
 <desc id="network-desc">邊依 2023Q4 示例的實際餘弦相似度繪製：實線為餘弦至少 +0.5，虛線為至多 −0.5，線寬隨絕對值增加；絕對值低於 0.5 不繪。主要數值標於各圖下方。</desc>
@@ -196,25 +199,25 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <circle cx="615" cy="185" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
 <text fill="var(--ink)" font-size="12" text-anchor="middle" x="615" y="189">聯電</text>
 <text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="457" y="258">台積電–聯發科 −0.571</text>
-<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="457" y="277">其餘四檔間 +0.763～+0.999</text>
-<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="457" y="296">台積電–其餘 −0.910～−0.885</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="457" y="277">其餘四檔間 +0.763 至 +0.999</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="457" y="296">台積電–其餘 −0.910 至 −0.885</text>
 <line stroke="var(--accent)" stroke-width="3" x1="8" x2="38" y1="329" y2="329"></line>
-<text fill="var(--ink-2)" font-size="12" text-anchor="start" x="46" y="333">餘弦 ≥ +0.5（線寬隨絕對值）</text>
+<text fill="var(--ink-2)" font-size="12" text-anchor="start" x="46" y="333">餘弦 ≥ +0.5（線寬隨絕對值增大）</text>
 <line stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="3" x1="250" x2="280" y1="329" y2="329"></line>
 <text fill="var(--ink-2)" font-size="12" text-anchor="start" x="288" y="333">餘弦 ≤ −0.5；絕對值低於 0.5 不繪</text>
-<text fill="var(--ink-2)" font-size="12" text-anchor="start" x="8" y="355">圖中只畫 |餘弦| ≥ 0.5；預測用的軌道 A 則連餘弦 &gt; τ = 0.05 的正相似鄰居，負相似不連。</text>
-</svg></figure><div><p>主規格以該股占全體上市股票總市值的比重為基準（市場基準），結果出來後另以產業基準與配置基準做敏感度檢查；前者扣除產業內的規模，後者再扣除各 ETF 投入該產業的總比重。基準的選擇會實質改變網路：以 2023Q4 的五檔半導體股與三檔 ETF 為例，台積電與聯發科在三種基準下依序為弱正相似、強正相似與負相似。</p>
-<div class="note">此圖為教學示例而非估計結果；持股取自 MOPS 2023Q4，餘弦只以圖中三檔 ETF 為維度，實際管線使用當季全部 ETF。</div></div></div>
-<p>軌道 A 為每檔股票保留相似度最高的股票作為鄰居（相似度高於 τ = 0.05，至多 30 檔），軌道 B 則以過去一年的因子殘差相關挑選鄰居（52 週）。兩軌合計 24 個網路特徵，皆在看到任何報酬結果之前固定。</p>
+<text fill="var(--ink-2)" font-size="12" text-anchor="start" x="8" y="355">圖中僅繪示 |餘弦| ≥ 0.5 者；預測所用的軌道 A 僅連結餘弦 &gt; τ=0.05 的正相似鄰居。</text>
+</svg></figure><div><p>主規格以該股占全體上市股票總市值的比重為基準（市場基準），取得結果後另以產業基準與配置基準進行敏感度檢查：產業基準扣除產業內的規模，配置基準再扣除各 ETF 投入該產業的總比重。基準的選擇會實質改變網路：以 2023Q4 的五檔半導體股與三檔 ETF 為例，台積電與聯發科在三種基準下依序為弱正相似、強正相似與負相似。</p>
+<div class="note">此圖為教學示例而非估計結果；持股取自公開資訊觀測站（MOPS）2023Q4，餘弦只以圖中三檔 ETF 為維度，實際管線使用當季全部 ETF。</div></div></div>
+<p>軌道 A 為每檔股票保留相似度最高的股票作為鄰居，即網路中與該股相連的股票（相似度高於 τ=0.05，至多 30 檔）；軌道 B 則以過去一年的因子殘差相關挑選鄰居（52 週）。兩軌合計 24 個候選網路特徵，皆在看到任何報酬結果之前固定；每季刪除高度重複者後實際納入 M1 的數量見研究設計圖。</p>
 <h3>（三）評估指標</h3>
-<p>本研究關心的是排序。每個交易日，把同一產業股票依預測排出的名次與其後實際報酬的名次比較，兩者的 Spearman 等級相關即資訊係數（IC），再於評估期取平均。IC 越高，代表模型越能把之後報酬較高的股票排在前面；加入網路後 IC 的變化（ΔIC = IC(M1) − IC(M0)）即網路帶來的增量排序資訊，正值才代表網路有幫助。</p>
-<p>事前指定的判準是合併樣本外 R² 與 Clark–West 檢定（Clark &amp; West, 2007）；由於合併 R² 會在選股未改善時上升（見第四節），本研究另以只看名次的 ΔIC 為事後補充判準。為判斷效果是否來自真實的連結，本研究將股票與其網路特徵的對應在同產業、同季內隨機置換 99 次作為排列安慰劑；為判斷未達顯著能否排除有意義的改善，再以主動管理基本定律推得的等效界限檢驗 ΔIC 的單尾上界（Grinold, 1989）。</p>
+<p>本研究關心的是排序。每個交易日，將同一產業股票依預測排出的名次與其後實際報酬的名次比較，兩者的 Spearman 等級相關即資訊係數（IC），再於評估期取平均。IC 越高，代表模型越能將之後報酬較高的股票排在前面；加入網路後 IC 的變化（ΔIC = IC(M1) − IC(M0)）即網路帶來的增量排序資訊，正值才代表網路有助於排序。</p>
+<p>事前指定的判準是合併樣本外 R² 與 Clark–West 檢定（Clark &amp; West, 2007）；由於合併 R² 會在選股未改善時上升（見第四節），本研究另以只看名次的 ΔIC 為事後補充判準。為判斷效果是否來自真實的連結，本研究將股票與其網路特徵的對應在同產業、同季內隨機置換 99 次作為排列安慰劑；為判斷未達顯著能否排除有意義的改善，再以主動管理基本定律推得的等效界限 δ<sub>H</sub> 檢驗 ΔIC 的單尾上界（Grinold, 1989）。</p>
 </section>
 
 <section class="c result" id="results">
 <h2>三、研究結果</h2>
 <h3>（一）網路特徵對排序能力的影響</h3>
-<p class="lead">加入網路特徵後，Ridge 模型把之後報酬較高的股票排在前面的能力全面下降，三種基準、兩個產業與四個期距的 24 個組合皆然。下降的幅度並不小：以市場基準為例，半導體業失去 M0 原有排序能力的四分之一至四分之三（26%–74%），金融保險業約失去一成（8%–14%）。</p>
+<p class="lead">以事後補充判準 ΔIC 衡量，加入網路特徵後，Ridge 模型將之後報酬較高的股票排在前面的能力全面下降，三種基準、兩個產業與四個期距的 24 個組合皆然。下降幅度相當大：以市場基準為例，半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）。</p>
 <table class="nt" id="delta-table">
 <thead>
 <tr><th scope="col">產業 × 期距</th><th scope="col">M0 的 IC<br/>（各基準相同）</th><th scope="col">市場 B − w<sup>mkt</sup></th><th scope="col">產業 B − c</th><th scope="col">配置 B − a·c</th></tr>
@@ -228,32 +231,32 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <tr><td>金融保險 20 日</td><td>0.1271</td><td class="red">−0.0108</td><td class="red">−0.0269</td><td class="red">−0.0254</td></tr>
 <tr><td>金融保險 30 日</td><td>0.1477</td><td class="red">−0.0162</td><td class="red">−0.0397</td><td class="red">−0.0315</td></tr>
 <tr><td>金融保險 60 日</td><td>0.1353</td><td class="red">−0.0184</td><td class="red">−0.0499</td><td class="red">−0.0392</td></tr>
-<tr class="sep"><th colspan="5" scope="colgroup">以下兩列是 p 值，不是 ΔIC：各取八個組合中最小者（未經多重比較校正），低於 0.05 才算支持「網路有幫助」，三種基準皆未達到</th></tr>
+<tr class="sep"><th colspan="5" scope="colgroup">以下兩列為 p 值而非 ΔIC，取各基準八個組合中的最小者（未經多重比較校正）；p 低於 0.05 方視為支持「網路有幫助」，三種基準皆未達此標準</th></tr>
 <tr class="key-row"><td>「網路有幫助」的單尾 p（只檢驗「變好」這一個方向）</td><td></td><td>0.875</td><td>0.946</td><td>0.917</td></tr>
-<tr class="key-row"><td>排名 p：置換網路不輸真實網路的比例（無條件置換）</td><td></td><td>0.08</td><td>0.54</td><td>0.42</td></tr>
+<tr class="key-row"><td>排名 p：置換網路不劣於真實網路的比例（無條件置換）</td><td></td><td>0.08</td><td>0.54</td><td>0.42</td></tr>
 </tbody>
 </table>
-<div class="note">表中單尾 p 採 Newey–West 標準誤，落後期為 H−1（Newey &amp; West, 1987）。</div>
-<p>這樣的下降本身不足以證明網路無用，因為把股票與網路特徵的對應隨機置換後，ΔIC 的中位數同樣為負。關鍵在於真實網路並未明顯勝過置換後的網路，即使是表現最好的組合也未達顯著（表末列，排名 p 最小為 0.08）。</p>
+<div class="note">表中三欄為各基準的 ΔIC；B 為 ETF 持股比重，w<sup>mkt</sup>、c 與 a·c 分別為市場、產業與配置基準權重。單尾 p 採 Newey–West 標準誤，落後期數為 H−1（Newey &amp; West, 1987）。</div>
+<p>下降不足以證明網路無用：將股票與網路特徵的對應隨機置換後，ΔIC 中位數亦為負，部分因每個交易日僅排序約 22–36 檔股票，特徵越多估計誤差越大。關鍵是真實網路未顯著優於置換網路，最佳組合亦然（表末列，排名 p 最小為 0.08）。</p>
 </section>
 </div>
 
 <div class="col">
 <section class="c result cont" id="results-cont">
 <h3>（二）研究命題的正式裁定</h3>
-<p>依研究計畫事前訂定的規則，五項命題中三項不支持，另兩項因檢定失準或前提不成立而未予裁定。</p>
+<p>依研究計畫事前指定的規則，五項命題中三項不支持，另兩項因檢定失準或前提不成立而無法或不予裁定。</p>
 <table class="st">
 <thead><tr><th>命題</th><th>裁定</th><th>依據</th></tr></thead>
 <tbody>
-<tr><td>P1<br/>網路可預測半導體報酬</td><td class="na">無法裁定</td><td>支持須有兩個期距通過檢定，但 H=60 事前即判定檢定力不足，H=20 與 H=30 不得併計；執行時又因置換網路下 XGBoost 仍頻繁顯著而排除全部期距（執行階段的判讀）。只看 Ridge 亦未通過。</td></tr>
+<tr><td>P1<br/>網路可預測半導體報酬</td><td class="na">無法裁定</td><td>支持須有兩個期距通過檢定，但 H=60 事前即判定檢定力不足，且 H=20 與 H=30 不得併計；執行階段又因置換網路下 XGBoost 的檢定仍頻繁顯著、顯示檢定失準，而排除全部期距。僅就 Ridge 而言亦未通過。</td></tr>
 <tr><td>P2<br/>去偏程序為必要</td><td class="fail">不支持</td><td>改用未去偏的原始持股（軌道 A）或未扣除共同因子的股價相關（軌道 B）後，預測並未顯著變差。</td></tr>
 <tr><td>P3<br/>半導體效果強於金融保險</td><td class="fail">不支持</td><td>產業與網路特徵的交互作用在四個期距皆不顯著（p=0.17–0.75）；原定的配對比較因可配對的樣本太少，不作為主要依據。</td></tr>
-<tr><td>P4<br/>ETF 重疊梯度</td><td class="fail">不支持</td><td>重疊越多、網路效果越強的交互作用在八個組合皆不顯著；此檢定的參考分布過度拒絕（名目 5%，實際 22.4%–60.4%），以排列校準後的排名 p 為 0.45–0.85。</td></tr>
+<tr><td>P4<br/>ETF 重疊梯度</td><td class="fail">不支持</td><td>重疊越多、網路效果越強的交互作用在八個組合皆不顯著；此檢定在安慰劑下過度拒絕（名目 5%，實際 22.4%–60.4%），經排列校準後仍不顯著（排名 p 為 0.45–0.85）。</td></tr>
 <tr><td>P5<br/>差異來自價格軌道</td><td class="na">不予裁定</td><td>本命題以 P3 成立為前提，而 P3 不成立。</td></tr>
 </tbody>
 </table>
 <h3>（三）能否排除有意義的改善</h3>
-<p class="lead">未達顯著只代表沒有觀察到改善，因此本研究進一步檢驗資料能否排除有意義幅度的改善。結果顯示多數組合可以排除：即使採用較保守的 Hansen–Hodrick 標準誤並作 Bonferroni 校正（每種基準八個組合為一族），仍有四分之三的組合可排除達到事後界限 δ<sub>H</sub> 的改善（18/24；採 Newey–West 標準誤時為 23/24）。</p>
+<p class="lead">未達顯著僅代表沒有觀察到改善，本研究因此檢驗能否排除有意義幅度的改善。多數組合可排除：即使採較保守的 Hansen–Hodrick 標準誤並作 Bonferroni 校正（每種基準八個組合為一族），仍有四分之三的組合可排除達到等效界限 δ<sub>H</sub> 的改善（18/24；採 Newey–West 標準誤時為 23/24）。但在此保守估計下，主規格（市場基準）僅半數可排除（4/8）；且可排除部分是因為 ΔIC 本身為負，僅表示本設計的 M1 未達該幅度的改善，不代表網路資訊必然無價值。</p>
 <div class="side"><figure><svg aria-labelledby="eq-title eq-desc" id="equivalence-chart" role="img" viewbox="0 0 660 544">
 <title id="eq-title">Ridge 雙軌 ΔIC 的單尾上界與事後等效界限（24 個組合）</title>
 <desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到未校正單尾 95% 上界，虛線再延伸到 Bonferroni-8 上界；紅色短豎線為該期距的基本定律界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>
@@ -282,7 +285,7 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="645" y="516">+0.03</text>
 <line stroke="var(--ink-3)" stroke-width="1.2" x1="484.412" x2="484.412" y1="52" y2="500"></line>
 <line data-bound="fixed" data-value="0.01" stroke="var(--ink-3)" stroke-dasharray="1.5 3" stroke-width="1.5" x1="537.941" x2="537.941" y1="52" y2="500"></line>
-<text fill="var(--ink-2)" font-size="12" text-anchor="middle" x="417.5" y="536">ΔIC = IC(M1) − IC(M0)；界限以右為「未能排除」</text>
+<text fill="var(--ink-2)" font-size="12" text-anchor="middle" x="417.5" y="536">ΔIC = IC(M1) − IC(M0)；界限以右為「無法排除」</text>
 <text fill="var(--ink)" font-size="12" x="8" y="82.5">半導體 5 日</text>
 <line data-bound="fl" data-horizon="5" data-industry="半導體業" data-value="0.006429306248420496" stroke="var(--neg)" stroke-width="2.5" x1="518.827" x2="518.827" y1="55" y2="105"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="68">市場</text>
@@ -397,38 +400,38 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 <circle data-baseline="allocation" data-horizon="60" data-industry="金融保險業" cx="274.596" cy="488" data-value="-0.0391964373874911" fill="var(--accent)" r="3.5"></circle>
 </svg></figure><div>
 <p>無法排除的六個組合是三種基準的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60。</p>
-<p>界限 δ<sub>H</sub> 是每期排約 30 檔、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC（δ<sub>H</sub> = 0.25／√(30·252／H)）。圖中線段右端為 ΔIC 的單尾上界，落在紅線左側即表示可排除達到界限的改善。</p>
-<p>顯著性檢定只在短期距有足夠的檢定力：注入已知強度的訊號後，H=5 的改善幾乎都能被偵測，H=20 時即使改善稍大也多半測不到（重訓 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時只有 20%）。長期距的判斷因此主要依賴界限，而界限在長期距是否會錯誤排除改善未經檢查。</p>
+<p>等效界限 δ<sub>H</sub> 是每期對約 30 檔股票排序、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC（δ<sub>H</sub> = 0.25／√(30·252／H)），屬事後設定。圖中線段右端為 ΔIC 的單尾上界（實線未校正，虛線經校正），落在紅線左側即可排除該幅度的改善。</p>
+<p>顯著性檢定僅在短期距有足夠的檢定力：注入已知強度的訊號後，H=5 的改善幾乎皆可偵測，H=20 的改善即使稍大仍多數無法偵測（重新訓練 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時僅 20%）。長期距的判斷因此主要依賴界限，但界限在長期距是否會錯誤排除真實改善，本研究並未檢驗。</p>
 </div></div>
 <h3>（四）安慰劑與穩健性</h3>
-<p>上述結論在更嚴格的安慰劑與設計變化下不變：限制在同規模三分位內置換時，真實網路仍未明顯勝過置換網路（排名 p 最小為 0.09，無條件置換為 0.08）；只保留單一軌道、改用十一種事後設計變體或只保留每季都有預測的股票，排序皆未改善，只用 ETF 軌道的金融保險組合雖微幅為正亦不顯著（ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43）。扣除最保守的成本後，網路也未增加獲利的多空組合（H=20 的 16 個組合中，淨夏普為正者 M1 為 0 個、M0 為 1 個）。</p>
+<p>結論在更嚴格的安慰劑與設計變化下不變：限制在同規模三分位內置換時，真實網路仍未顯著優於置換網路（排名 p 最小為 0.09，無條件置換為 0.08）；改用單一軌道、十一種事後設計變體或固定股票母體，排序皆未顯著改善（唯一為正的是僅用 ETF 軌道的金融保險組合，ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43）。扣除最保守的交易成本後，加入網路亦未提高多空投資組合的獲利（H=20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）。</p>
 </section>
 
 <section class="c" id="discussion">
 <h2>四、討論與研究限制</h2>
 <div class="box">
 <h3>方法論觀察：合併 R² 可在選股未改善時上升</h3>
-<p>以合併樣本外 R² 評估時，網路看似對部分模型有幫助，但增益多半來自預測尺度而非排序：合併 R² 為正的組合全屬樹模型（含 XGBoost），且多數組合的增益只要把 M0 的預測縮放到 M1 的離散程度、名次不變，就能完整重現或超過（市場基準下 18 個組合中的 13 個）。這反映平方損失混合擇時與選股誤差、且對預測離散度敏感的一般性質（Campbell &amp; Thompson, 2008; Gu et al., 2020）；縮放屬事後診斷，不是因果歸因。</p>
+<p>以合併樣本外 R² 評估時，網路似乎對部分模型有幫助，但增益主要來自預測尺度而非排序：合併 R² 為正的組合全屬樹模型（市場基準下三種樹模型的 24 個組合中有 18 個），其中多數的增益僅需將 M0 的預測縮放至 M1 的離散程度（名次不變），即可完整重現或超越（18 個中的 13 個）。這反映平方損失混合擇時與選股誤差、且對預測離散度敏感的一般性質（Campbell &amp; Thompson, 2008; Gu et al., 2020）；縮放屬事後診斷，不是因果歸因。</p>
 </div>
-<p>網路未帶來增量的可能原因有兩類，皆未經本研究檢驗：一是效果本身不存在或微弱，例如連結只反映編製規則、資訊在持股揭露時已反映於價格（Jiang et al., 2014），或已被既有的動量特徵吸收；二是效果存在但本設計無法偵測，例如每天可比較的股票太少，或訓練目標（平方誤差）與評估目標（排序）不一致。後續研究可依編製規則重建規則應有的權重以分離規則成分、引入 ETF 申購贖回資金流，或在橫斷面更大的市場以排序為目標重做。</p>
-<p>本研究的限制包括：市場相對權重仍混合編製規則與追蹤差距，產業分類回填與資料時點差異限制辨識，雙軌結果不能歸因於單一軌道，且 ΔIC 與等效界限皆為事後判準；現有診斷也不足以判定是哪一種機制使預期效果未出現。</p>
+<p>網路未帶來增量的可能原因有兩類，皆未經本研究檢驗：一是效果本身不存在或微弱，例如連結只反映編製規則、資訊在持股揭露時已反映於價格（Jiang et al., 2014），或已被既有的動量特徵吸收；二是效果存在但本設計無法偵測，例如每個交易日可比較的股票數量過少，或訓練目標（平方誤差）與評估目標（排序）不一致。後續研究可依編製規則重建規則應有的權重以分離規則成分、引入 ETF 申購贖回資金流，或在橫斷面更大的市場以排序為目標重新檢驗。</p>
+<p>本研究的限制包括：市場相對權重仍混合編製規則與追蹤誤差，產業分類回填與資料時點差異則限制了識別，雙軌結果不能歸因於單一軌道，且 ΔIC 與等效界限皆為事後判準；現有診斷也不足以判定是哪一種機制使預期效果未出現。</p>
 </section>
 
 <section class="c" id="conclusion">
 <h2>五、結論</h2>
 <ul class="concl">
-<li>在本研究的樣本與設計下，加入去偏的 ETF 共同持股網路與價格共動網路，並未讓模型更能分辨哪些股票之後報酬較高，且多數情境可排除有意義的改善。這排除了一條原本可能的選股路徑，即以 ETF 共同持股關係作為報酬排序的增量資訊來源；但此結論受限於小橫斷面、季度持股與本研究的特徵設計。</li>
-<li>以持股偏離建構網路時，基準的選擇會改變股票之間相似度的正負。若不說明「相對於什麼算多配」，同一份持股也可能建出方向相反的網路而得到無法比較的結論；基準因此應視為研究設計的一部分，事先指定並報告。</li>
-<li>評估預測增量時，合併 R² 可能只反映預測的尺度而非排序能力。若只看合併 R²，研究者可能把「預測變得較保守」誤判為「多了選股資訊」，在本研究中即會誤以為網路對部分樹模型有幫助；因此應同時檢查排序指標，並以不增加排序資訊的尺度改動檢驗指標本身。</li>
+<li>就本研究的樣本與設計而言，加入兩種網路並未提升模型分辨哪些股票之後報酬較高的能力，且多數組合可排除達到事後界限的改善。以 ETF 共同持股關係作為報酬排序增量資訊來源的作法因此未獲支持，可視為排除了一條原本可能的選股路徑；但此結論不及於其他市場、模型與連結定義，也不構成對既有共同持股研究的反駁。</li>
+<li>三種基準下的預測結論一致，但網路結構本身會隨基準改變，相似度甚至可能正負翻轉（第二節示例）。以持股偏離建構網路的研究若不說明「相對於什麼算多配」，同一份持股可能建構出方向相反的網路；基準因此應事先指定並報告。</li>
+<li>合併 R² 可能僅反映預測尺度而非排序能力。若僅據此評估預測增量，可能將「預測變得較保守」誤判為「增加了選股資訊」，本研究即會誤以為網路有助於部分樹模型；因此應同時檢查排序指標，並以不增添排序資訊的尺度調整檢驗指標。</li>
 </ul>
 </section>
 
 <section class="c" id="glossary">
 <h2 style="font-size:24pt">名詞解釋</h2>
 <div class="gloss">
-<p><b>單尾 p</b> 是在網路沒有作用的假設下，觀察到至少同樣好結果的機率，只檢驗「變好」的方向。</p>
-<p><b>排名 p</b> 是置換網路不輸真實網路的比例，計算方式為（不輸真實網路的置換次數 + 1）／（99 + 1），越接近 0 代表真實網路越突出。</p>
-<p><b>無法裁定</b>指事前條款與執行階段的安慰劑排除全部期距後沒有可用的期距；<b>不予裁定</b>指命題的前提不成立。</p>
+<p><b>單尾 p</b> 是在網路無增量（ΔIC ≤ 0）的虛無假設下，觀察到至少同樣大 ΔIC 的機率，只檢驗「變好」的方向。</p>
+<p><b>排名 p</b> 是置換網路不劣於真實網路的比例，即（不劣於真實網路的置換次數 + 1）／（99 + 1），越接近 0，真實網路越優於置換網路。</p>
+<p><b>不支持</b>指未達事前的支持條件，非證明其錯誤；<b>無法裁定</b>指事前條款與執行階段的安慰劑排除全部期距；<b>不予裁定</b>指前提不成立。</p>
 </div>
 </section>
 
@@ -455,6 +458,6 @@ footer{display:flex;justify-content:space-between;align-items:end;font-size:13pt
 </div>
 </main>
 
-<footer><span>海報上的數字皆可追溯至研究專案的匯出檔與核對腳本；研究專案未公開。</span><span>© 2026 黃晨瑋、鐘珮甄、黃苡晴　All rights reserved.｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題</span></footer>
+<footer><span>© 2026 黃晨瑋、鐘珮甄、黃苡晴　All rights reserved.｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題</span></footer>
 </div></body>
 </html>
