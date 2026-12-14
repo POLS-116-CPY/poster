@@ -59,7 +59,7 @@ const FLOOR_PT = { body: 18, table: 14, note: 12, figure: 11 };
       return {
         fonts, cols, pageOverflow, svgCount: svgs.length, clipped, escapes: escapes.slice(0, 10),
         // Header prose (verdict, gist, definitions, author line) is read at the same distance as the columns.
-        min_pt: { body: pt(minOf('.c p, .c ul.concl li, .hero p, .hero .auth')), table: pt(minOf('.c td, .c th')), note: pt(minOf('.note, caption, .references li, .gloss')), figure: pt(figureMin) },
+        min_pt: { body: pt(minOf('.c p, .c ul.concl li, .hero p, .hero .auth')), table: pt(minOf('.c td, .c th')), note: pt(minOf('.note, caption, .references li, .gloss p')), figure: pt(figureMin) },
       };
     }, { MM });
     report.layout = m;
