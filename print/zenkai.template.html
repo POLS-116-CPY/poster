@@ -62,7 +62,8 @@ th{color:var(--ink);font-weight:400;border-bottom:.6mm solid var(--border)}
 .key-row td{background:var(--bg);color:var(--ink)}
 /* The glossary is reference matter, set like the notes and the reference list rather than as body text. */
 .c .gloss p{font-size:16pt;line-height:1.4;margin-bottom:1mm}
-.gloss b{color:var(--ink)}
+/* Glossary terms are the one place outside headings that stays bold. */
+.gloss b{color:var(--ink);font-weight:700}
 .references{list-style:none;columns:2;column-gap:8mm}
 .c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere}
 footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
@@ -96,7 +97,8 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <h2>二、研究方法</h2>
 <h3>（一）研究設計</h3>
 <p>本研究檢驗：模型已納入個股與市場資訊後，加入 ETF 共同配置與股價共動資訊，能否更準確判斷哪些股票之後的報酬較高。為此，同一模型進行兩次樣本外預測：無網路基線 M0 僅用個股與市場特徵，完整模型 M1 另加雙軌網路特徵（軌道 A 為去偏的 ETF 共同持股網路，軌道 B 為扣除大盤、規模、價值等共同因子後的價格共動網路），兩者之差即為增量。</p>
-<div class="side s60"><figure><!--@svg:aria-label="Research design flowchart--></figure><div><p>研究計畫在看到結果之前即指定 Ridge 迴歸為裁定模型，並列出五項命題與裁定規則；XGBoost（Chen &amp; Guestrin, 2016）等樹模型僅作為非線性參照。模型逐季擴張訓練窗口並重新訓練，僅用當時已可取得的資料，預測之後 5、20、30 或 60 個交易日（期距 H）的累積報酬（初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4）。</p></div></div>
+<div class="side s60"><figure><!--@svg:aria-label="Research design flowchart--></figure><div><p>研究計畫在看到結果之前即指定 Ridge 迴歸為裁定模型，並列出五項命題與裁定規則；XGBoost（Chen &amp; Guestrin, 2016）等樹模型僅作為非線性參照。模型逐季擴張訓練窗口並重新訓練，僅用當時已可取得的資料，預測之後 5、20、30 或 60 個交易日（期距 H）的累積報酬（初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4）。</p>
+<p>樣本為至少兩檔 ETF 持有、流動性達標的股票：半導體業每季約 22–36 檔（訓練期平均 22.1、評估期 36.4 檔），金融保險業約 22–26 檔；持股涵蓋 76 檔 ETF 與 1,059 檔個股。</p></div></div>
 <h3>（二）去偏與網路建構</h3>
 <p>去偏是為了讓網路反映 ETF 刻意的配置而非公司規模；不去偏時，大型股會與所有股票相連。本研究將各 ETF 對某股的持股比重減去基準比重，差額即多配或少配的程度，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。</p>
 <div class="side s60"><figure><!--@svg:network-chart--></figure><div><p>主規格以該股占全體上市股票總市值的比重為基準（市場基準），取得結果後另以產業基準與配置基準進行敏感度檢查：產業基準扣除產業內的規模，配置基準再扣除各 ETF 投入該產業的總比重。基準的選擇會實質改變網路：以 2023Q4 的五檔半導體股與三檔 ETF 為例，台積電與聯發科在三種基準下依序為弱正相似、強正相似與負相似。</p>
@@ -166,13 +168,13 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <section class="c" id="glossary">
 <h2 style="font-size:24pt">名詞解釋</h2>
 <div class="gloss">
-<p>合併樣本外 R² 是 M1 相對 M0 減少的預測誤差平方比例（1 − MSE(M1)／MSE(M0)），合併所有股票與交易日計算，同時反映擇時與選股。</p>
-<p>Clark–West 檢定比較巢狀模型（M1 包含 M0）的樣本外預測誤差，檢驗 M1 的誤差是否顯著較小。</p>
-<p>資訊比率是超額報酬除以其波動，依主動管理基本定律約等於 IC 乘以每年獨立押注次數的平方根。</p>
-<p>Newey–West 與 Hansen–Hodrick 標準誤處理 H 日報酬重疊造成的自相關；後者對前 H−1 日的相關給予完整權重，較為保守。</p>
-<p>單尾 p 是在網路無增量（ΔIC ≤ 0）的虛無假設下，觀察到至少同樣大 ΔIC 的機率。</p>
-<p>排名 p 是安慰劑結果不劣於真實結果的比例，即（不劣次數 + 1）／（安慰劑次數 + 1）；第三節的網路置換為 99 次，P4 的重疊替換為 500 次。</p>
-<p>不支持指未達事前的支持條件，非證明其錯誤；無法裁定指事前條款與執行階段的安慰劑排除全部期距；不予裁定指前提不成立。</p>
+<p><b>合併樣本外 R²</b> 是 M1 相對 M0 減少的預測誤差平方比例（1 − MSE(M1)／MSE(M0)），合併所有股票與交易日計算，同時反映擇時與選股。</p>
+<p><b>Clark–West 檢定</b>比較巢狀模型（M1 包含 M0）的樣本外預測誤差，檢驗 M1 的誤差是否顯著較小。</p>
+<p><b>資訊比率</b>是超額報酬除以其波動，依主動管理基本定律約等於 IC 乘以每年獨立押注次數的平方根。</p>
+<p><b>Newey–West 與 Hansen–Hodrick 標準誤</b>處理 H 日報酬重疊造成的自相關；後者對前 H−1 日的相關給予完整權重，較為保守。</p>
+<p><b>單尾 p</b> 是在網路無增量（ΔIC ≤ 0）的虛無假設下，觀察到至少同樣大 ΔIC 的機率。</p>
+<p><b>排名 p</b> 是安慰劑結果不劣於真實結果的比例，即（不劣次數 + 1）／（安慰劑次數 + 1）；第三節的網路置換為 99 次，P4 的重疊替換為 500 次。</p>
+<p><b>不支持</b>指未達事前的支持條件，非證明其錯誤；<b>無法裁定</b>指事前條款與執行階段的安慰劑排除全部期距；<b>不予裁定</b>指前提不成立。</p>
 </div>
 </section>
 

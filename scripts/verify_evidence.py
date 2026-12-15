@@ -593,7 +593,9 @@ p3 = re.search(r'交互作用 F 檢定四期距 \$p\$ 為 ([\d.]+)/([\d.]+)/([\d
 eq('P3 interaction p range (paper §12)', f'{min(map(float, p3)):.2f}–{max(map(float, p3)):.2f}', '0.17–0.75')
 for label, lit in [('training period (paper ch. 5)', '| 訓練 | 2012Q4 -- 2017Q4 |'), ('evaluation period (paper ch. 5)', '| 樣本外評估 | 2018Q1 -- 2025Q4 |'),
                    ('track B window (paper ch. 5)', '再以滾動 52 週窗口計算配對相關'), ('track A kNN (paper ch. 5)', '選取相似度超過 $\\tau=0.05$ 的前 $K=30$ 個鄰居'),
-                   ('network features (paper ch. 3)', 'M1 的 24 個網路特徵')]:
+                   ('network features (paper ch. 3)', 'M1 的 24 個網路特徵'),
+                   ('sample size (paper ch. 5)', '半導體業訓練期平均 22.1 檔（20–26）、評估期 36.4 檔（23–52）；金融保險業穩定在約 22–26 檔'),
+                   ('ETF holdings coverage (paper ch. 5)', '共 108,881 列、76 檔基金、1,059 檔個股、88 季（2004Q1–2025Q4）')]:
     assert lit in paper, lit
     checks.append({'label': label, 'value': lit})
 assert eqj['delta_fl_formula'] == '0.25 / sqrt(N*252/H), N=30'
@@ -622,6 +624,8 @@ PRINT_CLAIMS = [
     ('（H=20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
     ('（市場基準下三種樹模型的 24 個組合中有 18 個）', ['positive pooled cells']),
     ('P4 的重疊替換為 500 次', ['P4 placebo draws']),
+    ('半導體業每季約 22–36 檔（訓練期平均 22.1、評估期 36.4 檔），金融保險業約 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
+    ('持股涵蓋 76 檔 ETF 與 1,059 檔個股', ['ETF holdings coverage (paper ch. 5)']),
     ('（18 個中的 13 個）', ['positive pooled cells', 'matching >= 100% cells']),
 ]
 structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
