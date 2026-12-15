@@ -62,7 +62,8 @@ th{color:var(--ink);font-weight:400;border-bottom:.6mm solid var(--border)}
 .key-row td{background:var(--bg);color:var(--ink)}
 /* The glossary is reference matter, set like the notes and the reference list rather than as body text. */
 .c .gloss p{font-size:16pt;line-height:1.4;margin-bottom:1mm}
-.gloss b{color:var(--ink)}
+/* Glossary terms are the one place outside headings that stays bold. */
+.gloss b{color:var(--ink);font-weight:700}
 .references{list-style:none;columns:2;column-gap:8mm}
 .c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere}
 footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
@@ -166,13 +167,13 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <section class="c" id="glossary">
 <h2 style="font-size:24pt">名詞解釋</h2>
 <div class="gloss">
-<p>合併樣本外 R² 是 M1 相對 M0 減少的預測誤差平方比例（1 − MSE(M1)／MSE(M0)），合併所有股票與交易日計算，同時反映擇時與選股。</p>
-<p>Clark–West 檢定比較巢狀模型（M1 包含 M0）的樣本外預測誤差，檢驗 M1 的誤差是否顯著較小。</p>
-<p>資訊比率是超額報酬除以其波動，依主動管理基本定律約等於 IC 乘以每年獨立押注次數的平方根。</p>
-<p>Newey–West 與 Hansen–Hodrick 標準誤處理 H 日報酬重疊造成的自相關；後者對前 H−1 日的相關給予完整權重，較為保守。</p>
-<p>單尾 p 是在網路無增量（ΔIC ≤ 0）的虛無假設下，觀察到至少同樣大 ΔIC 的機率。</p>
-<p>排名 p 是安慰劑結果不劣於真實結果的比例，即（不劣次數 + 1）／（安慰劑次數 + 1）；第三節的網路置換為 99 次，P4 的重疊替換為 500 次。</p>
-<p>不支持指未達事前的支持條件，非證明其錯誤；無法裁定指事前條款與執行階段的安慰劑排除全部期距；不予裁定指前提不成立。</p>
+<p><b>合併樣本外 R²</b> 是 M1 相對 M0 減少的預測誤差平方比例（1 − MSE(M1)／MSE(M0)），合併所有股票與交易日計算，同時反映擇時與選股。</p>
+<p><b>Clark–West 檢定</b>比較巢狀模型（M1 包含 M0）的樣本外預測誤差，檢驗 M1 的誤差是否顯著較小。</p>
+<p><b>資訊比率</b>是超額報酬除以其波動，依主動管理基本定律約等於 IC 乘以每年獨立押注次數的平方根。</p>
+<p><b>Newey–West 與 Hansen–Hodrick 標準誤</b>處理 H 日報酬重疊造成的自相關；後者對前 H−1 日的相關給予完整權重，較為保守。</p>
+<p><b>單尾 p</b> 是在網路無增量（ΔIC ≤ 0）的虛無假設下，觀察到至少同樣大 ΔIC 的機率。</p>
+<p><b>排名 p</b> 是安慰劑結果不劣於真實結果的比例，即（不劣次數 + 1）／（安慰劑次數 + 1）；第三節的網路置換為 99 次，P4 的重疊替換為 500 次。</p>
+<p><b>不支持</b>指未達事前的支持條件，非證明其錯誤；<b>無法裁定</b>指事前條款與執行階段的安慰劑排除全部期距；<b>不予裁定</b>指前提不成立。</p>
 </div>
 </section>
 
