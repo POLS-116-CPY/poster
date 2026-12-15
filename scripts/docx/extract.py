@@ -31,9 +31,10 @@ blocks.append({'type': 'title', 'runs': runs(hero.h1)})
 blocks.append({'type': 'subtitle', 'runs': runs(hero.select_one('.subtitle'))})
 blocks.append({'type': 'authors', 'runs': runs(hero.select_one('.auth'))})
 ab = hero.select_one('.abstract')
-ab.select_one('b.label').decompose()
-blocks.append({'type': 'h1', 'runs': [{'text': '摘要'}]})
-blocks.append({'type': 'para', 'indent': True, 'runs': runs(ab)})
+if ab is not None:  # the poster dropped its abstract in December 2026; keep older builds working
+    ab.select_one('b.label').decompose()
+    blocks.append({'type': 'h1', 'runs': [{'text': '摘要'}]})
+    blocks.append({'type': 'para', 'indent': True, 'runs': runs(ab)})
 
 def table(t):
     rows = []
@@ -59,7 +60,8 @@ def walk(el):
             if 'note' in cls:
                 blocks.append({'type': 'note', 'runs': runs(c)})
             else:
-                blocks.append({'type': 'para', 'indent': not c.find_parent(class_='gloss'), 'runs': runs(c)})
+                flush = c.find_parent(class_='gloss') is not None or 'rq-main' in cls
+                blocks.append({'type': 'para', 'indent': not flush, 'runs': runs(c)})
         elif c.name == 'div' and 'note' in cls:
             blocks.append({'type': 'note', 'runs': runs(c)})
         elif c.name == 'figure':
@@ -68,8 +70,8 @@ def walk(el):
             blocks.append({'type': 'image', 'name': key})
         elif c.name == 'table':
             blocks.append(table(c))
-        elif c.name == 'ul':
-            kind = 'ref' if 'references' in cls else 'bullet'
+        elif c.name in ('ul', 'ol'):
+            kind = 'ref' if 'references' in cls else 'numbered' if c.name == 'ol' else 'bullet'
             for li in c.find_all('li', recursive=False):
                 blocks.append({'type': kind, 'runs': runs(li)})
         elif c.name == 'div' and 'box' in cls:

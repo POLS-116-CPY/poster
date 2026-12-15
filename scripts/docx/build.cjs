@@ -21,8 +21,8 @@ const captions = { flowchart: '圖 1　研究設計：M0 與 M1 的比較流程'
   'equivalence-chart': '圖 3　ΔIC 的單尾上界與等效界限 δH', 'delta-table': '表 1　Ridge 模型加入網路後的 ΔIC（M1 − M0）', verdict: '表 2　研究命題的正式裁定' };
 // δH in captions is set with a subscripted H, as in the text.
 const capRuns = text => text.split(/(δH)/).filter(Boolean).map(s => s === 'δH'
-  ? [new TextRun({ text: 'δ', size: 20, bold: true, font: HEAD }), new TextRun({ text: 'H', size: 20, bold: true, font: HEAD, subScript: true })]
-  : [new TextRun({ text: s, size: 20, bold: true, font: HEAD })]).flat();
+  ? [new TextRun({ text: 'δ', size: 20, font: HEAD }), new TextRun({ text: 'H', size: 20, font: HEAD, subScript: true })]
+  : [new TextRun({ text: s, size: 20, font: HEAD })]).flat();
 const caption = text => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 200 }, keepLines: true, children: capRuns(text) });
 
 const thin = { style: BorderStyle.SINGLE, size: 4, color: 'BFBFBF' };
@@ -44,7 +44,7 @@ function buildTable(t) {
         shading: (row.key || row.sep || c.th && ri === 0) ? { type: ShadingType.CLEAR, color: 'auto', fill: ri === 0 ? 'E8EBF0' : 'F4F2ED' } : undefined,
         borders: { top: ri === 0 ? { style: BorderStyle.SINGLE, size: 8, color: '1B2A4A' } : none, left: none, bottom: thin, right: none },
         children: [new Paragraph({ alignment: right ? AlignmentType.RIGHT : AlignmentType.LEFT, spacing: { line: 276 },
-          children: toRuns(c.runs, { size: 19, bold: c.th || undefined, color: c.red ? RED : c.muted ? MUTED : undefined }) })],
+          children: toRuns(c.runs, { size: 19, color: c.red ? RED : c.muted ? MUTED : undefined }) })],
       });
     }),
   }));
@@ -69,6 +69,7 @@ for (const b of blocks) {
       border: inBox ? boxBorder : undefined, shading: inBox ? { type: ShadingType.CLEAR, color: 'auto', fill: 'F0F7ED' } : undefined,
       spacing: { after: 120 }, children: toRuns(b.runs) })); break;
     case 'note': children.push(new Paragraph({ spacing: { after: 160 }, children: toRuns(b.runs, { size: 19, color: MUTED }) })); break;
+    case 'numbered': children.push(new Paragraph({ numbering: { reference: 'rq', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80 }, children: toRuns(b.runs) })); break;
     case 'bullet': children.push(new Paragraph({ numbering: { reference: 'concl', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 120 }, children: toRuns(b.runs) })); break;
     case 'ref': children.push(new Paragraph({ indent: { left: 720, hanging: 720 }, spacing: { after: 80, line: 300 }, children: toRuns(b.runs, { size: 21 }) })); break;
     case 'box_start': inBox = true; break;
@@ -83,7 +84,7 @@ for (const b of blocks) {
       break;
     }
     case 'table':
-      children.push(new Paragraph({ spacing: { before: 120, after: 60 }, keepNext: true, alignment: AlignmentType.CENTER, children: [new TextRun({ text: captions[b.id], size: 20, bold: true, font: HEAD })] }));
+      children.push(new Paragraph({ spacing: { before: 120, after: 60 }, keepNext: true, alignment: AlignmentType.CENTER, children: [new TextRun({ text: captions[b.id], size: 20, font: HEAD })] }));
       children.push(buildTable(b));
       children.push(new Paragraph({ spacing: { after: 60 }, children: [] }));
       break;
@@ -101,7 +102,7 @@ const doc = new Document({
       { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Normal', quickFormat: true, run: { font: HEAD, size: 26, bold: true, color: '1B2A4A' }, paragraph: { spacing: { before: 240, after: 100 }, keepNext: true, outlineLevel: 1 } },
     ],
   },
-  numbering: { config: [{ reference: 'concl', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 480, hanging: 360 } } } }] }] },
+  numbering: { config: [{ reference: 'rq', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 480, hanging: 360 } } } }] }, { reference: 'concl', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 480, hanging: 360 } } } }] }] },
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [

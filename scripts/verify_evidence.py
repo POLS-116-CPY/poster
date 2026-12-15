@@ -639,7 +639,8 @@ for phrase, labels in PRINT_CLAIMS:
     residual = residual.replace(norm(phrase), ' ')
 # What is left may hold only structural numbers: horizons, the 24 = 3 × 2 × 4 combinations, 99 draws, 95%,
 # proposition and quarter labels, ETF codes, the cohort, and the years of works in the reference list.
-cited_years = {re.search(r'\((\d{4})\)', t).group(1) for t in plist}
+# Years of in-text citations are checked against the thesis reference list below.
+cited_years = {m.group(2) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
 untraced = sorted(numtok(residual) - structural_print - cited_years)
 assert not untraced, f'untraced numbers in print: {untraced}'
 checks.append({'label': 'print number audit', 'value': f'{len(PRINT_CLAIMS)} claim phrases bound to their checks; the rest structural'})
@@ -649,7 +650,11 @@ for text in plist:
     eq('print APA reference', text, re.sub(r' https?://\S+$', '', line))
 listed = {(re.match(r'([^,]+),', t).group(1), re.search(r'\((\d{4})\)', t).group(1)) for t in plist}
 cited = {(m.group(1), m.group(2)) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
-eq('print citations match the reference list', sorted(cited), sorted(listed))
+# The print list is a selection (主要參考文獻): every listed work is cited, and every cited work is in the thesis list.
+assert listed <= cited, f'listed but not cited: {sorted(listed - cited)}'
+for name, year in sorted(cited):
+    assert re.search(rf'^{re.escape(name)},[^\n]*\({year}\)', paper, re.M), f'cited in print but not in the thesis references: {name} {year}'
+checks.append({'label': 'print citations', 'value': f'{len(listed)} listed, all cited; {len(cited)} cited, all in the thesis references'})
 for leak in ['/Users/', 'file://', 'data/tej', 'data/pipeline', '.venv', 'scratchpad', '網頁版']:
     assert leak not in str(pdoc), leak
 

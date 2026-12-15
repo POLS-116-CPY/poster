@@ -17,13 +17,13 @@
     "cols": [
       {
         "col": 1,
-        "height_mm": 907.3,
-        "slack_mm": 6.3
+        "height_mm": 965.1,
+        "slack_mm": 8.1
       },
       {
         "col": 2,
-        "height_mm": 907.3,
-        "slack_mm": 6.6
+        "height_mm": 965.1,
+        "slack_mm": 12.9
       }
     ],
     "pageOverflow": 0,
