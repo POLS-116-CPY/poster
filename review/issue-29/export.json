@@ -17,29 +17,24 @@
     "cols": [
       {
         "col": 1,
-        "height_mm": 864.4,
-        "slack_mm": 1.4
+        "height_mm": 965.1,
+        "slack_mm": 8.1
       },
       {
         "col": 2,
-        "height_mm": 864.4,
-        "slack_mm": 1.7
-      },
-      {
-        "col": 3,
-        "height_mm": 864.4,
-        "slack_mm": 3.6
+        "height_mm": 965.1,
+        "slack_mm": 12.9
       }
     ],
     "pageOverflow": 0,
-    "svgCount": 4,
+    "svgCount": 3,
     "clipped": [],
     "escapes": [],
     "min_pt": {
       "body": 18,
-      "table": 17,
-      "note": 15.5,
-      "figure": 11.67
+      "table": 15.5,
+      "note": 12,
+      "figure": 11.12
     }
   },
   "pdf": {

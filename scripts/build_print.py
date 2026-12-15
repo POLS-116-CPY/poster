@@ -1,25 +1,18 @@
-"""Assemble the 全開 portrait print edition from the web poster.
+"""Assemble the 全開 portrait print edition.
 
 python scripts/build_print.py
-Requires segno (pip install segno) for the QR code; generated locally, no online service.
 
-The print edition must be a subset of index.html (issue #29): figures and the ΔIC
-table are copied verbatim, and every number in the shortened prose must already
-appear in the web text, so a typo cannot introduce a value the evidence check
-(verify_evidence.py) never saw.
+Figures and the ΔIC table are copied verbatim from index.html, which is no longer published
+but stays the source of those blocks. Numbers and references in the print text are checked
+against the research exports and the paper by verify_evidence.py, which reads print/zenkai.html.
 """
 from pathlib import Path
-import html
-import io
 import re
 import sys
-
-import segno
 
 root = Path(__file__).resolve().parents[1]
 web = (root / 'index.html').read_text(encoding='utf-8')
 template = (root / 'print' / 'zenkai.template.html').read_text(encoding='utf-8')
-WEB_URL = 'https://pols-116-cpy.github.io/poster/'
 
 
 def block(tag, marker):
@@ -30,61 +23,41 @@ def block(tag, marker):
     return m.group(0)
 
 
-def qr():
-    buf = io.BytesIO()
-    segno.make(WEB_URL, error='m').save(buf, kind='svg', border=0, xmldecl=False,
-                                        nl=False, omitsize=True, dark='#1B2A4A',
-                                        svgclass='qr')
-    return buf.getvalue().decode()
+# Labels in the copied blocks that the print wording replaces; numbers and data attributes stay as copied
+# (verify_evidence.py compares them with the source).
+RELABEL = {
+    '排名 p：亂配網路不輸真實網路的比例（無條件排列）': '排名 p：置換網路不劣於真實網路的比例（無條件置換）',
+    '以下兩列是 p 值，不是 ΔIC：各取八個組合中最小者（未經多重比較校正），低於 0.05 才算支持「網路有幫助」，三種基準皆未達到':
+        '以下兩列為 p 值而非 ΔIC，取各基準八個組合中的最小者（未經多重比較校正）；p 低於 0.05 方視為支持「網路有幫助」，三種基準皆未達此標準',
+    '過去報酬、波動、周轉率、大盤等': '過去報酬、波動、週轉率、大盤等',
+    '再加鄰居的近期報酬、網路位置等（合計約 42 個）': '加入鄰居的近期報酬、網路位置等（合計約 42 個）',
+    'M0 與 M1 用同一種模型比較：': 'M0 與 M1 採用同一種模型比較：',
+    '每個預測日，兩者各排股票名次，與之後 H 日累積報酬的實際名次比對，再取平均（IC）': '每個預測日，兩者各自排序股票，與之後 H 日累積報酬的實際名次比較，並於評估期取平均（IC）',
+    '之後逐季擴張重訓': '之後逐季擴張並重新訓練',
+    '期距 H＝5／20／30／60': '期距 H=5／20／30／60',
+    '+0.763～+0.999': '+0.763 至 +0.999',
+    '−0.910～−0.885': '−0.910 至 −0.885',
+    '餘弦 ≥ +0.5（線寬隨絕對值）': '餘弦 ≥ +0.5（線寬隨絕對值增大）',
+    '圖中只畫 |餘弦| ≥ 0.5；預測用的軌道 A 則連餘弦 &gt; τ = 0.05 的正相似鄰居，負相似不連。': '圖中僅繪示 |餘弦| ≥ 0.5 者；預測所用的軌道 A 僅連結餘弦 &gt; τ=0.05 的正相似鄰居。',
+    '界限以右為「未能排除」': '界限以右為「無法排除」',
+}
 
 
 def inject(m):
     kind, key = m.group(1), m.group(2)
-    if kind == 'qr':
-        return qr()
     attr = key if '=' in key else f'id="{key}"'
-    return block(kind, attr)
+    out = block(kind, attr)
+    for old, new in RELABEL.items():
+        out = out.replace(old, new)
+    return out
 
 
-out = re.sub(r'<!--@(svg|table|qr):?([^>]*?)-->', inject, template)
-
-
-def visible(doc):
-    doc = re.sub(r'<(style|script|title|desc)\b.*?</\1>', ' ', doc, flags=re.S)
-    doc = re.sub(r'<svg class="qr".*?</svg>', ' ', doc, flags=re.S)
-    doc = re.sub(r'<[^>]+>', ' ', doc)
-    return html.unescape(doc).replace('−', '-').replace('–', '-')
-
-
-NUM = r'[+-]?\d[\d,]*(?:\.\d+)?%?'
-print_text = visible(out)
-
-# Numbers: each whole token, with its sign and decimals, must occur in the web text.
-# Whole tokens, not substrings: a mistyped 0.07 would otherwise pass inside 0.074.
-web_tokens = set(re.findall(NUM, visible(web)))
-tokens = sorted(set(re.findall(NUM, print_text)))
-missing = [t for t in tokens if t not in web_tokens]
-if missing:
-    sys.exit(f'numbers absent from index.html: {missing}')
-
-# References: print has no list (the QR leads to the web edition's), so every work cited
-# in print must be an entry of the web reference list.
-cites = set()
-for group in re.findall(r'[（(]([^（()）]*\d{4}[^（()）]*)[）)]', print_text) + \
-        re.findall(r'([A-Z][^，。；（()]*?\s*[（(]\d{4}[）)])', print_text):
-    for part in re.split(r'[;；、]', group):
-        m = re.search(r'([A-Z][A-Za-z–\- ]+?)(?:,| et al\.| &| and|\s*[（(])', part)
-        y = re.search(r'(\d{4})', part)
-        if m and y:
-            cites.add((m.group(1).strip(), y.group(1)))
-listed = set()
-for entry in re.findall(r'<li>(.*?)</li>', web.partition('class="references"')[2].partition('</ul>')[0], re.S):
-    t = visible(entry)
-    listed.add((re.match(r'\s*([^,]+),', t).group(1).strip(), re.search(r'\((\d{4})\)', t).group(1)))
-if not cites <= listed:
-    sys.exit(f'cited in print but not in the web reference list: {sorted(cites - listed)}')
-
+out = re.sub(r'<!--@(svg|table):?([^>]*?)-->', inject, template)
+assert '<!--@' not in out, 'unresolved placeholder'
+assert '亂配' not in out, 'informal term 亂配 left in print'
+# A relabel whose source text changed would silently do nothing.
+for old, new in RELABEL.items():
+    assert new in out, f'relabel did not apply: {old[:30]}'
 (root / 'print' / 'zenkai.html').write_text(out, encoding='utf-8')
-han = len(re.findall(r'[一-鿿]', print_text))
-print(f'print/zenkai.html: {len(tokens)} numeric tokens found in index.html; '
-      f'{len(cites)} citations in the web reference list; {han} Han characters')
+han = len(re.findall(r'[一-鿿]', re.sub(r'<[^>]+>', ' ', out)))
+print(f'print/zenkai.html: {han} Han characters')

@@ -443,6 +443,7 @@ for v in ['6/8', '0.074', '0.041', '0.020–0.071', '0.253–0.990']:
 p4 = js('docs/findings/25-p4-overlap-placebo.json')
 p4r = csvrows('docs/findings/25-p4-overlap-placebo.csv')
 eq('P4 over-rejection', f'{p4["reject_rate_range"][0]:.1%}–{p4["reject_rate_range"][1]:.1%}', '22.4%–60.4%')
+eq('P4 placebo draws', p4['draws'], 500)
 eq('P4 rank p', f'{min(float(r["p_rank"]) for r in p4r):.2f}–{max(float(r["p_rank"]) for r in p4r):.2f}', '0.45–0.85')
 p4row = [c for c in cells('verdict-table') if c[0] == 'P4'][0][3]
 for v in ['22.4%–60.4%', '0.45–0.85', 'H=60']:
@@ -486,6 +487,7 @@ nw, hh = rc['equivalence']['NW'], rc['equivalence']['HH']
 eq('NW Bonferroni FL (recomputed)', f"{nw['excl_fl_bonf8']}/24", f"{excl('excl_fl_bonf8')}/24")
 eq('HH Bonferroni FL', f"{hh['excl_fl_bonf8']}/24", '18/24')
 eq('HH Bonferroni fixed', f"{hh['excl_fixed_bonf8']}/24", '16/24')
+eq('HH Bonferroni FL market', f"{hh['excl_fl_bonf8_market']}/8", '4/8')
 eq('NW Bonferroni fixed', f"{nw['excl_fixed_bonf8']}/24", '18/24')
 eq('HH/NW SE ratio', '–'.join(f'{x:.2f}' for x in hh['se_ratio_hh_over_nw']), '1.14–1.26')
 eq('HH market financials long UB', '–'.join(f'{x:.3f}' for x in hh['market_fin_long_ub_bonf8']), '0.017–0.028')
@@ -571,6 +573,90 @@ eq('highest impact lambda', max(float(r['lambda_mi']) for r in cm), 0.003)
 for lit in ['1/4、四基線 0/4', '第 10 百分位', '六種注入強度 × 100 次', '單邊 0.1425%，另含賣方證交稅 0.3%', '單邊約 30 bp']:
     assert lit in visible, lit
 checks.append({'label': 'reader definitions', 'value': 'gates 1/4 0/4; inclusion 60 days, 10th pct; injection 8 × 6 × 100 = 4,800; costs 0.1425% 0.3% 30 bp (s14_economic.py)'})
+
+# ---- Print edition: the only published output from 2026-12; its numbers and references are checked here ----
+pdoc = BeautifulSoup((poster / 'print' / 'zenkai.html').read_text(encoding='utf-8'), 'html.parser')
+# Figures and the ΔIC table are copied from index.html, whose copies were verified above; prove the numbers are unchanged.
+for sel in ['#network-chart', '#delta-table', '#equivalence-chart', 'svg[aria-label^="Research design flowchart"]']:
+    # Labels may be reworded for print (build_print.RELABEL); every number and data attribute must match in order.
+    nums = lambda el: re.findall(r'[−+-]?\d[\d,]*(?:\.\d+)?', str(el))
+    assert pdoc.select_one(sel) is not None and nums(pdoc.select_one(sel)) == nums(soup.select_one(sel)), sel
+    pdoc.select_one(sel).decompose()
+plist = [li.get_text(' ', strip=True) for li in pdoc.select('.references li')]
+for li in pdoc.select('.references'):
+    li.decompose()
+for s in pdoc(['style', 'title']):
+    s.decompose()
+ptext = pdoc.get_text(' ', strip=True)
+# Print-only figures quoted from the paper (they appear in index.html but were never checked there).
+p3 = re.search(r'交互作用 F 檢定四期距 \$p\$ 為 ([\d.]+)/([\d.]+)/([\d.]+)/([\d.]+)', paper).groups()
+eq('P3 interaction p range (paper §12)', f'{min(map(float, p3)):.2f}–{max(map(float, p3)):.2f}', '0.17–0.75')
+for label, lit in [('training period (paper ch. 5)', '| 訓練 | 2012Q4 -- 2017Q4 |'), ('evaluation period (paper ch. 5)', '| 樣本外評估 | 2018Q1 -- 2025Q4 |'),
+                   ('track B window (paper ch. 5)', '再以滾動 52 週窗口計算配對相關'), ('track A kNN (paper ch. 5)', '選取相似度超過 $\\tau=0.05$ 的前 $K=30$ 個鄰居'),
+                   ('network features (paper ch. 3)', 'M1 的 24 個網路特徵')]:
+    assert lit in paper, lit
+    checks.append({'label': label, 'value': lit})
+assert eqj['delta_fl_formula'] == '0.25 / sqrt(N*252/H), N=30'
+checks.append({'label': 'δ_H formula', 'value': '0.25 / sqrt(30*252/H)'})
+checks.append({'label': 'HH not excluded', 'value': 'semiconductor H=60 in all benchmarks; market financial H=20/30/60'})
+# Each number in the print prose sits in a phrase bound to the checks that verified it: changing a number in
+# print breaks the phrase, and changing a phrase here requires every bound check's value inside it.
+PRINT_CLAIMS = [
+    ('每個交易日可比較的股票有限（約 22–36 檔）', ['cross-section size']),
+    ('僅排序約 22–36 檔股票', ['cross-section size']),
+    ('初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4', ['training period (paper ch. 5)', 'evaluation period (paper ch. 5)']),
+    ('（相似度高於 τ=0.05，至多 30 檔）', ['track A kNN (paper ch. 5)']),
+    ('因子殘差相關挑選鄰居（52 週）', ['track B window (paper ch. 5)']),
+    ('兩軌合計 24 個候選網路特徵', ['network features (paper ch. 3)']),
+    ('半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）', ['ranking ability lost/半導體業', 'ranking ability lost/金融保險業']),
+    ('（表末列，排名 p 最小為 0.08）', ['unconditional ΔIC rank min']),
+    ('交互作用在四個期距皆不顯著（p=0.17–0.75）', ['P3 interaction p range (paper §12)']),
+    ('（名目 5%，實際 22.4%–60.4%），經排列校準後仍不顯著（排名 p 為 0.45–0.85）', ['P4 over-rejection', 'P4 rank p']),
+    ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
+    ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
+    ('三種基準的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60', ['HH not excluded']),
+    ('每期對約 30 檔股票排序、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25／√(30·252／H)）', ['δ_H formula']),
+    ('（重新訓練 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
+    ('（排名 p 最小為 0.09，無條件置換為 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
+    ('ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
+    ('（H=20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
+    ('（市場基準下三種樹模型的 24 個組合中有 18 個）', ['positive pooled cells']),
+    ('P4 的重疊替換為 500 次', ['P4 placebo draws']),
+    ('（18 個中的 13 個）', ['positive pooled cells', 'matching >= 100% cells']),
+]
+structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
+numtok = lambda s: {x.replace(',', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s)}
+by_label = {}
+for c in checks:
+    by_label.setdefault(c['label'], []).append(str(c['value']))
+residual = norm(ptext)
+for phrase, labels in PRINT_CLAIMS:
+    assert norm(phrase) in residual, f'print claim missing or changed: {phrase}'
+    allowed = set().union(*(numtok(v) for label in labels for v in by_label[label]))
+    for label in labels:
+        assert any(numtok(v) & numtok(phrase) for v in by_label[label]), f'{label} not reflected in: {phrase}'
+    assert numtok(phrase) - structural_print <= allowed, f'unverified numbers {sorted(numtok(phrase) - structural_print - allowed)} in: {phrase}'
+    residual = residual.replace(norm(phrase), ' ')
+# What is left may hold only structural numbers: horizons, the 24 = 3 × 2 × 4 combinations, 99 draws, 95%,
+# proposition and quarter labels, ETF codes, the cohort, and the years of works in the reference list.
+# Years of in-text citations are checked against the thesis reference list below.
+cited_years = {m.group(2) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
+untraced = sorted(numtok(residual) - structural_print - cited_years)
+assert not untraced, f'untraced numbers in print: {untraced}'
+checks.append({'label': 'print number audit', 'value': f'{len(PRINT_CLAIMS)} claim phrases bound to their checks; the rest structural'})
+# References: each entry is the paper's APA line without its DOI; the list and the in-text citations match exactly.
+for text in plist:
+    line = next(l.replace('*', '') for l in paper.splitlines() if l.startswith(text.split(' (')[0]))
+    eq('print APA reference', text, re.sub(r' https?://\S+$', '', line))
+listed = {(re.match(r'([^,]+),', t).group(1), re.search(r'\((\d{4})\)', t).group(1)) for t in plist}
+cited = {(m.group(1), m.group(2)) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
+# The print list is a selection (主要參考文獻): every listed work is cited, and every cited work is in the thesis list.
+assert listed <= cited, f'listed but not cited: {sorted(listed - cited)}'
+for name, year in sorted(cited):
+    assert re.search(rf'^{re.escape(name)},[^\n]*\({year}\)', paper, re.M), f'cited in print but not in the thesis references: {name} {year}'
+checks.append({'label': 'print citations', 'value': f'{len(listed)} listed, all cited; {len(cited)} cited, all in the thesis references'})
+for leak in ['/Users/', 'file://', 'data/tej', 'data/pipeline', '.venv', 'scratchpad', '網頁版']:
+    assert leak not in str(pdoc), leak
 
 research_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
 manifest = {'research_commit': research_sha, 'scope':'Aggregate export consistency; no model rerun, raw TEJ access, or provenance certification',
