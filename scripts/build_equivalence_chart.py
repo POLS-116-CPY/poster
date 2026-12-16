@@ -38,12 +38,12 @@ def f(v):
 out = ['<div aria-label="ΔIC 等效界限圖" class="chart-scroll" role="region" tabindex="0">',
        f'<svg aria-labelledby="eq-title eq-desc" id="equivalence-chart" role="img" viewbox="0 0 660 {H}">',
        '<title id="eq-title">Ridge 雙軌 ΔIC 的單尾上界與事後等效界限（24 格，Hansen–Hodrick 標準誤）</title>',
-       '<desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到 Hansen–Hodrick 標準誤下的未校正單尾 95% 上界，虛線再延伸到 Bonferroni-8 上界；紅色短豎線為該期距的等效界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>']
+       '<desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到 Hansen–Hodrick 標準誤下的未校正單尾 95% 上界，虛線再延伸到 Bonferroni 上界（越過界限者加粗）；橘色短豎線為該期距的等效界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>']
 # Legend: two lines above the plot.
 out += [f'<circle cx="14" cy="12" fill="var(--accent)" r="3.5"></circle><text fill="var(--ink-2)" font-size="12" x="24" y="16">ΔIC 點估計</text>',
         f'<line stroke="var(--accent)" stroke-width="2" x1="108" x2="136" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="142" y="16">未校正單尾 95% 上界</text>',
-        f'<line stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="282" x2="310" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="316" y="16">Bonferroni-8 上界</text>',
-        f'<line stroke="var(--neg)" stroke-width="2.5" x1="14" x2="14" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="24" y="38">等效界限 <tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="9" font-style="italic">H</tspan></text>',
+        f'<line stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="282" x2="310" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="316" y="16">Bonferroni 上界</text>',
+        f'<line stroke="#C8791E" stroke-width="2.5" x1="14" x2="14" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="24" y="38">等效界限 <tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="9" font-style="italic">H</tspan></text>',
         f'<line stroke="var(--ink-3)" stroke-dasharray="1.5 3" stroke-width="1.5" x1="142" x2="142" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="152" y="38">固定 0.01 界限</text>']
 bottom = Y0 + 8 * 3 * ROW + 7 * GAP
 for k in range(-5, 5):
@@ -60,14 +60,14 @@ for g, ((ind, ind_label), h) in enumerate((i, h) for i in industries for h in ho
     delta_fl = float(cells[0]['delta_fl'])
     assert all(abs(float(c['delta_fl']) - delta_fl) < 1e-15 for c in cells)
     out.append(f'<text fill="var(--ink)" font-size="12" x="8" y="{top + ROW + 10.5}">{ind_label} {h} 日</text>')
-    out.append(f'<line data-bound="fl" data-horizon="{h}" data-industry="{ind}" data-value="{delta_fl!r}" stroke="var(--neg)" stroke-width="2.5" '
+    out.append(f'<line data-bound="fl" data-horizon="{h}" data-industry="{ind}" data-value="{delta_fl!r}" stroke="#C8791E" stroke-width="2.5" '
                f'x1="{f(sx(delta_fl))}" x2="{f(sx(delta_fl))}" y1="{top - 1}" y2="{top + 3 * ROW + 1}"></line>')
     for r, ((b, b_label), c) in enumerate(zip(baselines, cells)):
         y = top + r * ROW + ROW / 2
         est, ub, ub8 = float(c['delta_ic']), float(c['hh_ub_unadj']), float(c['hh_ub_bonf8'])
         attrs = f'data-baseline="{b}" data-horizon="{h}" data-industry="{ind}"'
         out.append(f'<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="{f(y + 4)}">{b_label}</text>')
-        out.append(f'<line {attrs} data-ub-bonf8="{ub8!r}" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="{f(sx(ub))}" x2="{f(sx(ub8))}" y1="{f(y)}" y2="{f(y)}"></line>')
+        out.append(f'<line {attrs} data-ub-bonf8="{ub8!r}" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="{3.5 if ub8 >= delta_fl else 1.5}" x1="{f(sx(ub))}" x2="{f(sx(ub8))}" y1="{f(y)}" y2="{f(y)}"></line>')
         out.append(f'<line {attrs} data-ub-unadj="{ub!r}" stroke="var(--accent)" stroke-width="2" x1="{f(sx(est))}" x2="{f(sx(ub))}" y1="{f(y)}" y2="{f(y)}"></line>')
         out.append(f'<circle {attrs} cx="{f(sx(est))}" cy="{f(y)}" data-value="{est!r}" fill="var(--accent)" r="3.5"></circle>')
 out.append('</svg></div>')
