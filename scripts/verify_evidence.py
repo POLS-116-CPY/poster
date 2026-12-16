@@ -643,6 +643,8 @@ for label, lit in [('training period (paper ch. 5)', '| 訓練 | 2012Q4 -- 2017Q
                    ('industry backfill (paper ch. 5)', '2012Q2–2016Q1 共 16 季使用最早可得的 2016-01-26 標籤，並加註為回填；其前視上界為 4 年，僅限訓練期'),
                    ('features per track (paper ch. 5)', '價格軌道 | 鄰居加權報酬／波動率／流動性、Neff、HHI、MomSpread、$\\Delta$Corr、AvgCorr、EigenCent$\\Delta$、BtwCent | 12 |'),
                    ('ETF track features (paper ch. 5)', 'ETF 軌道 | 鄰居加權報酬／波動率／流動性、Neff、HHI、MomSpread、$\\Delta$W、TotalOverlap、EigenCent$\\Delta$、BtwCent | 12 |'),
+                   ('liquidity screen (paper ch. 5)', '| 流動性 | 過去 60 日平均每日成交周轉 > TWSE 第 10 百分位 |'),
+                   ('price source (paper ch. 5)', '| 個股股價、成交量、除權息調整後報酬 | TEJ 股價資料庫（保留已下市標的） | 每日 |'),
                    ('ETF holdings coverage (paper ch. 5)', '共 108,881 列、76 檔基金、1,059 檔個股、88 季（2004Q1–2025Q4）')]:
     assert lit in paper, lit
     checks.append({'label': label, 'value': lit})
@@ -674,7 +676,8 @@ PRINT_CLAIMS = [
     ('（市場基準下三種樹模型的 24 格中有 18 格），但其中 16 格的 ΔIC 為負', ['positive pooled cells', 'positive pooled cells with negative ΔIC']),
     ('P4 的安慰劑為 500 次', ['P4 placebo draws']),
     ('半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔（每季 20–52 檔），金融保險業每季 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
-    ('持股涵蓋 76 檔 ETF 與 1,059 檔個股', ['ETF holdings coverage (paper ch. 5)']),
+    ('持股取自 MOPS，涵蓋 76 檔 ETF 與 1,059 檔個股', ['ETF holdings coverage (paper ch. 5)']),
+    ('流動性合格（過去 60 日平均周轉率高於全體上市股第 10 百分位）', ['liquidity screen (paper ch. 5)']),
     ('每軌 12 個，包括鄰居加權的報酬、波動與流動性', ['features per track (paper ch. 5)', 'ETF track features (paper ch. 5)']),
     ('市場基準下，0056 未持有台積電', ['example flip reasons']),
     ('0053、0056 在產業內低配台積電、超配聯發科', ['example flip reasons']),

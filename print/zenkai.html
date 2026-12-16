@@ -137,7 +137,7 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <!-- Timeline annotation -->
 <text fill="var(--ink-3)" font-size="9" text-anchor="middle" x="220" y="247">初始訓練 2012–2017，之後逐季擴張並重新訓練 ｜ 樣本外評估 2018–2025（約 1,948 個交易日）</text>
 </svg></figure><div><p>研究計畫於取得結果前即指定 Ridge 迴歸為裁定模型，並列出五項命題與裁定規則；XGBoost（Chen &amp; Guestrin, 2016）僅作為非線性參照，LightGBM 與 CatBoost 為計畫書外的補充。模型逐季擴張訓練窗口並重新訓練，持股依揭露期限落後一季使用，預測未來 5、20、30 或 60 個交易日（期距 <i>H</i>）的累積報酬。</p>
-<p>樣本為至少兩檔 ETF 持有、流動性合格者：半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔<span class="nw">（每季 20–52 檔）</span>，金融保險業每季 <span class="nw">22–26</span> 檔；持股涵蓋 76 檔 ETF 與 1,059 檔個股。</p></div></div>
+<p>樣本為至少兩檔 ETF 持有、流動性合格（過去 60 日平均周轉率高於全體上市股第 10 百分位）者：半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔<span class="nw">（每季 20–52 檔）</span>，金融保險業每季 <span class="nw">22–26</span> 檔；持股取自 MOPS，涵蓋 76 檔 ETF 與 1,059 檔個股；股價與報酬取自臺灣經濟新報（TEJ）。</p></div></div>
 <h3>（二）去偏與網路建構</h3>
 <p>去偏是為了讓網路反映 ETF 相對市場的偏離，而非被廣泛持有本身；不去偏時，幾乎被所有 ETF 持有的大型股會與每檔股票正相似。本研究將各 ETF 對某股的持股權重減去基準權重，差額即超配或低配的程度，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。三種基準的差別在於偏離中保留哪些成分。市場基準（主規格）以該股占全體上市股票總市值的比重為基準，偏離同時包含 ETF 的產業配置與產業內選股；產業基準以該股在產業內的市值比 <i>c</i> 為基準，移除產業內的規模差異，但僅部分移除產業配置；配置基準以 ETF 投入該產業的總權重 <i>a</i> 乘以 <i>c</i> 為基準，僅保留產業內相對市值的超配或低配，即產業內的選股傾向。後兩者為事後進行的敏感度分析。</p>
 <div class="side s60n"><figure><svg aria-labelledby="network-title network-desc" id="network-chart" role="img" viewbox="0 0 660 362">
