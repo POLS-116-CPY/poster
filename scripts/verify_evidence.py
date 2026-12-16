@@ -383,6 +383,8 @@ fig_excl = sum(float(l['data-ub-bonf8']) < float(next(t for t in soup.select('#e
                if t['data-industry'] == l['data-industry'] and t['data-horizon'] == l['data-horizon'])['data-value'])
                for l in soup.select('#equivalence-chart line[data-ub-bonf8]'))
 eq('figure Bonferroni exclusions', f'{fig_excl}/24', '18/24')
+# The print says the dashed ends that cross the red tick are the six cells named above.
+eq('dashed ends crossing δ_H', 24 - fig_excl, 6)
 # Beside the chart: the six cells left are all negative point estimates whose bounds are wide because H is long,
 # and the fixed 0.01 bound under the same Hansen–Hodrick SE.
 hh = list(hhcells.values())
@@ -663,6 +665,7 @@ PRINT_CLAIMS = [
     ('三種基準下的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60', ['HH not excluded']),
     ('這六格的 ΔIC 皆為負，無法排除是因為期距長、上界較寬（H=60 的標準誤約為 H=5 的四至五倍）', ['HH not excluded are negative', 'HH SE ratio H60/H5 floor']),
     ('改以固定界限 0.01 時為 16/24', ['HH fixed 0.01 exclusions']),
+    ('點線則為固定界限 0.01', ['HH fixed 0.01 exclusions']),
     ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
     ('重新訓練 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
     ('（排名 p 最小為 0.09，無條件排列為 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
