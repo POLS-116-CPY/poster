@@ -604,8 +604,8 @@ checks.append({'label': 'HH not excluded', 'value': 'semiconductor H=60 in all b
 # Each number in the print prose sits in a phrase bound to the checks that verified it: changing a number in
 # print breaks the phrase, and changing a phrase here requires every bound check's value inside it.
 PRINT_CLAIMS = [
-    ('每個交易日可比較的股票有限（約 22–36 檔）', ['cross-section size']),
-    ('僅排序約 22–36 檔股票', ['cross-section size']),
+    ('每個交易日可比較的股票有限（平均約 22–36 檔）', ['cross-section size']),
+    ('平均僅排序約 22–36 檔股票', ['cross-section size']),
     ('初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4', ['training period (paper ch. 5)', 'evaluation period (paper ch. 5)']),
     ('（相似度高於 τ=0.05，至多 30 檔）', ['track A kNN (paper ch. 5)']),
     ('因子殘差相關挑選鄰居（52 週）', ['track B window (paper ch. 5)']),
@@ -624,7 +624,7 @@ PRINT_CLAIMS = [
     ('（H=20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
     ('（市場基準下三種樹模型的 24 個組合中有 18 個）', ['positive pooled cells']),
     ('P4 的重疊替換為 500 次', ['P4 placebo draws']),
-    ('半導體業每季約 22–36 檔（訓練期平均 22.1、評估期 36.4 檔），金融保險業約 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
+    ('半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔（每季 20–52），金融保險業每季 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
     ('持股涵蓋 76 檔 ETF 與 1,059 檔個股', ['ETF holdings coverage (paper ch. 5)']),
     ('（18 個中的 13 個）', ['positive pooled cells', 'matching >= 100% cells']),
 ]
