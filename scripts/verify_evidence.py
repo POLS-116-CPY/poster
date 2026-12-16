@@ -383,6 +383,19 @@ fig_excl = sum(float(l['data-ub-bonf8']) < float(next(t for t in soup.select('#e
                if t['data-industry'] == l['data-industry'] and t['data-horizon'] == l['data-horizon'])['data-value'])
                for l in soup.select('#equivalence-chart line[data-ub-bonf8]'))
 eq('figure Bonferroni exclusions', f'{fig_excl}/24', '18/24')
+# Beside the chart: the six cells left are all negative point estimates whose bounds are wide because H is long,
+# and the fixed 0.01 bound under the same Hansen–Hodrick SE.
+hh = list(hhcells.values())
+left = [r for r in hh if float(r['hh_ub_bonf8']) >= float(r['delta_fl'])]
+eq('HH not excluded are negative', (len(left), all(float(r['delta_ic']) < 0 for r in left), sorted({int(r['horizon']) for r in left})), (6, True, [20, 30, 60]))
+checks[-1]['value'] = f'6 cells at H 20/30/60, all ΔIC < 0'
+se = {(r['source'], r['industry'], int(r['horizon'])): float(r['hh_se']) for r in hh}
+ratios = [se[(b, i, 60)] / se[(b, i, 5)] for b, i, h in se if h == 60]
+eq('HH SE ratio H60/H5 floor', (int(min(ratios)), int(max(ratios))), (4, 5))
+checks[-1]['value'] = f'H 60 / H 5 SE ratio {min(ratios):.2f}–{max(ratios):.2f}'
+fx = float(eqj['delta_fixed'])
+eq('HH fixed 0.01 exclusions', (fx, sum(float(r['hh_ub_unadj']) < fx for r in hh), sum(float(r['hh_ub_bonf8']) < fx for r in hh)), (0.01, 22, 16))
+checks[-1]['value'] = '0.01: unadjusted 22/24, Bonferroni 16/24'
 near('fixed bound x', soup.select_one('#equivalence-chart line[data-bound="fixed"]')['x1'], sx(eqj['delta_fixed']), 1e-3)
 assert eqj['delta_fl_formula'] == '0.25 / sqrt(N*252/H), N=30'
 eq('δ_H values', '／'.join(f'{eqj["delta_fl"][str(h)]:.4f}' for h in horizons), '0.0064／0.0129／0.0157／0.0223')
@@ -645,9 +658,11 @@ PRINT_CLAIMS = [
     ('（表末列，排名 p 最小為 0.08）', ['unconditional ΔIC rank min']),
     ('交互作用在四個期距皆不顯著（p=0.17–0.75）', ['P3 interaction p range (paper §12)']),
     ('（名目 5%，實際 22.4%–60.4%），經排列校準後仍不顯著（排名 p 為 0.45–0.85）', ['P4 over-rejection', 'P4 rank p']),
-    ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
+    ('（18/24；採 Newey–West 標準誤時為 23/24；', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
     ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
-    ('三種基準的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60', ['HH not excluded']),
+    ('三種基準下的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60', ['HH not excluded']),
+    ('這六格的 ΔIC 皆為負，無法排除是因為期距長、上界較寬（H=60 的標準誤約為 H=5 的四至五倍）', ['HH not excluded are negative', 'HH SE ratio H60/H5 floor']),
+    ('改以固定界限 0.01 時為 16/24', ['HH fixed 0.01 exclusions']),
     ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
     ('重新訓練 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
     ('（排名 p 最小為 0.09，無條件排列為 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
