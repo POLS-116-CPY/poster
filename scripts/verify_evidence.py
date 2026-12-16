@@ -239,6 +239,7 @@ eq('remaining matching upper percent', f'{max(remainder):.0%}', '84%')
 example = js('docs/findings/22-poster-debiasing-example.json')
 first_example_check = len(checks)
 etfs, ex_stocks = example['meta']['etf_order'], example['stocks']
+eq('example ETFs', '、'.join(etfs), '0050、0053、0056')
 assert etfs == ['0050', '0053', '0056'] and list(ex_stocks) == ['2330', '2454', '3034', '2379', '2303']
 
 
@@ -632,7 +633,7 @@ PRINT_CLAIMS = [
     ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
     ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
     ('三種基準的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60', ['HH not excluded']),
-    ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25／√(30·252／H)）', ['δ_H formula']),
+    ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
     ('重新訓練 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
     ('（排名 p 最小為 0.09，無條件排列為 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
     ('ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
@@ -641,9 +642,10 @@ PRINT_CLAIMS = [
     ('P4 的安慰劑為 500 次', ['P4 placebo draws']),
     ('半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔（每季 20–52 檔），金融保險業每季 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
     ('持股涵蓋 76 檔 ETF 與 1,059 檔個股', ['ETF holdings coverage (paper ch. 5)']),
+    ('偏離向量以 0050、0053、0056 三檔 ETF', ['example ETFs']),
     ('18 格中有 13 格的增益', ['positive pooled cells', 'matching >= 100% cells']),
 ]
-structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
+structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '95', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
 numtok = lambda s: {x.replace(',', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s)}
 by_label = {}
 for c in checks:

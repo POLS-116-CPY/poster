@@ -71,7 +71,8 @@ def walk(el):
         elif c.name == 'table':
             blocks.append(table(c))
         elif c.name in ('ul', 'ol'):
-            kind = 'ref' if 'references' in cls else 'numbered' if c.name == 'ol' else 'bullet'
+            # Research questions carry their own P1–P5 labels, so they get no list marker.
+            kind = 'ref' if 'references' in cls else 'rq' if 'rq' in cls else 'numbered' if c.name == 'ol' else 'bullet'
             for li in c.find_all('li', recursive=False):
                 blocks.append({'type': kind, 'runs': runs(li)})
         elif c.name == 'div' and 'box' in cls:
