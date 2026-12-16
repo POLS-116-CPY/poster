@@ -1,5 +1,6 @@
 // npm install --no-save playwright; node scripts/export_print.cjs [out-dir]
-// Renders print/zenkai.html to poster.pdf (全開 787 × 1092 mm, portrait) and fails on any layout or PDF defect.
+// Renders print/zenkai.html to poster.pdf (全開 787 × 1092 mm, portrait) and fails on any layout or PDF defect,
+// then rasterises that PDF to poster-300dpi.jpg so the print shop's fallback can never lag behind the PDF.
 // PW_CHROMIUM may point at an already-installed Chromium when the bundled build is absent.
 const { chromium } = require('playwright');
 const fs = require('node:fs');
@@ -93,6 +94,16 @@ const FLOOR_PT = { body: 18, table: 14, note: 12, figure: 11 };
   // Selectable text proves the page was not rasterised.
   const text = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8' });
   assert(text.includes('研究背景與動機'), 'PDF text is not selectable');
+
+  // Fallback for print shops whose RIP rejects the PDF (its fonts are Type 3, which some preflights flag).
+  // Rasterised from the checked PDF itself, so it carries exactly the same content.
+  const DPI = 300;
+  const jpgPath = path.join(root, 'poster-300dpi.jpg');
+  execFileSync('pdftoppm', ['-r', String(DPI), '-jpeg', '-jpegopt', 'quality=92', '-singlefile', pdfPath, jpgPath.replace(/\.jpg$/, '')], { stdio: ['ignore', 'ignore', 'ignore'] });
+  const px = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', '-g', 'dpiWidth', jpgPath], { encoding: 'utf8' });
+  const [pw, ph, dpi] = ['pixelWidth', 'pixelHeight', 'dpiWidth'].map(k => +px.match(new RegExp(k + ':\\s+([\\d.]+)'))[1]);
+  assert(Math.abs(pw - PAGE.w / 25.4 * DPI) < 3 && Math.abs(ph - PAGE.h / 25.4 * DPI) < 3 && dpi === DPI, `JPG is ${pw} x ${ph} at ${dpi} dpi`);
+  report.jpg = { px: [pw, ph], dpi, mb: +(fs.statSync(jpgPath).size / 1e6).toFixed(1) };
 
   report.pdf = { pages, size_mm: [+(w / 72 * 25.4).toFixed(1), +(h / 72 * 25.4).toFixed(1)] };
   fs.writeFileSync(path.join(out, 'export.json'), JSON.stringify(report, null, 2) + '\n');
