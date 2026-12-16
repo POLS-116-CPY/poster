@@ -70,6 +70,7 @@ for (const b of blocks) {
       spacing: { after: 120 }, children: toRuns(b.runs) })); break;
     case 'note': children.push(new Paragraph({ spacing: { after: 160 }, children: toRuns(b.runs, { size: 19, color: MUTED }) })); break;
     case 'numbered': children.push(new Paragraph({ numbering: { reference: 'rq', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80 }, children: toRuns(b.runs) })); break;
+    case 'rq': children.push(new Paragraph({ indent: { left: 360 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80 }, children: toRuns(b.runs) })); break;
     case 'bullet': children.push(new Paragraph({ numbering: { reference: 'concl', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 120 }, children: toRuns(b.runs) })); break;
     case 'ref': children.push(new Paragraph({ indent: { left: 720, hanging: 720 }, spacing: { after: 80, line: 300 }, children: toRuns(b.runs, { size: 21 }) })); break;
     case 'box_start': inBox = true; break;
