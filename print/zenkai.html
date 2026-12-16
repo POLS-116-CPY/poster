@@ -418,7 +418,7 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <circle data-baseline="allocation" data-horizon="60" data-industry="金融保險業" cx="261.906" cy="488" data-value="-0.0391964373874911" fill="var(--accent)" r="3.5"></circle>
 </svg></figure><div>
 <p>無法排除的六格是：三種基準下的半導體 <span class="nw"><i>H</i> = 60</span>，以及市場基準的金融保險 <span class="nw"><i>H</i> = 20</span>、30 與 60。這六格的 ΔIC 皆為負，無法排除是因為期距長、上界較寬（<span class="nw"><i>H</i> = 60</span> 的標準誤約為 <span class="nw"><i>H</i> = 5</span> 的四至五倍），而非出現改善跡象。</p>
-<p>等效界限 <i>δ</i><sub><i>H</i></sub> 是每期對約 30 檔股票排序、每 <i>H</i> 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（<span class="nw"><i>δ</i><sub><i>H</i></sub> = 0.25/√(30·252/<i>H</i>)</span>），屬事後設定。圖中線段右端為 ΔIC 的單尾上界（採 Hansen–Hodrick 標準誤；實線未校正，虛線經校正），落在紅線左側即可排除該幅度的改善。</p>
+<p>等效界限 <i>δ</i><sub><i>H</i></sub> 是每期對約 30 檔股票排序、每 <i>H</i> 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（<span class="nw"><i>δ</i><sub><i>H</i></sub> = 0.25/√(30·252/<i>H</i>)</span>），屬事後設定。圖中線段右端為 ΔIC 的單尾上界（採 Hansen–Hodrick 標準誤；實線未校正，虛線經校正），落在紅線左側即可排除該幅度的改善；虛線越過紅線者即上述六格，點線則為固定界限 0.01。</p>
 <p>顯著性檢定僅在短期距有足夠的檢定力（注入已知強度的訊號並重新訓練 4,800 次；<span class="nw"><i>H</i> = 5</span> 平均 ΔIC +0.014 時偵測率 97% 以上，<span class="nw"><i>H</i> = 20</span> 為 +0.017 時僅 20%）。長期距的判斷因此主要依賴界限，但界限在長期距是否會錯誤排除真實改善，本研究並未檢驗。</p>
 </div></div>
 <h3>（四）安慰劑與穩健性</h3>
