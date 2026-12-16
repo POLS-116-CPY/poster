@@ -240,6 +240,17 @@ example = js('docs/findings/22-poster-debiasing-example.json')
 first_example_check = len(checks)
 etfs, ex_stocks = example['meta']['etf_order'], example['stocks']
 eq('example ETFs', '、'.join(etfs), '0050、0053、0056')
+# The print explains why 台積電–聯發科 flips sign across baselines; each clause is a sign pattern in the example data.
+tsmc_x, mtk_x = ex_stocks['2330'], ex_stocks['2454']
+sign = lambda v: ''.join('+' if x > 0 else '-' if x < 0 else '0' for x in v)
+eq('example flip reasons', {'sign order': '/'.join(etfs),
+    'market 台積電': sign(tsmc_x['residual_market']), 'market 聯發科': sign(mtk_x['residual_market']),
+    '0056 holds 台積電': tsmc_x['holdings_B'][2],
+    'a < 1': all(v < 1 for v in example['allocation_a_semis'].values()),
+    'sector 台積電': sign(tsmc_x['residual_sector']), 'sector 聯發科': sign(mtk_x['residual_sector']),
+    'allocation 台積電': sign(tsmc_x['residual_allocation']), 'allocation 聯發科': sign(mtk_x['residual_allocation'])},
+   {'sign order': '0050/0053/0056', 'market 台積電': '++-', 'market 聯發科': '+++', '0056 holds 台積電': 0.0, 'a < 1': True,
+    'sector 台積電': '---', 'sector 聯發科': '---', 'allocation 台積電': '+--', 'allocation 聯發科': '+++'})
 assert etfs == ['0050', '0053', '0056'] and list(ex_stocks) == ['2330', '2454', '3034', '2379', '2303']
 
 
@@ -533,6 +544,8 @@ for lit in ['41.91–42.00', '36–43 個區間', 'M0 恆為 20.00 個', '絕對
     assert lit in paper, lit
     checks.append({'label': 'feature count/screen (paper ch. 6)', 'value': lit})
 assert 'M0 固定 20 個' in ftext
+# The print rounds the per-quarter M1 count (41.91–42.00 in ch. 6) to 約 42.
+checks.append({'label': 'M1 feature count (paper ch. 6, rounded)', 'value': f"約 {round(float('41.91'))} (41.91–42.00)"})
 # 'main' repeats the market baseline; count the three baselines once each.
 three = [r for r in inference['delta_ic'] if r['source'] in ('market', 'sector', 'allocation')]
 only_etf = [r for r in three if r['candidate'] == 'M1_noPrice']
@@ -613,6 +626,8 @@ for label, lit in [('training period (paper ch. 5)', '| 訓練 | 2012Q4 -- 2017Q
                    ('network features (paper ch. 3)', 'M1 的 24 個網路特徵'),
                    ('sample size (paper ch. 5)', '半導體業訓練期平均 22.1 檔（20–26）、評估期 36.4 檔（23–52）；金融保險業穩定在約 22–26 檔'),
                    ('industry backfill (paper ch. 5)', '2012Q2–2016Q1 共 16 季使用最早可得的 2016-01-26 標籤，並加註為回填；其前視上界為 4 年，僅限訓練期'),
+                   ('features per track (paper ch. 5)', '價格軌道 | 鄰居加權報酬／波動率／流動性、Neff、HHI、MomSpread、$\\Delta$Corr、AvgCorr、EigenCent$\\Delta$、BtwCent | 12 |'),
+                   ('ETF track features (paper ch. 5)', 'ETF 軌道 | 鄰居加權報酬／波動率／流動性、Neff、HHI、MomSpread、$\\Delta$W、TotalOverlap、EigenCent$\\Delta$、BtwCent | 12 |'),
                    ('ETF holdings coverage (paper ch. 5)', '共 108,881 列、76 檔基金、1,059 檔個股、88 季（2004Q1–2025Q4）')]:
     assert lit in paper, lit
     checks.append({'label': label, 'value': lit})
@@ -642,6 +657,11 @@ PRINT_CLAIMS = [
     ('P4 的安慰劑為 500 次', ['P4 placebo draws']),
     ('半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔（每季 20–52 檔），金融保險業每季 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
     ('持股涵蓋 76 檔 ETF 與 1,059 檔個股', ['ETF holdings coverage (paper ch. 5)']),
+    ('每軌 12 個，包括鄰居加權的報酬、波動與流動性', ['features per track (paper ch. 5)', 'ETF track features (paper ch. 5)']),
+    ('市場基準下，0056 未持有台積電', ['example flip reasons']),
+    ('0053、0056 在產業內低配台積電、超配聯發科', ['example flip reasons']),
+    ('納入 M1（合計約 42 個）', ['M1 feature count (paper ch. 6, rounded)']),
+    ('即可重現或超越 18 格中 13 格的合併', ['positive pooled cells', 'matching >= 100% cells']),
     ('偏離向量以 0050、0053、0056 三檔 ETF', ['example ETFs']),
     ('18 格中有 13 格的增益', ['positive pooled cells', 'matching >= 100% cells']),
 ]

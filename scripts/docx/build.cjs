@@ -54,8 +54,8 @@ function buildTable(t) {
 const children = [];
 let inBox = false;
 // Schema order for borders is top, left, bottom, right.
-const boxBorder = { top: { style: BorderStyle.SINGLE, size: 6, color: '276B3E', space: 4 }, left: { style: BorderStyle.SINGLE, size: 6, color: '276B3E', space: 6 },
-  bottom: { style: BorderStyle.SINGLE, size: 6, color: '276B3E', space: 4 }, right: { style: BorderStyle.SINGLE, size: 6, color: '276B3E', space: 6 } };
+const boxBorder = { top: { style: BorderStyle.SINGLE, size: 6, color: '1B2A4A', space: 4 }, left: { style: BorderStyle.SINGLE, size: 6, color: '1B2A4A', space: 6 },
+  bottom: { style: BorderStyle.SINGLE, size: 6, color: '1B2A4A', space: 4 }, right: { style: BorderStyle.SINGLE, size: 6, color: '1B2A4A', space: 6 } };
 for (const b of blocks) {
   switch (b.type) {
     case 'title': children.push(new Paragraph({ heading: HeadingLevel.TITLE, alignment: AlignmentType.CENTER, children: toRuns(b.runs) })); break;
@@ -63,10 +63,10 @@ for (const b of blocks) {
     case 'authors': children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 360 }, children: toRuns(b.runs, { size: 21, color: '39475C' }) })); break;
     case 'h1': children.push(new Paragraph({ heading: HeadingLevel.HEADING_1, children: toRuns(b.runs) })); break;
     case 'h2': children.push(inBox
-      ? new Paragraph({ border: boxBorder, shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'F0F7ED' }, spacing: { before: 120, after: 60 }, keepNext: true, children: toRuns(b.runs, { bold: true, color: '276B3E', font: HEAD }) })
+      ? new Paragraph({ border: boxBorder, shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'FFFFFF' }, spacing: { before: 120, after: 60 }, keepNext: true, children: toRuns(b.runs, { bold: true, color: '1B2A4A', font: HEAD }) })
       : new Paragraph({ heading: HeadingLevel.HEADING_2, children: toRuns(b.runs) })); break;
     case 'para': children.push(new Paragraph({ indent: b.indent ? { firstLine: 480 } : undefined, alignment: AlignmentType.JUSTIFIED,
-      border: inBox ? boxBorder : undefined, shading: inBox ? { type: ShadingType.CLEAR, color: 'auto', fill: 'F0F7ED' } : undefined,
+      border: inBox ? boxBorder : undefined, shading: inBox ? { type: ShadingType.CLEAR, color: 'auto', fill: 'FFFFFF' } : undefined,
       spacing: { after: 120 }, children: toRuns(b.runs) })); break;
     case 'note': children.push(new Paragraph({ spacing: { after: 160 }, children: toRuns(b.runs, { size: 19, color: MUTED }) })); break;
     case 'numbered': children.push(new Paragraph({ numbering: { reference: 'rq', level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { after: 80 }, children: toRuns(b.runs) })); break;
