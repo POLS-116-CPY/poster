@@ -226,6 +226,11 @@ for col, spec in enumerate(['M1', 'M0'], 1):
 positive = [r for r in decomp if float(r['r2_pooled']) > 0]
 eq('positive pooled cells', len(positive), 18)
 eq('matching >= 100% cells', sum(float(r['shrink_share']) >= 1 for r in positive), 13)
+# Direct evidence that pooled R² rose without better ranking: ΔIC of the same tree-model cells (main spec, results/10_stats).
+icrows = {(r['industry'], r['horizon'], r['model'], r['spec']): float(r['mean_ic']) for r in csvrows('results/10_stats/ic.csv')}
+dic = [icrows[(r['industry'], r['horizon'], r['model'], 'M1')] - icrows[(r['industry'], r['horizon'], r['model'], 'M0')] for r in positive]
+assert all(r['model'] != 'ridge' for r in positive)
+eq('positive pooled cells with negative ΔIC', sum(d < 0 for d in dic), 16)
 remainder = [float(r['shrink_share']) for r in positive if float(r['shrink_share']) < 1]
 eq('remaining matching lower percent', f'{min(remainder):.0%}', '66%')
 eq('remaining matching upper percent', f'{max(remainder):.0%}', '84%')
@@ -336,7 +341,10 @@ first_28 = len(checks)
 eqv = csvrows('docs/findings/24-delta-ic-equivalence.csv')
 eqj = js('docs/findings/24-delta-ic-equivalence.json')
 assert len(eqv) == 24
-X0, X1, LO, HI = 190, 645, -0.055, 0.03
+X0, X1, LO, HI = 190, 645, -0.055, 0.045
+# The chart draws the Hansen–Hodrick bounds (findings/28), the SE the text counts; ΔIC and δ_H must agree with findings/24.
+hhcells = {(r['source'], r['industry'], r['horizon']): r for r in csvrows('docs/findings/28-equivalence-hh.csv')}
+assert len(hhcells) == 24
 sx = lambda v: X0 + (float(v) - LO) / (HI - LO) * (X1 - X0)
 for r in eqv:
     key = {'data-baseline': r['source'], 'data-industry': r['industry'], 'data-horizon': r['horizon']}
@@ -346,15 +354,23 @@ for r in eqv:
     near('equivalence estimate x', dot['cx'], sx(r['delta_ic']), 1e-3)
     unadj = next(l for l in lines if l.get('data-ub-unadj'))
     bonf = next(l for l in lines if l.get('data-ub-bonf8'))
-    near('equivalence unadjusted bound', unadj['data-ub-unadj'], r['ub_unadj'], 1e-15)
-    near('equivalence unadjusted x', unadj['x2'], sx(r['ub_unadj']), 1e-3)
-    near('equivalence Bonferroni bound', bonf['data-ub-bonf8'], r['ub_bonf8'], 1e-15)
-    near('equivalence Bonferroni x', bonf['x2'], sx(r['ub_bonf8']), 1e-3)
+    hc = hhcells[(r['source'], r['industry'], r['horizon'])]
+    near('HH and NW files share ΔIC', hc['delta_ic'], r['delta_ic'], 1e-15)
+    near('HH and NW files share δ_H', hc['delta_fl'], r['delta_fl'], 1e-15)
+    near('equivalence unadjusted bound (HH)', unadj['data-ub-unadj'], hc['hh_ub_unadj'], 1e-15)
+    near('equivalence unadjusted x', unadj['x2'], sx(hc['hh_ub_unadj']), 1e-3)
+    near('equivalence Bonferroni bound (HH)', bonf['data-ub-bonf8'], hc['hh_ub_bonf8'], 1e-15)
+    near('equivalence Bonferroni x', bonf['x2'], sx(hc['hh_ub_bonf8']), 1e-3)
 for h in horizons:
     for ind in industries:
         (tick,) = [l for l in soup.select('#equivalence-chart line[data-bound="fl"]') if l['data-industry'] == ind and l['data-horizon'] == str(h)]
         near(f'δ_H/{h}', tick['data-value'], eqj['delta_fl'][str(h)], 1e-15)
         near(f'δ_H x/{h}', tick['x1'], sx(eqj['delta_fl'][str(h)]), 1e-3)
+# What a reader counts on the figure must equal the stated count: dashed ends left of their δ_H tick.
+fig_excl = sum(float(l['data-ub-bonf8']) < float(next(t for t in soup.select('#equivalence-chart line[data-bound="fl"]')
+               if t['data-industry'] == l['data-industry'] and t['data-horizon'] == l['data-horizon'])['data-value'])
+               for l in soup.select('#equivalence-chart line[data-ub-bonf8]'))
+eq('figure Bonferroni exclusions', f'{fig_excl}/24', '18/24')
 near('fixed bound x', soup.select_one('#equivalence-chart line[data-bound="fixed"]')['x1'], sx(eqj['delta_fixed']), 1e-3)
 assert eqj['delta_fl_formula'] == '0.25 / sqrt(N*252/H), N=30'
 eq('δ_H values', '／'.join(f'{eqj["delta_fl"][str(h)]:.4f}' for h in horizons), '0.0064／0.0129／0.0157／0.0223')
@@ -595,6 +611,7 @@ for label, lit in [('training period (paper ch. 5)', '| 訓練 | 2012Q4 -- 2017Q
                    ('track B window (paper ch. 5)', '再以滾動 52 週窗口計算配對相關'), ('track A kNN (paper ch. 5)', '選取相似度超過 $\\tau=0.05$ 的前 $K=30$ 個鄰居'),
                    ('network features (paper ch. 3)', 'M1 的 24 個網路特徵'),
                    ('sample size (paper ch. 5)', '半導體業訓練期平均 22.1 檔（20–26）、評估期 36.4 檔（23–52）；金融保險業穩定在約 22–26 檔'),
+                   ('industry backfill (paper ch. 5)', '2012Q2–2016Q1 共 16 季使用最早可得的 2016-01-26 標籤，並加註為回填；其前視上界為 4 年，僅限訓練期'),
                    ('ETF holdings coverage (paper ch. 5)', '共 108,881 列、76 檔基金、1,059 檔個股、88 季（2004Q1–2025Q4）')]:
     assert lit in paper, lit
     checks.append({'label': label, 'value': lit})
@@ -604,9 +621,7 @@ checks.append({'label': 'HH not excluded', 'value': 'semiconductor H=60 in all b
 # Each number in the print prose sits in a phrase bound to the checks that verified it: changing a number in
 # print breaks the phrase, and changing a phrase here requires every bound check's value inside it.
 PRINT_CLAIMS = [
-    ('每個交易日可比較的股票有限（平均約 22–36 檔）', ['cross-section size']),
-    ('平均僅排序約 22–36 檔股票', ['cross-section size']),
-    ('初始訓練期 2012Q4–2017Q4，評估期 2018Q1–2025Q4', ['training period (paper ch. 5)', 'evaluation period (paper ch. 5)']),
+    ('每個交易日納入排序的股票有限（平均約 22–36 檔）', ['cross-section size']),
     ('（相似度高於 τ=0.05，至多 30 檔）', ['track A kNN (paper ch. 5)']),
     ('因子殘差相關挑選鄰居（52 週）', ['track B window (paper ch. 5)']),
     ('兩軌合計 24 個候選網路特徵', ['network features (paper ch. 3)']),
@@ -617,16 +632,16 @@ PRINT_CLAIMS = [
     ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
     ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
     ('三種基準的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60', ['HH not excluded']),
-    ('每期對約 30 檔股票排序、每 H 日換倉時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25／√(30·252／H)）', ['δ_H formula']),
-    ('（重新訓練 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
-    ('（排名 p 最小為 0.09，無條件置換為 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
+    ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25／√(30·252／H)）', ['δ_H formula']),
+    ('重新訓練 4,800 次；H=5 平均 ΔIC +0.014 時偵測率 97% 以上，H=20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
+    ('（排名 p 最小為 0.09，無條件排列為 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
     ('ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
     ('（H=20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
-    ('（市場基準下三種樹模型的 24 個組合中有 18 個）', ['positive pooled cells']),
-    ('P4 的重疊替換為 500 次', ['P4 placebo draws']),
-    ('半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔（每季 20–52），金融保險業每季 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
+    ('（市場基準下三種樹模型的 24 格中有 18 格），但其中 16 格的 ΔIC 為負', ['positive pooled cells', 'positive pooled cells with negative ΔIC']),
+    ('P4 的安慰劑為 500 次', ['P4 placebo draws']),
+    ('半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔（每季 20–52 檔），金融保險業每季 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
     ('持股涵蓋 76 檔 ETF 與 1,059 檔個股', ['ETF holdings coverage (paper ch. 5)']),
-    ('（18 個中的 13 個）', ['positive pooled cells', 'matching >= 100% cells']),
+    ('18 格中有 13 格的增益', ['positive pooled cells', 'matching >= 100% cells']),
 ]
 structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
 numtok = lambda s: {x.replace(',', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s)}
