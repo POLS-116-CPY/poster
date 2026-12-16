@@ -1,8 +1,11 @@
 """Draw the ΔIC equivalence figure from the research repo's aggregate export.
 
 python scripts/build_equivalence_chart.py --research-root /path/to/POLS-116-CPY
-Reads docs/findings/24-delta-ic-equivalence.csv (24 cells, post hoc bounds) and
-rewrites the block between the equivalence-chart markers in index.html.
+Reads docs/findings/28-equivalence-hh.csv (24 cells; Hansen–Hodrick upper bounds, the SE the
+poster text and thesis §8.6 use for the equivalence claim) and rewrites the block between the
+equivalence-chart markers in index.html. It drew the Newey–West bounds of findings/24 until
+2026-12-16, while the text beside it counted the HH result: a reader counting segments got
+23/24 against a stated 18/24.
 """
 from pathlib import Path
 import argparse
@@ -12,11 +15,11 @@ import re
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--research-root', type=Path, required=True)
 args = parser.parse_args()
-rows = list(csv.DictReader((args.research_root / 'docs/findings/24-delta-ic-equivalence.csv').read_text(encoding='utf-8-sig').splitlines()))
+rows = list(csv.DictReader((args.research_root / 'docs/findings/28-equivalence-hh.csv').read_text(encoding='utf-8-sig').splitlines()))
 assert len(rows) == 24, len(rows)
 
 # Shared with scripts/verify_evidence.py, which re-derives every coordinate from these constants.
-X0, X1, LO, HI = 190, 645, -0.055, 0.03
+X0, X1, LO, HI = 190, 645, -0.055, 0.045  # HH Bonferroni bounds reach +0.0394
 Y0, ROW, GAP = 56, 16, 8
 H = Y0 + 8 * 3 * ROW + 7 * GAP + 48
 industries = [('半導體業', '半導體'), ('金融保險業', '金融保險')]
@@ -34,16 +37,16 @@ def f(v):
 
 out = ['<div aria-label="ΔIC 等效界限圖" class="chart-scroll" role="region" tabindex="0">',
        f'<svg aria-labelledby="eq-title eq-desc" id="equivalence-chart" role="img" viewbox="0 0 660 {H}">',
-       '<title id="eq-title">Ridge 雙軌 ΔIC 的單尾上界與事後等效界限（24 個組合）</title>',
-       '<desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到未校正單尾 95% 上界，虛線再延伸到 Bonferroni-8 上界；紅色短豎線為該期距的基本定律界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>']
+       '<title id="eq-title">Ridge 雙軌 ΔIC 的單尾上界與事後等效界限（24 格，Hansen–Hodrick 標準誤）</title>',
+       '<desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到 Hansen–Hodrick 標準誤下的未校正單尾 95% 上界，虛線再延伸到 Bonferroni-8 上界；紅色短豎線為該期距的等效界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>']
 # Legend: two lines above the plot.
 out += [f'<circle cx="14" cy="12" fill="var(--accent)" r="3.5"></circle><text fill="var(--ink-2)" font-size="12" x="24" y="16">ΔIC 點估計</text>',
         f'<line stroke="var(--accent)" stroke-width="2" x1="108" x2="136" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="142" y="16">未校正單尾 95% 上界</text>',
         f'<line stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="282" x2="310" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="316" y="16">Bonferroni-8 上界</text>',
-        f'<line stroke="var(--neg)" stroke-width="2.5" x1="14" x2="14" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="24" y="38">δ<tspan baseline-shift="sub" font-size="9">H</tspan> 基本定律界限</text>',
-        f'<line stroke="var(--ink-3)" stroke-dasharray="1.5 3" stroke-width="1.5" x1="142" x2="142" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="152" y="38">固定 0.01 敏感度界限</text>']
+        f'<line stroke="var(--neg)" stroke-width="2.5" x1="14" x2="14" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="24" y="38">等效界限 δ<tspan baseline-shift="sub" font-size="9">H</tspan></text>',
+        f'<line stroke="var(--ink-3)" stroke-dasharray="1.5 3" stroke-width="1.5" x1="142" x2="142" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="152" y="38">固定 0.01 界限</text>']
 bottom = Y0 + 8 * 3 * ROW + 7 * GAP
-for k in range(-5, 4):
+for k in range(-5, 5):
     v = k / 100
     out.append(f'<line stroke="var(--grid)" x1="{f(sx(v))}" x2="{f(sx(v))}" y1="{Y0 - 4}" y2="{bottom + 4}"></line>')
     label = '0' if k == 0 else f'{v:+.2f}'.replace('-', '−')
@@ -61,14 +64,14 @@ for g, ((ind, ind_label), h) in enumerate((i, h) for i in industries for h in ho
                f'x1="{f(sx(delta_fl))}" x2="{f(sx(delta_fl))}" y1="{top - 1}" y2="{top + 3 * ROW + 1}"></line>')
     for r, ((b, b_label), c) in enumerate(zip(baselines, cells)):
         y = top + r * ROW + ROW / 2
-        est, ub, ub8 = float(c['delta_ic']), float(c['ub_unadj']), float(c['ub_bonf8'])
+        est, ub, ub8 = float(c['delta_ic']), float(c['hh_ub_unadj']), float(c['hh_ub_bonf8'])
         attrs = f'data-baseline="{b}" data-horizon="{h}" data-industry="{ind}"'
         out.append(f'<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="{f(y + 4)}">{b_label}</text>')
         out.append(f'<line {attrs} data-ub-bonf8="{ub8!r}" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="{f(sx(ub))}" x2="{f(sx(ub8))}" y1="{f(y)}" y2="{f(y)}"></line>')
         out.append(f'<line {attrs} data-ub-unadj="{ub!r}" stroke="var(--accent)" stroke-width="2" x1="{f(sx(est))}" x2="{f(sx(ub))}" y1="{f(y)}" y2="{f(y)}"></line>')
         out.append(f'<circle {attrs} cx="{f(sx(est))}" cy="{f(y)}" data-value="{est!r}" fill="var(--accent)" r="3.5"></circle>')
 out.append('</svg></div>')
-out.append('<div class="note">每列為一個基準 × 產業 × 期距組合，市場、產業、配置依序排列。Bonferroni-8 下唯一越過基本定律界限的是配置基準半導體 H=60（上界 0.0254 對 0.0223），屬事前僅作描述的期距；越過固定 0.01 界限的有六個組合，其中市場基準四個組合（金融保險 H=20／30／60、半導體 H=60）。校正後，市場基準金融保險業長期距只能排除約 0.013–0.022 以上的改善。標準誤為匯出的 Newey–West（落後期 H−1）。</div>')
+out.append('<div class="note">每列為一個基準 × 產業 × 期距的一格，市場、產業、配置依序排列。Bonferroni-8 下越過等效界限的有六格：三種基準的半導體 H=60，以及市場基準的金融保險 H=20／30／60。校正後，市場基準金融保險業長期距只能排除約 0.017–0.028 以上的改善。標準誤為 Hansen–Hodrick（落後期 H−1）；改用 Newey–West 時，唯一越過界限的是配置基準半導體 H=60（上界 0.0254 對 0.0223），市場基準金融保險業長期距可排除約 0.013–0.022 以上的改善。</div>')
 
 index = Path(__file__).resolve().parents[1] / 'index.html'
 html = index.read_text(encoding='utf-8')
