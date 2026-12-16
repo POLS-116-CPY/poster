@@ -25,6 +25,7 @@ html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans
 .c.cont>h3:first-child{margin-top:0}
 .c h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:34pt;line-height:1.25;margin-bottom:2.5mm}
 .c h3{font-size:25pt;line-height:1.35;margin:4mm 0 1.5mm;font-weight:700}
+.c p,.c li,.note{text-align:justify}
 .c p,.c li{font-size:18.5pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
 .c p.lead{color:var(--ink)}
 /* Chinese prose paragraphs open with a two-character indent; notes, glossary entries, tables and lists do not. */
@@ -36,8 +37,8 @@ html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans
 .c ul.rq{list-style:none;margin-left:6mm}
 .c ul.rq li{color:var(--ink-2)}
 .c p.note,.note{font-size:15.5pt;line-height:1.45;color:var(--ink-3);margin-top:1.5mm}
-.box{border:.5mm solid var(--positive);padding:3mm 4.5mm;margin:3mm 0}
-.box h3{margin-top:0;color:var(--positive)}
+.box{border:.4mm solid var(--ink);padding:3mm 4.5mm;margin:3mm 0}
+.box h3{margin-top:0;color:var(--ink)}
 .box p:last-child{margin-bottom:0}
 svg{display:block;width:100%;height:auto}
 /* Noto Sans TC lacks Greek (Δ, δ, τ) and modifier letters (ᵐᵏᵗ); without Noto Sans they fall back to system fonts. */
@@ -66,7 +67,7 @@ th{color:var(--ink);font-weight:400;border-bottom:.6mm solid var(--border)}
 /* Glossary terms are the one place outside headings that stays bold. */
 .gloss b{color:var(--ink);font-weight:700}
 .references{list-style:none;columns:2;column-gap:8mm}
-.c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere}
+.c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere;hyphens:auto}
 footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
 </style>
 </head>
@@ -103,17 +104,18 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <h3>（二）去偏與網路建構</h3>
 <p>去偏是為了讓網路反映 ETF 相對市場的偏離，而非被廣泛持有本身；不去偏時，幾乎被所有 ETF 持有的大型股會與每檔股票正相似。本研究將各 ETF 對某股的持股權重減去基準權重，差額即超配或低配的程度，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。三種基準的差別在於偏離中保留哪些成分。市場基準（主規格）以該股占全體上市股票總市值的比重為基準，偏離同時包含 ETF 的產業配置與產業內選股；產業基準以該股在產業內的市值比 <i>c</i> 為基準，移除產業內的規模差異，但僅部分移除產業配置；配置基準以 ETF 投入該產業的總權重 <i>a</i> 乘以 <i>c</i> 為基準，僅保留產業內相對市值的超配或低配，即產業內的選股傾向。後兩者為事後進行的敏感度分析。</p>
 <div class="side s60n"><figure><!--@svg:network-chart--></figure><div><p>基準的選擇會實質改變網路：以 2023Q4 的五檔半導體股為例，台積電與聯發科在三種基準下依序為弱正相似、強正相似與負相似。</p>
-<div class="note">此圖為教學示例，而非估計結果。節點為股票，連線為兩檔股票偏離向量的餘弦相似度；偏離向量以 0050、0053、0056 三檔 ETF（圖中未繪出）於公開資訊觀測站（MOPS）2023Q4 的持股計算，實際估計則使用當季全部 ETF。</div></div></div>
-<p>軌道 A 為每檔股票保留相似度最高的股票作為鄰居（相似度高於 <span class="nw"><i>τ</i> = 0.05</span>，至多 30 檔）；軌道 B 則以過去一年的因子殘差相關挑選鄰居（52 週）。兩軌合計 24 個候選網路特徵，皆於取得任何報酬結果前固定；每季刪除高度共線者後，實際納入 M1 的數量見研究設計流程圖。</p>
+<p>翻轉來自基準：市場基準下，0056 未持有台積電，僅弱正相似；產業基準下，各 ETF 產業總權重 <i>a</i> 皆小於 1，兩股皆低配而近乎完全相似，反映基準而非選股；配置基準下，0053、0056 在產業內低配台積電、超配聯發科，呈負相似。</p>
+<div class="note">此圖以 2023Q4 實際持股說明三種基準的差異，並非模型估計結果。節點為股票，連線為兩檔股票偏離向量的餘弦相似度；偏離向量以 0050、0053、0056 三檔 ETF（圖中未繪出）的 MOPS 持股計算，實際估計則使用當季全部 ETF。</div></div></div>
+<p>軌道 A 為每檔股票保留相似度最高的股票作為鄰居（相似度高於 <span class="nw"><i>τ</i> = 0.05</span>，至多 30 檔）；軌道 B 則以過去一年的因子殘差相關挑選鄰居（52 週）。兩軌合計 24 個候選網路特徵，皆於取得任何報酬結果前固定；每軌 12 個，包括鄰居加權的報酬、波動與流動性，以及鄰居集中度、網路中心性等結構特徵；每季刪除高度共線者後納入 M1（合計約 42 個）。</p>
 <h3>（三）評估指標與推論方法</h3>
 <p>每個交易日，將同一產業股票依預測排出的名次與其後實際報酬的名次比較，兩者的 Spearman 秩相關即資訊係數（information coefficient, IC），再於評估期取平均；加入網路後 IC 的變化（ΔIC = IC(M1) − IC(M0)）即網路帶來的增量排序資訊，正值才代表網路有助於排序。</p>
-<p>事前指定的裁定判準為：P1 依合併樣本外 <i>R</i>²、平均 IC 與 Clark–West 檢定（Clark &amp; West, 2007），P2、P5 依 DM-HLN 檢定，P3、P4 依交互作用檢定；由於合併 <i>R</i>² 可能在選股未改善時上升（見第四節），本研究另以只看名次的 ΔIC 為事後補充判準。為判斷效果是否來自真實的連結，本研究將股票與其網路特徵的對應在同產業、同季內隨機排列 99 次，作為排列安慰劑（permutation placebo）；另以主動管理基本定律（Grinold, 1989）推得的等效界限 <i>δ</i><sub><i>H</i></sub>，檢驗能否排除有意義的改善（見第三節）。</p>
+<p>事前指定的裁定判準為：P1 依合併樣本外 <i>R</i>²、平均 IC 與 Clark–West 檢定（Clark &amp; West, 2007），P2、P5 依 DM-HLN 檢定，P3、P4 依交互作用檢定；由於合併 <i>R</i>² 可能在選股未改善時上升（見第四節），本研究另以只看名次的 ΔIC 為事後補充判準。為判斷效果是否來自真實的連結，本研究將股票與其網路特徵的對應在同產業、同季內隨機排列 99 次，作為排列安慰劑（permutation placebo）；若真實網路不優於多數排列後的網路，表示效果並非來自特定的連結。另以主動管理基本定律（Grinold, 1989）推得的等效界限 <i>δ</i><sub><i>H</i></sub>，檢驗能否排除有意義的改善（見第三節）。</p>
 </section>
 
 <section class="c result" id="results">
 <h2>三、研究結果</h2>
 <h3>（一）網路特徵對排序能力的影響</h3>
-<p class="lead">以事後補充判準 ΔIC 衡量，加入網路特徵後，Ridge 模型的排序能力全面下降，三種基準、兩個產業與四個期距的 24 格皆然（基準 × 產業 × 期距的每一種組合稱為一格）。以市場基準為例，半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）。</p>
+<p class="lead">以事後補充判準 ΔIC 衡量，加入網路特徵後，Ridge 模型的排序能力全面下降，三種基準、兩個產業與四個期距的 24 格皆然（基準 × 產業 × 期距的每一種組合稱為一格）。以市場基準為例，半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）；降幅為 ΔIC 占 M0 之 IC 的比例，各格數值見下表。</p>
 <!--@table:delta-table-->
 <div class="note">表中三欄為各基準的 ΔIC；<i>B</i> 為 ETF 持股比重，<i>w</i><sup>mkt</sup>、<i>c</i> 與 <i>a</i>·<i>c</i> 分別為市場、產業與配置基準權重。單尾 <i>p</i> 採 Newey–West 標準誤，落後期數為 <i>H</i> − 1（Newey &amp; West, 1987）。</div>
 </section>
@@ -163,7 +165,7 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <h3>（二）基準應事先指定並報告</h3>
 <p>三種基準下的預測結論一致，但網路結構本身會隨基準改變，相似度甚至可能正負翻轉（第二節示例）。此類研究若未說明超配所依據的基準，同一份持股可能建構出方向相反的網路；基準因此應事先指定並報告。</p>
 <h3>（三）評估預測增量須檢查排序指標</h3>
-<p>合併 <i>R</i>² 可能僅反映預測尺度而非排序能力。若僅據此評估預測增量，可能將預測離散度縮小誤判為選股資訊增加，本研究即可能誤判網路對部分樹模型具有增量；因此應同時檢查排序指標，並以不增添排序資訊的尺度調整檢驗指標。</p>
+<p>合併 <i>R</i>² 可能僅反映預測尺度而非排序能力。若僅據此評估預測增量，可能將預測離散度縮小誤判為選股資訊增加，本研究即可能誤判網路對部分樹模型具有增量；因此應同時檢查排序指標，並以不增添排序資訊的尺度調整檢驗指標。本研究中，僅縮放 M0 的預測即可重現或超越 18 格中 13 格的合併 <i>R</i>² 增益。</p>
 </section>
 
 <section class="c" id="glossary">
@@ -181,7 +183,7 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 
 <section class="c" id="references">
 <h2 style="font-size:24pt">主要參考文獻</h2>
-<ul class="references">
+<ul class="references" lang="en">
 <li>Anton, M., &amp; Polk, C. (2014). Connected stocks. <em>Journal of Finance</em>, <em>69</em>(3), 1099–1127.</li>
 <li>Clark, T. E., &amp; West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. <em>Journal of Econometrics</em>, <em>138</em>(1), 291–311.</li>
 <li>Da, Z., &amp; Shive, S. (2018). Exchange traded funds and asset return correlations. <em>European Financial Management</em>, <em>24</em>(1), 136–168.</li>
