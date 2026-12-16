@@ -392,11 +392,11 @@
 <div aria-label="ΔIC 等效界限圖" class="chart-scroll" role="region" tabindex="0">
 <svg aria-labelledby="eq-title eq-desc" id="equivalence-chart" role="img" viewbox="0 0 660 544">
 <title id="eq-title">Ridge 雙軌 ΔIC 的單尾上界與事後等效界限（24 格，Hansen–Hodrick 標準誤）</title>
-<desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到 Hansen–Hodrick 標準誤下的未校正單尾 95% 上界，虛線再延伸到 Bonferroni-8 上界；紅色短豎線為該期距的等效界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>
+<desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到 Hansen–Hodrick 標準誤下的未校正單尾 95% 上界，虛線再延伸到 Bonferroni 上界（越過界限者加粗）；橘色短豎線為該期距的等效界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>
 <circle cx="14" cy="12" fill="var(--accent)" r="3.5"></circle><text fill="var(--ink-2)" font-size="12" x="24" y="16">ΔIC 點估計</text>
 <line stroke="var(--accent)" stroke-width="2" x1="108" x2="136" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="142" y="16">未校正單尾 95% 上界</text>
-<line stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="282" x2="310" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="316" y="16">Bonferroni-8 上界</text>
-<line stroke="var(--neg)" stroke-width="2.5" x1="14" x2="14" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="24" y="38">等效界限 <tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="9" font-style="italic">H</tspan></text>
+<line stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="282" x2="310" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="316" y="16">Bonferroni 上界</text>
+<line stroke="#C8791E" stroke-width="2.5" x1="14" x2="14" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="24" y="38">等效界限 <tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="9" font-style="italic">H</tspan></text>
 <line stroke="var(--ink-3)" stroke-dasharray="1.5 3" stroke-width="1.5" x1="142" x2="142" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="152" y="38">固定 0.01 界限</text>
 <line stroke="var(--grid)" x1="212.75" x2="212.75" y1="52" y2="500"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="212.75" y="516">−0.05</text>
@@ -422,7 +422,7 @@
 <line data-bound="fixed" data-value="0.01" stroke="var(--ink-3)" stroke-dasharray="1.5 3" stroke-width="1.5" x1="485.75" x2="485.75" y1="52" y2="500"></line>
 <text fill="var(--ink-2)" font-size="12" text-anchor="middle" x="417.5" y="536">ΔIC = IC(M1) − IC(M0)；界限以右為「未能排除」</text>
 <text fill="var(--ink)" font-size="12" x="8" y="82.5">半導體 5 日</text>
-<line data-bound="fl" data-horizon="5" data-industry="半導體業" data-value="0.006429306248420496" stroke="var(--neg)" stroke-width="2.5" x1="469.503" x2="469.503" y1="55" y2="105"></line>
+<line data-bound="fl" data-horizon="5" data-industry="半導體業" data-value="0.006429306248420496" stroke="#C8791E" stroke-width="2.5" x1="469.503" x2="469.503" y1="55" y2="105"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="68">市場</text>
 <line data-baseline="market" data-horizon="5" data-industry="半導體業" data-ub-bonf8="-0.0014773829464278573" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="412.404" x2="433.528" y1="64" y2="64"></line>
 <line data-baseline="market" data-horizon="5" data-industry="半導體業" data-ub-unadj="-0.0061200786229563195" stroke="var(--accent)" stroke-width="2" x1="371.662" x2="412.404" y1="64" y2="64"></line>
@@ -436,7 +436,7 @@
 <line data-baseline="allocation" data-horizon="5" data-industry="半導體業" data-ub-unadj="-0.003909898692221973" stroke="var(--accent)" stroke-width="2" x1="383.353" x2="422.46" y1="96" y2="96"></line>
 <circle data-baseline="allocation" data-horizon="5" data-industry="半導體業" cx="383.353" cy="96" data-value="-0.0125048485067546" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink)" font-size="12" x="8" y="138.5">半導體 20 日</text>
-<line data-bound="fl" data-horizon="20" data-industry="半導體業" data-value="0.012858612496840992" stroke="var(--neg)" stroke-width="2.5" x1="498.757" x2="498.757" y1="111" y2="161"></line>
+<line data-bound="fl" data-horizon="20" data-industry="半導體業" data-value="0.012858612496840992" stroke="#C8791E" stroke-width="2.5" x1="498.757" x2="498.757" y1="111" y2="161"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="124">市場</text>
 <line data-baseline="market" data-horizon="20" data-industry="半導體業" data-ub-bonf8="0.005637525925445187" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="408.983" x2="465.901" y1="120" y2="120"></line>
 <line data-baseline="market" data-horizon="20" data-industry="半導體業" data-ub-unadj="-0.006871784249368681" stroke="var(--accent)" stroke-width="2" x1="299.21" x2="408.983" y1="120" y2="120"></line>
@@ -450,7 +450,7 @@
 <line data-baseline="allocation" data-horizon="20" data-industry="半導體業" data-ub-unadj="-0.008332535466594522" stroke="var(--accent)" stroke-width="2" x1="297.803" x2="402.337" y1="152" y2="152"></line>
 <circle data-baseline="allocation" data-horizon="20" data-industry="半導體業" cx="297.803" cy="152" data-value="-0.0313070332590116" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink)" font-size="12" x="8" y="194.5">半導體 30 日</text>
-<line data-bound="fl" data-horizon="30" data-industry="半導體業" data-value="0.0157485197087178" stroke="var(--neg)" stroke-width="2.5" x1="511.906" x2="511.906" y1="167" y2="217"></line>
+<line data-bound="fl" data-horizon="30" data-industry="半導體業" data-value="0.0157485197087178" stroke="#C8791E" stroke-width="2.5" x1="511.906" x2="511.906" y1="167" y2="217"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="180">市場</text>
 <line data-baseline="market" data-horizon="30" data-industry="半導體業" data-ub-bonf8="0.011397480423680523" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="421.464" x2="492.109" y1="176" y2="176"></line>
 <line data-baseline="market" data-horizon="30" data-industry="半導體業" data-ub-unadj="-0.004128889008885146" stroke="var(--accent)" stroke-width="2" x1="285.214" x2="421.464" y1="176" y2="176"></line>
@@ -464,21 +464,21 @@
 <line data-baseline="allocation" data-horizon="30" data-industry="半導體業" data-ub-unadj="-0.005287183798481216" stroke="var(--accent)" stroke-width="2" x1="283.106" x2="416.193" y1="208" y2="208"></line>
 <circle data-baseline="allocation" data-horizon="30" data-industry="半導體業" cx="283.106" cy="208" data-value="-0.034537091320645" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink)" font-size="12" x="8" y="250.5">半導體 60 日</text>
-<line data-bound="fl" data-horizon="60" data-industry="半導體業" data-value="0.0222717701593687" stroke="var(--neg)" stroke-width="2.5" x1="541.587" x2="541.587" y1="223" y2="273"></line>
+<line data-bound="fl" data-horizon="60" data-industry="半導體業" data-value="0.0222717701593687" stroke="#C8791E" stroke-width="2.5" x1="541.587" x2="541.587" y1="223" y2="273"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="236">市場</text>
-<line data-baseline="market" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.023346731446271037" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="445.855" x2="546.478" y1="232" y2="232"></line>
+<line data-baseline="market" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.023346731446271037" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="445.855" x2="546.478" y1="232" y2="232"></line>
 <line data-baseline="market" data-horizon="60" data-industry="半導體業" data-ub-unadj="0.0012318517109166302" stroke="var(--accent)" stroke-width="2" x1="251.789" x2="445.855" y1="232" y2="232"></line>
 <circle data-baseline="market" data-horizon="60" data-industry="半導體業" cx="251.789" cy="232" data-value="-0.0414200347223374" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="252">產業</text>
-<line data-baseline="sector" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.025949539047185586" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="469.962" x2="558.32" y1="248" y2="248"></line>
+<line data-baseline="sector" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.025949539047185586" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="469.962" x2="558.32" y1="248" y2="248"></line>
 <line data-baseline="sector" data-horizon="60" data-industry="半導體業" data-ub-unadj="0.006530013782201357" stroke="var(--accent)" stroke-width="2" x1="299.548" x2="469.962" y1="248" y2="248"></line>
 <circle data-baseline="sector" data-horizon="60" data-industry="半導體業" cx="299.548" cy="248" data-value="-0.0309234743715537" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="268">配置</text>
-<line data-baseline="allocation" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.03936935325552794" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="509.096" x2="619.381" y1="264" y2="264"></line>
+<line data-baseline="allocation" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.03936935325552794" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="509.096" x2="619.381" y1="264" y2="264"></line>
 <line data-baseline="allocation" data-horizon="60" data-industry="半導體業" data-ub-unadj="0.015131048948844317" stroke="var(--accent)" stroke-width="2" x1="296.396" x2="509.096" y1="264" y2="264"></line>
 <circle data-baseline="allocation" data-horizon="60" data-industry="半導體業" cx="296.396" cy="264" data-value="-0.0316161825529667" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink)" font-size="12" x="8" y="306.5">金融保險 5 日</text>
-<line data-bound="fl" data-horizon="5" data-industry="金融保險業" data-value="0.006429306248420496" stroke="var(--neg)" stroke-width="2.5" x1="469.503" x2="469.503" y1="279" y2="329"></line>
+<line data-bound="fl" data-horizon="5" data-industry="金融保險業" data-value="0.006429306248420496" stroke="#C8791E" stroke-width="2.5" x1="469.503" x2="469.503" y1="279" y2="329"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="292">市場</text>
 <line data-baseline="market" data-horizon="5" data-industry="金融保險業" data-ub-bonf8="0.004141361869315607" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="442.072" x2="459.093" y1="288" y2="288"></line>
 <line data-baseline="market" data-horizon="5" data-industry="金融保險業" data-ub-unadj="0.0004003617357690144" stroke="var(--accent)" stroke-width="2" x1="409.243" x2="442.072" y1="288" y2="288"></line>
@@ -492,9 +492,9 @@
 <line data-baseline="allocation" data-horizon="5" data-industry="金融保險業" data-ub-unadj="-0.005987568587081339" stroke="var(--accent)" stroke-width="2" x1="380.996" x2="413.007" y1="320" y2="320"></line>
 <circle data-baseline="allocation" data-horizon="5" data-industry="金融保險業" cx="380.996" cy="320" data-value="-0.0130228560832971" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink)" font-size="12" x="8" y="362.5">金融保險 20 日</text>
-<line data-bound="fl" data-horizon="20" data-industry="金融保險業" data-value="0.012858612496840992" stroke="var(--neg)" stroke-width="2.5" x1="498.757" x2="498.757" y1="335" y2="385"></line>
+<line data-bound="fl" data-horizon="20" data-industry="金融保險業" data-value="0.012858612496840992" stroke="#C8791E" stroke-width="2.5" x1="498.757" x2="498.757" y1="335" y2="385"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="348">市場</text>
-<line data-baseline="market" data-horizon="20" data-industry="金融保險業" data-ub-bonf8="0.01679712208899861" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="473.829" x2="516.677" y1="344" y2="344"></line>
+<line data-baseline="market" data-horizon="20" data-industry="金融保險業" data-ub-bonf8="0.01679712208899861" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="473.829" x2="516.677" y1="344" y2="344"></line>
 <line data-baseline="market" data-horizon="20" data-industry="金融保險業" data-ub-unadj="0.007380074088397762" stroke="var(--accent)" stroke-width="2" x1="391.191" x2="473.829" y1="344" y2="344"></line>
 <circle data-baseline="market" data-horizon="20" data-industry="金融保險業" cx="391.191" cy="344" data-value="-0.0107821256008917" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="364">產業</text>
@@ -506,9 +506,9 @@
 <line data-baseline="allocation" data-horizon="20" data-industry="金融保險業" data-ub-unadj="-0.0053367358791107135" stroke="var(--accent)" stroke-width="2" x1="324.692" x2="415.968" y1="376" y2="376"></line>
 <circle data-baseline="allocation" data-horizon="20" data-industry="金融保險業" cx="324.692" cy="376" data-value="-0.0253974066089055" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink)" font-size="12" x="8" y="418.5">金融保險 30 日</text>
-<line data-bound="fl" data-horizon="30" data-industry="金融保險業" data-value="0.0157485197087178" stroke="var(--neg)" stroke-width="2.5" x1="511.906" x2="511.906" y1="391" y2="441"></line>
+<line data-bound="fl" data-horizon="30" data-industry="金融保險業" data-value="0.0157485197087178" stroke="#C8791E" stroke-width="2.5" x1="511.906" x2="511.906" y1="391" y2="441"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="404">市場</text>
-<line data-baseline="market" data-horizon="30" data-industry="金融保險業" data-ub-bonf8="0.017731182945784685" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="468.181" x2="520.927" y1="400" y2="400"></line>
+<line data-baseline="market" data-horizon="30" data-industry="金融保險業" data-ub-bonf8="0.017731182945784685" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="468.181" x2="520.927" y1="400" y2="400"></line>
 <line data-baseline="market" data-horizon="30" data-industry="金融保險業" data-ub-unadj="0.006138637916349714" stroke="var(--accent)" stroke-width="2" x1="366.452" x2="468.181" y1="400" y2="400"></line>
 <circle data-baseline="market" data-horizon="30" data-industry="金融保險業" cx="366.452" cy="400" data-value="-0.0162193364423076" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="420">產業</text>
@@ -520,9 +520,9 @@
 <line data-baseline="allocation" data-horizon="30" data-industry="金融保險業" data-ub-unadj="-0.005722683584230462" stroke="var(--accent)" stroke-width="2" x1="296.899" x2="414.212" y1="432" y2="432"></line>
 <circle data-baseline="allocation" data-horizon="30" data-industry="金融保險業" cx="296.899" cy="432" data-value="-0.0315057934060701" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink)" font-size="12" x="8" y="474.5">金融保險 60 日</text>
-<line data-bound="fl" data-horizon="60" data-industry="金融保險業" data-value="0.0222717701593687" stroke="var(--neg)" stroke-width="2.5" x1="541.587" x2="541.587" y1="447" y2="497"></line>
+<line data-bound="fl" data-horizon="60" data-industry="金融保險業" data-value="0.0222717701593687" stroke="#C8791E" stroke-width="2.5" x1="541.587" x2="541.587" y1="447" y2="497"></line>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="460">市場</text>
-<line data-baseline="market" data-horizon="60" data-industry="金融保險業" data-ub-bonf8="0.028406153654446365" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="496.755" x2="569.498" y1="456" y2="456"></line>
+<line data-baseline="market" data-horizon="60" data-industry="金融保險業" data-ub-bonf8="0.028406153654446365" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="496.755" x2="569.498" y1="456" y2="456"></line>
 <line data-baseline="market" data-horizon="60" data-industry="金融保險業" data-ub-unadj="0.012418687311189208" stroke="var(--accent)" stroke-width="2" x1="356.459" x2="496.755" y1="456" y2="456"></line>
 <circle data-baseline="market" data-horizon="60" data-industry="金融保險業" cx="356.459" cy="456" data-value="-0.018415556735725" fill="var(--accent)" r="3.5"></circle>
 <text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="476">產業</text>

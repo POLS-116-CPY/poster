@@ -393,8 +393,13 @@ eq('HH not excluded are negative', (len(left), all(float(r['delta_ic']) < 0 for 
 checks[-1]['value'] = f'6 cells at H 20/30/60, all ΔIC < 0'
 se = {(r['source'], r['industry'], int(r['horizon'])): float(r['hh_se']) for r in hh}
 ratios = [se[(b, i, 60)] / se[(b, i, 5)] for b, i, h in se if h == 60]
-eq('HH SE ratio H60/H5 floor', (int(min(ratios)), int(max(ratios))), (4, 5))
-checks[-1]['value'] = f'H 60 / H 5 SE ratio {min(ratios):.2f}–{max(ratios):.2f}'
+eq('HH SE ratio H60/H5 floor', int(min(ratios)) >= 4, True)
+checks[-1]['value'] = f'H 60 / H 5 SE ratio {min(ratios):.2f}–{max(ratios):.2f} (at least 4)'
+# The two financial cells below H 60 are left because their ΔIC is the least negative at that horizon.
+for h in (20, 30):
+    at_h = [r for r in hh if int(r['horizon']) == h]
+    assert max(at_h, key=lambda r: float(r['delta_ic'])) is hhcells[('market', '金融保險業', str(h))], h
+checks.append({'label': 'market 金融保險業 H20/H30 least negative', 'value': 'highest ΔIC among the 6 cells at H 20 and at H 30 (the non-H 60 pair)'})
 fx = float(eqj['delta_fixed'])
 eq('HH fixed 0.01 exclusions', (fx, sum(float(r['hh_ub_unadj']) < fx for r in hh), sum(float(r['hh_ub_bonf8']) < fx for r in hh)), (0.01, 22, 16))
 checks[-1]['value'] = '0.01: unadjusted 22/24, Bonferroni 16/24'
@@ -438,6 +443,8 @@ for r in power:
     if d >= eqj['delta_fl'][h]: assert float(r['excl_fl_vs_m0']) == 0, r
     if d >= .01: assert float(r['excl_001_vs_m0']) == 0, r
 checks.append({'label': 'false exclusion of injected improvements', 'value': '0 in every cell reaching a bound'})
+# The print limits that statement to the horizons where an injection reached the bound.
+eq('horizons with an injection reaching δ_H', sorted({int(r['horizon']) for r in power if float(r['mean_delta_vs_m0']) >= eqj['delta_fl'][r['horizon']]}), [5, 20])
 for v in ['4,800', '+0.014', '97%', '+0.017', '20%', '+0.009', '21 個種子', '0.25%', '0.17%', '0.05%', '0.5%']:
     assert v in eqtext, v
 
@@ -543,6 +550,7 @@ assert '0.017–0.028' in text_of('#equivalence .note')
 cwf = rc['cw_permutation_family']
 eq('Ridge family-wise rejections (market)', cwf['market/ridge']['draws_with_any_bh_reject'], 16)
 eq('XGBoost family-wise rejections (market)', cwf['market/xgboost']['draws_with_any_bh_reject'], 99)
+eq('XGBoost per-cell BH (market)', '–'.join(f'{x:.3f}' for x in (min(cwf['market/xgboost']['per_cell_bh']), max(cwf['market/xgboost']['per_cell_bh']))), '0.253–0.990')
 eq('Ridge per-cell BH (market)', '–'.join(f'{x:.3f}' for x in cwf['market/ridge']['per_cell_bh']), '0.020–0.071')
 for sel in ['#method > p', '#method details .note']:
     assert '16 次' in text_of(sel) and '未見明顯拒絕膨脹' not in text_of(sel), sel
@@ -643,6 +651,9 @@ for label, lit in [('training period (paper ch. 5)', '| 訓練 | 2012Q4 -- 2017Q
                    ('industry backfill (paper ch. 5)', '2012Q2–2016Q1 共 16 季使用最早可得的 2016-01-26 標籤，並加註為回填；其前視上界為 4 年，僅限訓練期'),
                    ('features per track (paper ch. 5)', '價格軌道 | 鄰居加權報酬／波動率／流動性、Neff、HHI、MomSpread、$\\Delta$Corr、AvgCorr、EigenCent$\\Delta$、BtwCent | 12 |'),
                    ('ETF track features (paper ch. 5)', 'ETF 軌道 | 鄰居加權報酬／波動率／流動性、Neff、HHI、MomSpread、$\\Delta$W、TotalOverlap、EigenCent$\\Delta$、BtwCent | 12 |'),
+                   ('ex-ante Ridge failure (paper ch. 13)', '一致性條件（合併 $R^2$ 八格皆 $\\leq 0$）與顯著性條件（CW 無一格經 BH 校正後拒絕'),
+                   ('ex-ante Ridge failure (paper ch. 13)', '由於 M1 本身相對 M0 未呈現增量（§9.3），P2 在此條件下的資訊量有限'),
+                   ('ex-ante Ridge failure (paper ch. 13)', 'P4（ETF 重疊梯度）不支持：此為全樣本的樣本內檢定'),
                    ('liquidity screen (paper ch. 5)', '| 流動性 | 過去 60 日平均每日成交周轉 > TWSE 第 10 百分位 |'),
                    ('price source (paper ch. 5)', '| 個股股價、成交量、除權息調整後報酬 | TEJ 股價資料庫（保留已下市標的） | 每日 |'),
                    ('ETF holdings coverage (paper ch. 5)', '共 108,881 列、76 檔基金、1,059 檔個股、88 季（2004Q1–2025Q4）')]:
@@ -661,11 +672,11 @@ PRINT_CLAIMS = [
     ('半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）', ['ranking ability lost/半導體業', 'ranking ability lost/金融保險業']),
     ('（表末列，排名 p 最小為 0.08）', ['unconditional ΔIC rank min']),
     ('交互作用在四個期距皆不顯著（p=0.17–0.75）', ['P3 interaction p range (paper §12)']),
-    ('（名目 5%，實際 22.4%–60.4%），經排列校準後仍不顯著（排名 p 為 0.45–0.85）', ['P4 over-rejection', 'P4 rank p']),
+    ('（名目 5%，實際 22.4%–60.4%），經排列校準後仍不顯著（排名 p = 0.45–0.85）', ['P4 over-rejection', 'P4 rank p']),
     ('（18/24；採 Newey–West 標準誤時為 23/24；', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
     ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
     ('三種基準下的半導體 H=60，以及市場基準的金融保險 H=20、30 與 60', ['HH not excluded']),
-    ('這六格的 ΔIC 皆為負，無法排除是因為期距長、上界較寬（H=60 的標準誤約為 H=5 的四至五倍）', ['HH not excluded are negative', 'HH SE ratio H60/H5 floor']),
+    ('H=60 各格是因上界較寬（標準誤為 H=5 的四倍以上），金融保險兩格則因 ΔIC 負得較少', ['HH not excluded are negative', 'HH SE ratio H60/H5 floor', 'market 金融保險業 H20/H30 least negative']),
     ('改以固定界限 0.01 時為 16/24', ['HH fixed 0.01 exclusions']),
     ('點線則為固定界限 0.01', ['HH fixed 0.01 exclusions']),
     ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
@@ -673,18 +684,18 @@ PRINT_CLAIMS = [
     ('（排名 p 最小為 0.09，無條件排列為 0.08）', ['stratified ΔIC rank min', 'unconditional ΔIC rank min']),
     ('ΔIC 為 +0.0016 至 +0.0039，單尾 p=0.26–0.43', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
     ('（H=20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
-    ('（市場基準下三種樹模型的 24 格中有 18 格），但其中 16 格的 ΔIC 為負', ['positive pooled cells', 'positive pooled cells with negative ΔIC']),
+    ('合併 R² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越其中 13 格的增益', ['positive pooled cells', 'positive pooled cells with negative ΔIC', 'matching >= 100% cells']),
     ('P4 的安慰劑為 500 次', ['P4 placebo draws']),
-    ('半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔（每季 20–52 檔），金融保險業每季 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
+    ('半導體業訓練期平均 22.1 檔（20–26）、評估期平均 36.4 檔（23–52），金融保險業每季 22–26 檔', ['cross-section size', 'sample size (paper ch. 5)']),
     ('持股取自 MOPS，涵蓋 76 檔 ETF 與 1,059 檔個股', ['ETF holdings coverage (paper ch. 5)']),
-    ('流動性合格（過去 60 日平均周轉率高於全體上市股第 10 百分位）', ['liquidity screen (paper ch. 5)']),
+    ('流動性合格（過去 60 日平均週轉率高於全體上市股第 10 百分位）', ['liquidity screen (paper ch. 5)']),
     ('每軌 12 個，包括鄰居加權的報酬、波動與流動性', ['features per track (paper ch. 5)', 'ETF track features (paper ch. 5)']),
     ('市場基準下，0056 未持有台積電', ['example flip reasons']),
     ('0053、0056 在產業內低配台積電、超配聯發科', ['example flip reasons']),
     ('納入 M1（合計約 42 個）', ['M1 feature count (paper ch. 6, rounded)']),
-    ('即可重現或超越 18 格中 13 格的合併', ['positive pooled cells', 'matching >= 100% cells']),
+    ('XGBoost 的拒絕比例達 0.253–0.990', ['XGBoost per-cell BH (market)']),
+    ('99 次排列安慰劑量測', ['XGBoost family-wise rejections (market)']),
     ('偏離向量以 0050、0053、0056 三檔 ETF', ['example ETFs']),
-    ('18 格中有 13 格的增益', ['positive pooled cells', 'matching >= 100% cells']),
 ]
 structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '95', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
 numtok = lambda s: {x.replace(',', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s)}
