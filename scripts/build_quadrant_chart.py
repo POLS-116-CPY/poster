@@ -42,14 +42,16 @@ def f(v):
 
 
 def mark(model, x, y, attrs=''):
-    # Shape as well as colour, so the four models stay apart in a greyscale print.
+    # Shape as well as colour, so the four models stay apart in a greyscale print. The colours are not
+    # reused elsewhere on the poster: orange is the equivalence bound, teal is track B, blue is track A.
+    edge = 'stroke="#FFF" stroke-width="1.2"'
     if model == 'ridge':
-        return f'<circle {attrs} cx="{f(x)}" cy="{f(y)}" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>'
+        return f'<circle {attrs} cx="{f(x)}" cy="{f(y)}" fill="#FFF" r="6.5" stroke="var(--ink-3)" stroke-width="2.2"></circle>'
     if model == 'xgboost':
-        return f'<circle {attrs} cx="{f(x)}" cy="{f(y)}" fill="var(--accent)" r="5"></circle>'
+        return f'<circle {attrs} cx="{f(x)}" cy="{f(y)}" fill="#1B2A4A" r="6.5" {edge}></circle>'
     if model == 'lightgbm':
-        return f'<rect {attrs} fill="var(--trackb)" height="9" width="9" x="{f(x - 4.5)}" y="{f(y - 4.5)}"></rect>'
-    return f'<path {attrs} d="M{f(x)} {f(y - 5.5)} L{f(x + 5.5)} {f(y + 4.5)} L{f(x - 5.5)} {f(y + 4.5)} Z" fill="#C8791E"></path>'
+        return f'<rect {attrs} fill="#6B6B6B" height="12" width="12" x="{f(x - 6)}" y="{f(y - 6)}" {edge}></rect>'
+    return f'<path {attrs} d="M{f(x)} {f(y - 7)} L{f(x + 7)} {f(y + 5.5)} L{f(x - 7)} {f(y + 5.5)} Z" fill="#7A4FA3" {edge}></path>'
 
 
 points = []
