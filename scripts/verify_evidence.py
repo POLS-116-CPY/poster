@@ -735,7 +735,7 @@ PRINT_CLAIMS_V2 = [
     ('經排列校準後排名 p = 0.45–0.85', ['P4 rank p']),
     ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
     ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
-    ('三種基準下的半導體 H = 60，以及市場基準的金融保險 H = 20、30 與 60', ['HH not excluded']),
+    ('三種基準的半導體 H = 60，及市場基準的金融保險 H = 20、30 與 60', ['HH not excluded']),
     ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
     ('重新訓練 4,800 次；H = 5 平均 ΔIC +0.014 時偵測率 97% 以上，H = 20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
     ('同規模排列下排名 p 最小為 0.09', ['stratified ΔIC rank min']),
