@@ -466,7 +466,6 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <title id="quad-title">合併樣本外 R² 與 ΔIC（市場基準，四種模型 × 兩產業 × 四期距）</title>
 <desc id="quad-desc">每點為一格。橫軸為 ΔIC，縱軸為合併樣本外 R²。左上象限為合併 R² 上升而排序能力下降的格。</desc>
 <rect fill="#C8791E" fill-opacity="0.10" height="249.33" width="474.93" x="92" y="64"></rect>
-<text fill="#9A5A12" font-size="14" x="100" y="84">合併 R² 上升、排序下降（16 格）</text>
 <line stroke="var(--grid)" x1="128.53" x2="128.53" y1="64" y2="404"></line>
 <text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="128.53" y="424">−0.06</text>
 <line stroke="var(--grid)" x1="201.6" x2="201.6" y1="64" y2="404"></line>
@@ -499,6 +498,7 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <line stroke="var(--ink-3)" stroke-width="1.4" x1="92" x2="640" y1="313.33" y2="313.33"></line>
 <text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="366" y="448">ΔIC = IC(M1) − IC(M0)（右側為排序改善）</text>
 <text fill="var(--ink-2)" font-size="13" text-anchor="middle" transform="rotate(-90 22 234)" x="22" y="234">合併樣本外 R²（上方為誤差減少）</text>
+<text fill="#9A5A12" font-size="14" paint-order="stroke" stroke="#FAF2E8" stroke-width="5" stroke-linejoin="round" x="100" y="84">合併 R² 上升、排序下降（16 格）</text>
 <circle  cx="24" cy="22" fill="#FFF" r="6.5" stroke="var(--ink-3)" stroke-width="2.2"></circle>
 <text fill="var(--ink-2)" font-size="13" x="36" y="27">Ridge（裁定模型）</text>
 <circle  cx="161.54" cy="22" fill="#1B2A4A" r="6.5" stroke="#FFF" stroke-width="1.2"></circle>
@@ -541,7 +541,7 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <circle data-model="ridge" data-industry="金融保險業" data-horizon="60" data-dic="-0.018415556735724994" data-r2="-0.004787466087141867" cx="432.38" cy="367.59" fill="#FFF" r="6.5" stroke="var(--ink-3)" stroke-width="2.2"></circle>
 </svg>
 </figure><div>
-<p>合併 <i>R</i>² 與排序可以脫鉤。市場基準下三種樹模型的 24 格中，合併 <i>R</i>² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越這 18 格中 13 格的增益，其餘五格亦有 66%–84% 可由縮放重現。以 XGBoost 為例，合併 <i>R</i>² 為正的六格中，有五格的選股 <i>R</i>²（只比較同一天股票之間的相對誤差）為負。Ridge 的八格（空心圓）則兩項指標皆為負。</p>
+<p>為何不單看合併 <i>R</i>²？它兼含擇時與選股，排序變差時仍可能上升。市場基準下三種樹模型的 24 格中，合併 <i>R</i>² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越這 18 格中 13 格的增益，其餘五格亦有 66%–84% 可由縮放重現。XGBoost 合併 <i>R</i>² 為正的六格中，有五格的選股 <i>R</i>²（同日股票間的相對誤差）為負。Ridge（空心圓）兩項皆負。</p>
 
 <p>網路無效的可能原因包括連結只反映編製規則、資訊在持股揭露時已反映於價格（Jiang et al., 2014）、季度且落後的持股難以反映日頻資金進出，或可排序的股票過少。改以排序標籤重新訓練，ΔIC 仍全為負。本研究的限制包括：偏離混合編製規則與追蹤誤差，ΔIC 與等效界限皆為事後判準。</p>
 </div></div>
