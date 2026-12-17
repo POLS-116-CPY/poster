@@ -26,13 +26,13 @@ html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans
 .c h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:34pt;line-height:1.25;margin-bottom:2.5mm}
 .c h3{font-size:25pt;line-height:1.35;margin:4mm 0 1.5mm;font-weight:700}
 .c p,.c li,.note{text-align:justify}
-.c p,.c li{font-size:20pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
+.c p,.c li{font-size:22pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
 .c p.lead{color:var(--ink)}
 /* Chinese prose paragraphs open with a two-character indent; notes, glossary entries, tables and lists do not. */
 .c p{text-indent:2em}
 .c p.note,.c .gloss p{text-indent:0}
 /* The conclusion is set larger than the body, using the room the right column has. */
-#conclusion p{font-size:22pt;color:var(--ink)}
+#conclusion p{font-size:23.5pt;color:var(--ink)}
 .c p.rq-main{text-indent:0;color:var(--ink)}
 .c ul.rq{list-style:none;margin-left:6mm}
 .c ul.rq li{color:var(--ink-2)}
@@ -52,7 +52,7 @@ figure{margin:2mm 0 1mm}
 .side.s60{grid-template-columns:52% minmax(0,1fr)}
 .side.s60n{grid-template-columns:60% minmax(0,1fr)}
 .side p:last-child{margin-bottom:0}
-table{width:100%;border-collapse:collapse;font-size:17pt;line-height:1.35;font-variant-numeric:tabular-nums;margin:2mm 0}
+table{width:100%;border-collapse:collapse;font-size:18pt;line-height:1.35;font-variant-numeric:tabular-nums;margin:2mm 0}
 th,td{padding:1.2mm 1.5mm;border-bottom:.3mm solid var(--grid);vertical-align:top;color:var(--ink-2);text-align:left}
 th{color:var(--ink);font-weight:400;border-bottom:.6mm solid var(--border)}
 .nt td,.nt th{text-align:right;white-space:nowrap}
@@ -82,7 +82,7 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 #delta-table td.red{color:var(--ink)}#delta-table td.hz-e.red{color:#FFF}
 .wide{margin:2mm auto;width:78%}
 .side.s58{grid-template-columns:58% minmax(0,1fr)}
-.side.s50{grid-template-columns:50% minmax(0,1fr)}
+.side.s50{grid-template-columns:56% minmax(0,1fr)}
 /* Narrow text beside a chart: left-aligned, because justifying around unbreakable formulas opens wide gaps. */
 .side p{text-align:left}
 </style>
@@ -92,12 +92,6 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <h1>去偏的 ETF 共同持股網路與價格共動網路能改善股票報酬的橫斷面排序嗎？</h1>
 <div class="subtitle">臺灣上市半導體業與金融保險業的樣本外檢驗</div>
 <div class="auth">黃晨瑋、鐘珮甄、黃苡晴｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題｜2026</div>
-<div class="keys">
-<div class="key"><div class="n">24/24</div><div class="l">格的 Ridge 排序能力在加入網路後下降</div><div class="s">三種基準 × 兩產業 × 四期距</div></div>
-<div class="key"><div class="n">18/24</div><div class="l">格可排除有意義幅度的改善</div><div class="s">保守估計；主規格為 4/8</div></div>
-<div class="key"><div class="n">16/18</div><div class="l">合併 <i>R</i>² 上升的格，排序反而下降</div><div class="s">市場基準下的三種樹模型</div></div>
-</div>
-<p class="claim">在臺灣上市半導體業與金融保險業的樣本外檢驗中，加入雙軌網路未能改善股票報酬的排序；預測誤差的減少，也未必伴隨選股能力的提升。</p>
 </header>
 
 <main class="cols">
@@ -195,12 +189,8 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 
 <section class="c" id="conclusion">
 <h2>五、結論</h2>
-<h3>（一）雙軌網路未帶來排序增量</h3>
-<p>在本研究的樣本與設計下，加入雙軌網路未提升排序能力，事前判準亦同；此結論不外推至其他市場、模型與連結定義。</p>
-<h3>（二）Clark–West 檢定不宜裁定 XGBoost 的增量</h3>
-<p>以 99 次排列安慰劑量測，XGBoost 的拒絕比例達 0.253–0.990，遠高於名目水準 5%。</p>
-<h3>（三）報告合併 <i>R</i>² 前應檢查尺度</h3>
-<p>報告前應對預測施加不改變名次的尺度調整，檢查指標是否隨之變動。</p>
+<p>在本研究的樣本與設計下，將去偏的 ETF 共同持股網路與價格共動網路加入以個股與市場資訊為基礎的模型，並未提升股票報酬的橫斷面排序能力：Ridge 在三種基準、兩產業與四個期距的排序能力皆下降，事前判準亦未支持；真實網路未顯著優於隨機排列的網路，多數格並可排除有意義幅度的改善（主規格為半數）。以 ETF 共同持股關係作為排序增量來源的作法因此未獲支持，但此結論僅限於本研究的市場、模型與連結定義，不構成對既有共同持股研究的反駁。</p>
+<p>方法上，本研究發現兩項評估工具在此設計下並不可靠。其一，以 99 次排列安慰劑量測，XGBoost 的 Clark–West 檢定拒絕比例達 0.253–0.990，遠高於名目水準 5%，不宜用以裁定其增量。其二，合併樣本外 <i>R</i>² 可在選股未改善時上升，其增益多可僅由縮放預測重現；報告合併 <i>R</i>² 前，應對預測施加不改變名次的尺度調整，檢查指標是否隨之變動，並同時報告排序指標。</p>
 </section>
 
 </div>
