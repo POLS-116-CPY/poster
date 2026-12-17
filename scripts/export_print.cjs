@@ -1,4 +1,5 @@
 // npm install --no-save playwright; node scripts/export_print.cjs [out-dir]
+// PRINT_NAME=zenkai-v2 renders print/zenkai-v2.html to poster-v2.pdf and poster-v2-300dpi.jpg instead.
 // Renders print/zenkai.html to poster.pdf (全開 787 × 1092 mm, portrait) and fails on any layout or PDF defect,
 // then rasterises that PDF to poster-300dpi.jpg so the print shop's fallback can never lag behind the PDF.
 // PW_CHROMIUM may point at an already-installed Chromium when the bundled build is absent.
@@ -17,13 +18,16 @@ const FLOOR_PT = { body: 18, table: 14, note: 12, figure: 11 };
   const root = path.resolve(__dirname, '..');
   const out = path.resolve(process.argv[2] || path.join(root, 'review', 'issue-29'));
   fs.mkdirSync(out, { recursive: true });
-  const pdfPath = path.join(root, 'poster.pdf');
+  // Each edition maps to its own output files, so building v2 never touches the v1 PDF.
+  const name = process.env.PRINT_NAME || 'zenkai';
+  const stem = name === 'zenkai' ? 'poster' : 'poster' + name.slice('zenkai'.length);
+  const pdfPath = path.join(root, stem + '.pdf');
   const browser = await chromium.launch({ headless: true, executablePath: process.env.PW_CHROMIUM || undefined });
   const report = {};
   try {
     const page = await browser.newPage({ viewport: { width: Math.round(PAGE.w * MM), height: Math.round(PAGE.h * MM) } });
     await page.emulateMedia({ media: 'print' });
-    await page.goto('file://' + path.join(root, 'print', 'zenkai.html'), { waitUntil: 'networkidle' });
+    await page.goto('file://' + path.join(root, 'print', name + '.html'), { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     const m = await page.evaluate(({ MM }) => {
       const pt = px => +(px * 72 / 96).toFixed(2);
@@ -68,7 +72,8 @@ const FLOOR_PT = { body: 18, table: 14, note: 12, figure: 11 };
     for (const [f, ok] of m.fonts) assert(ok, `font not loaded: ${f}`);
     assert.equal(m.pageOverflow, 0, 'page content overflows');
     for (const c of m.cols) assert(c.slack_mm >= 0, `column ${c.col} overflows by ${-c.slack_mm} mm`);
-    assert.equal(m.svgCount, 3, 'expected 3 figures in the poster body (network example, design, equivalence)');
+    // v1: network example, design, equivalence; v2 adds the pooled R² against ΔIC chart.
+    assert.equal(m.svgCount, name === 'zenkai' ? 3 : 4, 'unexpected number of figures in the poster body');
     assert.deepEqual(m.clipped, [], 'clipped SVG labels');
     assert.deepEqual(m.escapes, [], 'elements wider than their column');
     for (const k of Object.keys(FLOOR_PT)) assert(m.min_pt[k] >= FLOOR_PT[k], `${k} text ${m.min_pt[k]} pt < ${FLOOR_PT[k]} pt`);
@@ -98,7 +103,7 @@ const FLOOR_PT = { body: 18, table: 14, note: 12, figure: 11 };
   // Fallback for print shops whose RIP rejects the PDF (its fonts are Type 3, which some preflights flag).
   // Rasterised from the checked PDF itself, so it carries exactly the same content.
   const DPI = 300;
-  const jpgPath = path.join(root, 'poster-300dpi.jpg');
+  const jpgPath = path.join(root, stem + '-300dpi.jpg');
   execFileSync('pdftoppm', ['-r', String(DPI), '-jpeg', '-jpegopt', 'quality=92', '-singlefile', pdfPath, jpgPath.replace(/\.jpg$/, '')], { stdio: ['ignore', 'ignore', 'ignore'] });
   const px = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', '-g', 'dpiWidth', jpgPath], { encoding: 'utf8' });
   const [pw, ph, dpi] = ['pixelWidth', 'pixelHeight', 'dpiWidth'].map(k => +px.match(new RegExp(k + ':\\s+([\\d.]+)'))[1]);

@@ -1,18 +1,24 @@
 """Assemble the 全開 portrait print edition.
 
-python scripts/build_print.py
+python scripts/build_print.py [--name zenkai-v2]
+
+--name picks print/<name>.template.html and writes print/<name>.html (default: zenkai).
 
 Figures and the ΔIC table are copied verbatim from index.html, which is no longer published
 but stays the source of those blocks. Numbers and references in the print text are checked
 against the research exports and the paper by verify_evidence.py, which reads print/zenkai.html.
 """
 from pathlib import Path
+import argparse
 import re
 import sys
 
+parser = argparse.ArgumentParser()
+parser.add_argument('--name', default='zenkai')
+name = parser.parse_args().name
 root = Path(__file__).resolve().parents[1]
 web = (root / 'index.html').read_text(encoding='utf-8')
-template = (root / 'print' / 'zenkai.template.html').read_text(encoding='utf-8')
+template = (root / 'print' / f'{name}.template.html').read_text(encoding='utf-8')
 
 
 def block(tag, marker):
@@ -58,21 +64,55 @@ RELABEL = {
 }
 
 
+# Further rewording for the v2 edition, applied after RELABEL.
+RELABEL_V2 = {
+    'ΔIC 為正之單尾檢定 <i>p</i> 值（Newey–West）': '單尾 <i>p</i> 值（對立假設：ΔIC 為正）',
+    '排列檢定排名 <i>p</i> 值（無條件排列）': '排名 <i>p</i> 值（無條件排列）',
+    '以下兩列為各基準八格中的最小 <i>p</i> 值（未經多重比較校正），皆未低於顯著水準 0.05':
+        '以下兩列為各基準八格中最小的 <i>p</i> 值（未經多重比較校正），三種基準皆未低於 0.05',
+}
+relabel = {**RELABEL, **(RELABEL_V2 if name != 'zenkai' else {})}
+
+
+def heat(table):
+    """Shade the 24 ΔIC cells by size of the decline with letter classes, so no digit enters the markup."""
+    def shade(m):
+        v = float(m.group(2).replace('−', '-'))
+        level = 'abcde'[min(4, int(-v / 0.01))] if v < 0 else 'p'
+        return f'<td class="{m.group(1)} hz-{level}">{m.group(2)}</td>'
+    rows = table.split('</tr>')
+    for i, row in enumerate(rows):
+        cells = re.split(r'(?=<td)', row)
+        # Columns 3–5 of the eight industry × horizon rows are ΔIC; column 2 is IC(M0) and the key rows are p values.
+        if '日</td>' in row and len(cells) >= 6:
+            for j in (3, 4, 5):
+                cells[j] = re.sub(r'<td class="([^"]*)">([−+-]?0\.\d+)</td>', shade, cells[j])
+            rows[i] = ''.join(cells)
+    return '</tr>'.join(rows)
+
+
 def inject(m):
     kind, key = m.group(1), m.group(2)
+    if kind == 'file':
+        return (root / 'print' / key).read_text(encoding='utf-8')
+    key, _, mod = key.partition('|')
     attr = key if '=' in key else f'id="{key}"'
     out = block(kind, attr)
-    for old, new in RELABEL.items():
+    for old, new in relabel.items():
         out = out.replace(old, new)
+    if mod == 'heat':
+        out = heat(out)
+        assert out.count(' hz-') == 24, 'heat map must shade the 24 ΔIC cells'
     return out
 
 
-out = re.sub(r'<!--@(svg|table):?([^>]*?)-->', inject, template)
+out = re.sub(r'<!--@(svg|table|file):?([^>]*?)-->', inject, template)
 assert '<!--@' not in out, 'unresolved placeholder'
 assert '亂配' not in out, 'informal term 亂配 left in print'
 # A relabel whose source text changed would silently do nothing.
 for old, new in RELABEL.items():
-    assert new in out, f'relabel did not apply: {old[:30]}'
-(root / 'print' / 'zenkai.html').write_text(out, encoding='utf-8')
+    final = RELABEL_V2.get(new, new) if name != 'zenkai' else new
+    assert final in out, f'relabel did not apply: {old[:30]}'
+(root / 'print' / f'{name}.html').write_text(out, encoding='utf-8')
 han = len(re.findall(r'[一-鿿]', re.sub(r'<[^>]+>', ' ', out)))
-print(f'print/zenkai.html: {han} Han characters')
+print(f'print/{name}.html: {han} Han characters')
