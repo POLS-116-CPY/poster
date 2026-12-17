@@ -737,6 +737,8 @@ PRINT_CLAIMS_V2 = [
     ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
     ('重新訓練 4,800 次；H = 5 平均 ΔIC +0.014 時偵測率 97% 以上，H = 20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
     ('同規模排列下排名 p 最小為 0.09', ['stratified ΔIC rank min']),
+    ('其餘五格亦有 66%–84% 可由縮放重現', ['remaining matching lower percent', 'remaining matching upper percent']),
+    ('ΔIC 為 +0.0016 至 +0.0039，單尾 p = 0.26–0.43', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
     ('（H = 20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
     ('市場基準下三種樹模型的 24 格中，合併 R² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越其中 13 格的增益', ['positive pooled cells', 'positive pooled cells with negative ΔIC', 'matching >= 100% cells']),
     ('以 99 次排列安慰劑量測，XGBoost 的 Clark–West 檢定拒絕比例達 0.253–0.990', ['XGBoost per-cell BH (market)', 'XGBoost family-wise rejections (market)']),
