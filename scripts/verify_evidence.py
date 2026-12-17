@@ -628,19 +628,6 @@ for lit in ['1/4、四基線 0/4', '第 10 百分位', '六種注入強度 × 10
 checks.append({'label': 'reader definitions', 'value': 'gates 1/4 0/4; inclusion 60 days, 10th pct; injection 8 × 6 × 100 = 4,800; costs 0.1425% 0.3% 30 bp (s14_economic.py)'})
 
 # ---- Print edition: the only published output from 2026-12; its numbers and references are checked here ----
-pdoc = BeautifulSoup((poster / 'print' / 'zenkai.html').read_text(encoding='utf-8'), 'html.parser')
-# Figures and the ΔIC table are copied from index.html, whose copies were verified above; prove the numbers are unchanged.
-for sel in ['#network-chart', '#delta-table', '#equivalence-chart', 'svg[aria-label^="Research design flowchart"]']:
-    # Labels may be reworded for print (build_print.RELABEL); every number and data attribute must match in order.
-    nums = lambda el: re.findall(r'[−+-]?\d[\d,]*(?:\.\d+)?', str(el))
-    assert pdoc.select_one(sel) is not None and nums(pdoc.select_one(sel)) == nums(soup.select_one(sel)), sel
-    pdoc.select_one(sel).decompose()
-plist = [li.get_text(' ', strip=True) for li in pdoc.select('.references li')]
-for li in pdoc.select('.references'):
-    li.decompose()
-for s in pdoc(['style', 'title']):
-    s.decompose()
-ptext = pdoc.get_text(' ', strip=True)
 # Print-only figures quoted from the paper (they appear in index.html but were never checked there).
 p3 = re.search(r'交互作用 F 檢定四期距 \$p\$ 為 ([\d.]+)/([\d.]+)/([\d.]+)/([\d.]+)', paper).groups()
 eq('P3 interaction p range (paper §12)', f'{min(map(float, p3)):.2f}–{max(map(float, p3)):.2f}', '0.17–0.75')
@@ -699,37 +686,119 @@ PRINT_CLAIMS = [
 ]
 structural_print = {'0', '1', '2', '3', '4', '5', '20', '30', '60', '24', '95', '99', '0.05', '0050', '0056', '2023', '2025', '2026', '116'}
 numtok = lambda s: {x.replace(',', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s)}
-by_label = {}
-for c in checks:
-    by_label.setdefault(c['label'], []).append(str(c['value']))
-residual = norm(ptext)
-for phrase, labels in PRINT_CLAIMS:
-    assert norm(phrase) in residual, f'print claim missing or changed: {phrase}'
-    allowed = set().union(*(numtok(v) for label in labels for v in by_label[label]))
-    for label in labels:
-        assert any(numtok(v) & numtok(phrase) for v in by_label[label]), f'{label} not reflected in: {phrase}'
-    assert numtok(phrase) - structural_print <= allowed, f'unverified numbers {sorted(numtok(phrase) - structural_print - allowed)} in: {phrase}'
-    residual = residual.replace(norm(phrase), ' ')
-# What is left may hold only structural numbers: horizons, the 24 = 3 × 2 × 4 combinations, 99 draws, 95%,
-# proposition and quarter labels, ETF codes, the cohort, and the years of works in the reference list.
-# Years of in-text citations are checked against the thesis reference list below.
-cited_years = {m.group(2) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
-untraced = sorted(numtok(residual) - structural_print - cited_years)
-assert not untraced, f'untraced numbers in print: {untraced}'
-checks.append({'label': 'print number audit', 'value': f'{len(PRINT_CLAIMS)} claim phrases bound to their checks; the rest structural'})
-# References: each entry is the paper's APA line without its DOI; the list and the in-text citations match exactly.
-for text in plist:
-    line = next(l.replace('*', '') for l in paper.splitlines() if l.startswith(text.split(' (')[0]))
-    eq('print APA reference', text, re.sub(r' https?://\S+$', '', line))
-listed = {(re.match(r'([^,]+),', t).group(1), re.search(r'\((\d{4})\)', t).group(1)) for t in plist}
-cited = {(m.group(1), m.group(2)) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
-# The print list is a selection (主要參考文獻): every listed work is cited, and every cited work is in the thesis list.
-assert listed <= cited, f'listed but not cited: {sorted(listed - cited)}'
-for name, year in sorted(cited):
-    assert re.search(rf'^{re.escape(name)},[^\n]*\({year}\)', paper, re.M), f'cited in print but not in the thesis references: {name} {year}'
-checks.append({'label': 'print citations', 'value': f'{len(listed)} listed, all cited; {len(cited)} cited, all in the thesis references'})
-for leak in ['/Users/', 'file://', 'data/tej', 'data/pipeline', '.venv', 'scratchpad', '網頁版']:
-    assert leak not in str(pdoc), leak
+
+# v2 edition (print/zenkai-v2.html): fewer words, three key numbers in the header, a ΔIC heat map, and the
+# pooled R² against ΔIC chart, whose 32 points are re-derived here from the same exports.
+ridge_neg = sum(c.startswith('−') for row in delta[:8] for c in row[2:5])
+eq('Ridge ΔIC negative cells', f'{ridge_neg}/24', '24/24')
+QX0, QX1, QXLO, QXHI = 92, 640, -0.065, 0.01  # scripts/build_quadrant_chart.py
+QY0, QY1, QYLO, QYHI = 64, 404, -0.008, 0.022
+
+
+def check_quadrant(pdoc):
+    svg = pdoc.select_one('#quadrant-chart')
+    assert svg is not None, 'quadrant chart missing'
+    pts = svg.select('[data-model]')
+    assert len(pts) == 32, len(pts)
+    for el in pts:
+        key = (el['data-industry'], el['data-horizon'], el['data-model'])
+        r = next(r for r in decomp if (r['industry'], r['horizon'], r['model']) == key)
+        dic_v = icrows[key + ('M1',)] - icrows[key + ('M0',)]
+        near('quadrant ΔIC', el['data-dic'], dic_v, 1e-12)
+        near('quadrant R²', el['data-r2'], float(r['r2_pooled']), 1e-12)
+        x = QX0 + (dic_v - QXLO) / (QXHI - QXLO) * (QX1 - QX0)
+        y = QY1 - (float(r['r2_pooled']) - QYLO) / (QYHI - QYLO) * (QY1 - QY0)
+        if el.name == 'circle':
+            cx, cy = float(el['cx']), float(el['cy'])
+        elif el.name == 'rect':
+            cx, cy = float(el['x']) + 4.5, float(el['y']) + 4.5
+        else:
+            cx, cy = map(float, re.match(r'M([\d.]+) ([\d.]+)', el['d']).groups()); cy += 5.5
+        assert abs(cx - x) < 0.01 and abs(cy - y) < 0.01, (key, cx, x, cy, y)
+    quad = [el for el in pts if el['data-model'] != 'ridge' and float(el['data-r2']) > 0 and float(el['data-dic']) < 0]
+    eq('quadrant upper-left tree cells', len(quad), 16)
+    svg.decompose()
+
+
+PRINT_CLAIMS_V2 = [
+    ('24/24 格的 Ridge 排序能力在加入網路後下降', ['Ridge ΔIC negative cells']),
+    ('18/24 格可排除有意義幅度的改善', ['HH Bonferroni FL']),
+    ('主規格為 4/8', ['HH Bonferroni FL market']),
+    ('16/18 合併 R² 上升的格，排序反而下降', ['positive pooled cells', 'positive pooled cells with negative ΔIC']),
+    ('每個交易日納入排序的股票有限（平均約 22–36 檔）', ['cross-section size']),
+    ('持股取自 MOPS，涵蓋 76 檔 ETF', ['ETF holdings coverage (paper ch. 5)']),
+    ('此圖以 0050、0053、0056 三檔 ETF', ['example ETFs']),
+    ('保留相似度最高的鄰居（至多 30 檔）', ['track A kNN (paper ch. 5)']),
+    ('因子殘差相關挑選鄰居（52 週）', ['track B window (paper ch. 5)']),
+    ('兩軌合計 24 個候選網路特徵', ['network features (paper ch. 3)']),
+    ('半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）', ['ranking ability lost/半導體業', 'ranking ability lost/金融保險業']),
+    ('（表末列，排名 p 最小為 0.08）', ['unconditional ΔIC rank min']),
+    ('交互作用在四個期距皆不顯著（p = 0.17–0.75）', ['P3 interaction p range (paper §12)']),
+    ('經排列校準後排名 p = 0.45–0.85', ['P4 rank p']),
+    ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
+    ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
+    ('三種基準下的半導體 H = 60，以及市場基準的金融保險 H = 20、30 與 60', ['HH not excluded']),
+    ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
+    ('重新訓練 4,800 次；H = 5 平均 ΔIC +0.014 時偵測率 97% 以上，H = 20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
+    ('同規模排列下排名 p 最小為 0.09', ['stratified ΔIC rank min']),
+    ('（H = 20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
+    ('市場基準下三種樹模型的 24 格中，合併 R² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越其中 13 格的增益', ['positive pooled cells', 'positive pooled cells with negative ΔIC', 'matching >= 100% cells']),
+    ('以 99 次排列安慰劑量測，XGBoost 的拒絕比例達 0.253–0.990', ['XGBoost per-cell BH (market)', 'XGBoost family-wise rejections (market)']),
+]
+
+
+def print_audit(fname, claims, extra=None):
+    pdoc = BeautifulSoup((poster / 'print' / fname).read_text(encoding='utf-8'), 'html.parser')
+    # Figures and the ΔIC table are copied from index.html, whose copies were verified above; prove the numbers are unchanged.
+    for sel in ['#network-chart', '#delta-table', '#equivalence-chart', 'svg[aria-label^="Research design flowchart"]']:
+        # Labels may be reworded for print (build_print.RELABEL); every number and data attribute must match in order.
+        nums = lambda el: re.findall(r'[−+-]?\d[\d,]*(?:\.\d+)?', str(el))
+        assert pdoc.select_one(sel) is not None and nums(pdoc.select_one(sel)) == nums(soup.select_one(sel)), sel
+        pdoc.select_one(sel).decompose()
+    if extra:
+        extra(pdoc)
+    plist = [li.get_text(' ', strip=True) for li in pdoc.select('.references li')]
+    for li in pdoc.select('.references'):
+        li.decompose()
+    for s in pdoc(['style', 'title']):
+        s.decompose()
+    ptext = pdoc.get_text(' ', strip=True)
+    by_label = {}
+    for c in checks:
+        by_label.setdefault(c['label'], []).append(str(c['value']))
+    residual = norm(ptext)
+    for phrase, labels in claims:
+        assert norm(phrase) in residual, f'print claim missing or changed: {phrase}'
+        allowed = set().union(*(numtok(v) for label in labels for v in by_label[label]))
+        for label in labels:
+            assert any(numtok(v) & numtok(phrase) for v in by_label[label]), f'{label} not reflected in: {phrase}'
+        assert numtok(phrase) - structural_print <= allowed, f'unverified numbers {sorted(numtok(phrase) - structural_print - allowed)} in: {phrase}'
+        residual = residual.replace(norm(phrase), ' ')
+    # What is left may hold only structural numbers: horizons, the 24 = 3 × 2 × 4 combinations, 99 draws, 95%,
+    # proposition and quarter labels, ETF codes, the cohort, and the years of works in the reference list.
+    # Years of in-text citations are checked against the thesis reference list below.
+    cited_years = {m.group(2) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
+    untraced = sorted(numtok(residual) - structural_print - cited_years)
+    assert not untraced, f'untraced numbers in print: {untraced}'
+    checks.append({'label': f'print number audit ({fname})', 'value': f'{len(claims)} claim phrases bound to their checks; the rest structural'})
+    # References: each entry is the paper's APA line without its DOI; the list and the in-text citations match exactly.
+    for text in plist:
+        line = next(l.replace('*', '') for l in paper.splitlines() if l.startswith(text.split(' (')[0]))
+        eq('print APA reference', text, re.sub(r' https?://\S+$', '', line))
+    listed = {(re.match(r'([^,]+),', t).group(1), re.search(r'\((\d{4})\)', t).group(1)) for t in plist}
+    cited = {(m.group(1), m.group(2)) for m in re.finditer(r'([A-Z][a-z]+)(?:,? et al\.| (?:&|and) [A-Z][a-z]+)?,? \(?(\d{4})(?![Q\d])', ptext)}
+    # The print list is a selection (主要參考文獻): every listed work is cited, and every cited work is in the thesis list.
+    assert listed <= cited, f'listed but not cited: {sorted(listed - cited)}'
+    for name, year in sorted(cited):
+        assert re.search(rf'^{re.escape(name)},[^\n]*\({year}\)', paper, re.M), f'cited in print but not in the thesis references: {name} {year}'
+    checks.append({'label': f'print citations ({fname})', 'value': f'{len(listed)} listed, all cited; {len(cited)} cited, all in the thesis references'})
+    for leak in ['/Users/', 'file://', 'data/tej', 'data/pipeline', '.venv', 'scratchpad', '網頁版']:
+        assert leak not in str(pdoc), leak
+
+
+print_audit('zenkai.html', PRINT_CLAIMS)
+if (poster / 'print' / 'zenkai-v2.html').exists():
+    print_audit('zenkai-v2.html', PRINT_CLAIMS_V2, check_quadrant)
 
 research_sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
 manifest = {'research_commit': research_sha, 'scope':'Aggregate export consistency; no model rerun, raw TEJ access, or provenance certification',

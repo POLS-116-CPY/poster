@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ETF 共同持股網路海報 v2（全開直式）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&amp;family=Noto+Sans+TC:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Built by scripts/build_print.py from zenkai.template.html; edit the template, not the built html. -->
+<style>
+/* 全開 (四六版) portrait, read at arm's length. Fixed-size composition: never scale to fit. */
+@page{size:787mm 1092mm;margin:0}
+:root{color-scheme:light;--hero-bg:#1B2A4A;--hero-ink:#FFF;--positive:#276B3E;--bg:#F4F2ED;--surface:#FFF;
+  --ink:#1B2A4A;--ink-2:#39475C;--ink-3:#596579;--accent:#2169BA;--neg:#B23830;--trackb:#1F6F72;--border:#B8BEC7;--grid:#D5DAE0;--vbg:#FDF6F3;--pbg:#F0F7ED}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:787mm;height:1092mm;padding:14mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7mm;overflow:hidden}
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:10mm 12mm;display:flex;flex-direction:column;gap:3mm}
+.hero h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:58pt;line-height:1.18;letter-spacing:.01em}
+.hero .subtitle{font-size:32pt;font-weight:400}
+.hero .auth{font-size:18pt;opacity:.92}
+.cols{display:grid;grid-template-columns:44fr 56fr;gap:12mm;min-height:0}
+/* Sections spread to fill each column; the exporter measures slack with this switched off. */
+.col{display:flex;flex-direction:column;justify-content:space-between;gap:6mm;min-height:0}
+.c{border-top:1.6mm solid var(--ink);padding-top:3mm}
+.c.result{border-top-color:var(--accent)}
+.c.cont{border-top:0;padding-top:0}
+.c.cont>h3:first-child{margin-top:0}
+.c h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:34pt;line-height:1.25;margin-bottom:2.5mm}
+.c h3{font-size:25pt;line-height:1.35;margin:4mm 0 1.5mm;font-weight:700}
+.c p,.c li,.note{text-align:justify}
+.c p,.c li{font-size:20pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
+.c p.lead{color:var(--ink)}
+/* Chinese prose paragraphs open with a two-character indent; notes, glossary entries, tables and lists do not. */
+.c p{text-indent:2em}
+.c p.note,.c .gloss p{text-indent:0}
+/* The conclusion is set larger than the body, using the room the right column has. */
+#conclusion p{font-size:22pt;color:var(--ink)}
+.c p.rq-main{text-indent:0;color:var(--ink)}
+.c ul.rq{list-style:none;margin-left:6mm}
+.c ul.rq li{color:var(--ink-2)}
+.c p.note,.note{font-size:15.5pt;line-height:1.45;color:var(--ink-3);margin-top:1.5mm}
+.box{border:.4mm solid var(--ink);padding:3mm 4.5mm;margin:3mm 0}
+.box h3{margin-top:0;color:var(--ink)}
+.box p:last-child{margin-bottom:0}
+svg{display:block;width:100%;height:auto}
+/* Noto Sans TC lacks Greek (Δ, δ, τ) and modifier letters (ᵐᵏᵗ); without Noto Sans they fall back to system fonts. */
+svg text{font-family:'Noto Sans TC','Noto Sans',sans-serif}
+/* Bold is kept for the title and headings only, figure labels included. */
+svg text,svg tspan{font-weight:400!important}
+figure{margin:2mm 0 1mm}
+/* Figure beside its explanation, so a wide or tall chart does not take the full column width. */
+.side{display:grid;grid-template-columns:63% minmax(0,1fr);gap:6mm;align-items:start;margin:2mm 0}
+.side figure{margin:0}
+.side.s60{grid-template-columns:52% minmax(0,1fr)}
+.side.s60n{grid-template-columns:60% minmax(0,1fr)}
+.side p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:17pt;line-height:1.35;font-variant-numeric:tabular-nums;margin:2mm 0}
+th,td{padding:1.2mm 1.5mm;border-bottom:.3mm solid var(--grid);vertical-align:top;color:var(--ink-2);text-align:left}
+th{color:var(--ink);font-weight:400;border-bottom:.6mm solid var(--border)}
+.nt td,.nt th{text-align:right;white-space:nowrap}
+.nt td:first-child,.nt th:first-child{text-align:left;white-space:normal}
+.red,.fail{color:var(--neg)}
+.na{color:var(--ink-3)}
+.fail,.na,.nw{white-space:nowrap}
+.st td:first-child{white-space:nowrap}
+.key-row td{background:var(--bg);color:var(--ink)}
+/* The glossary is reference matter, set like the notes and the reference list rather than as body text. */
+.c .gloss p{font-size:16pt;line-height:1.4;margin-bottom:1mm}
+/* Glossary terms are the one place outside headings that stays bold. */
+.gloss b{color:var(--ink);font-weight:700}
+.references{list-style:none;columns:2;column-gap:8mm}
+.c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere;hyphens:auto}
+footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
+/* v2: three key numbers under the title, so the result is read before any section. */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8mm;margin-top:3mm}
+.key{border-top:1.2mm solid #87C99A;padding-top:2.5mm}
+.key .n{font-family:'Noto Serif TC',serif;font-weight:900;font-size:64pt;line-height:1}
+.key .l{font-size:22pt;line-height:1.35;margin-top:2mm}
+.key .s{font-size:17pt;line-height:1.35;opacity:.85}
+.hero .claim{font-size:21pt;line-height:1.45;margin-top:2mm}
+/* ΔIC heat map: letter classes set by build_print.py by size of the decline (a: 0 to −0.01 … e: below −0.04). */
+#delta-table td.hz-a{background:#FBE9E6}#delta-table td.hz-b{background:#F5CFC8}#delta-table td.hz-c{background:#EBAA9F}
+#delta-table td.hz-d{background:#DB8374}#delta-table td.hz-e{background:#C65C4C;color:#FFF}
+#delta-table td.red{color:var(--ink)}#delta-table td.hz-e.red{color:#FFF}
+.wide{margin:2mm auto;width:78%}
+.side.s58{grid-template-columns:58% minmax(0,1fr)}
+.side.s50{grid-template-columns:50% minmax(0,1fr)}
+/* Narrow text beside a chart: left-aligned, because justifying around unbreakable formulas opens wide gaps. */
+.side p{text-align:left}
+</style>
+</head>
+<body><div class="page">
+<header class="hero">
+<h1>去偏的 ETF 共同持股網路與價格共動網路能改善股票報酬的橫斷面排序嗎？</h1>
+<div class="subtitle">臺灣上市半導體業與金融保險業的樣本外檢驗</div>
+<div class="auth">黃晨瑋、鐘珮甄、黃苡晴｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題｜2026</div>
+<div class="keys">
+<div class="key"><div class="n">24/24</div><div class="l">格的 Ridge 排序能力在加入網路後下降</div><div class="s">三種基準 × 兩產業 × 四期距</div></div>
+<div class="key"><div class="n">18/24</div><div class="l">格可排除有意義幅度的改善</div><div class="s">保守估計；主規格為 4/8</div></div>
+<div class="key"><div class="n">16/18</div><div class="l">合併 <i>R</i>² 上升的格，排序反而下降</div><div class="s">市場基準下的三種樹模型</div></div>
+</div>
+<p class="claim">在臺灣上市半導體業與金融保險業的樣本外檢驗中，加入雙軌網路未能改善股票報酬的排序；預測誤差的減少，也未必伴隨選股能力的提升。</p>
+</header>
+
+<main class="cols">
+<div class="col">
+<section class="c" id="background">
+<h2>一、研究背景與動機</h2>
+<p class="lead">ETF 相對市場超配或低配哪些股票，多由成分母體與事先訂定的編製規則決定，例如 0050 僅納入大型股、0056 依預估殖利率選股。共同被超配或低配的股票，可能在 ETF 資金進出時被同時買賣；過去研究發現，共同持有的股票報酬會同步變動（Anton &amp; Polk, 2014; Da &amp; Shive, 2018），且可由共同持有同儕的落後報酬部分預測（Ying, 2024）。本研究據此推論：掌握哪些股票被共同超配或低配，應有助於判斷哪些股票未來報酬較高。就作者檢索所及，此推論尚無以 ETF 為對象的直接證據。</p>
+<p>本研究關注橫斷面排序，即在同一交易日、同一產業內，模型能否將未來報酬較高的股票排在前面。研究以臺灣上市半導體業為主要場域，並以供應鏈結構不同的金融保險業為比較產業。</p>
+<h3>研究問題</h3>
+<p class="rq-main">P1 主要問題：在個股與市場資訊之外，去偏的 ETF 共同持股網路與價格共動網路能否提升半導體業報酬的橫斷面排序？</p>
+<ul class="rq">
+<li>P2 去偏的必要性：改用未去偏的網路時，預測是否較差？</li>
+<li>P3 產業差異：網路效果在半導體業是否強於金融保險業？</li>
+<li>P4 共同持有梯度：被越多檔 ETF 持有的股票，網路效果是否越強？</li>
+<li>P5 差異來源：兩產業若有差異，是否主要來自價格共動網路？</li>
+</ul>
+</section>
+
+<section class="c" id="method">
+<h2>二、研究方法</h2>
+<h3>（一）研究設計</h3>
+<p>同一模型進行兩次樣本外預測：無網路基線 M0 僅用個股與市場特徵，完整模型 M1 另加雙軌網路特徵（軌道 A 為去偏的 ETF 共同持股網路，軌道 B 為扣除共同因子的價格共動網路），兩者之差即增量。</p>
+<figure class="wide"><svg aria-label="Research design flowchart: the same model is fit without (M0) and with (M1) the two network tracks, and the two rankings of future returns are compared" role="img" style="width:100%;height:auto;margin:0 0 8px" viewbox="0 0 440 252">
+<defs><marker id="fa" markerheight="5" markerwidth="7" orient="auto" refx="7" refy="2.5"><polygon fill="var(--ink-3)" points="0,0 7,2.5 0,5"></polygon></marker></defs>
+<rect fill="var(--grid)" height="22" rx="4" stroke="var(--border)" stroke-width="1" width="300" x="70" y="2"></rect>
+<text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="220" y="17">資料：ETF 季度持股、個股股價與成交、外資進出、市場指數</text>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="150" x2="95" y1="24" y2="40"></line>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="230" x2="256" y1="24" y2="40"></line>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="290" x2="374" y1="24" y2="40"></line>
+<rect fill="var(--surface)" height="34" rx="4" stroke="var(--ink-3)" stroke-width="1.2" width="170" x="10" y="40"></rect>
+<text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="95" y="54">個股與市場資訊</text>
+<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="95" y="67">過去報酬、波動、週轉率、市場報酬等</text>
+<rect fill="none" height="34" rx="4" stroke="var(--accent)" stroke-width="1.5" width="112" x="200" y="40"></rect>
+<text fill="var(--accent)" font-size="9" font-weight="600" text-anchor="middle" x="256" y="54">軌道 A</text>
+<text fill="var(--accent)" font-size="9" text-anchor="middle" x="256" y="67">去偏 ETF 共同持股</text>
+<rect fill="none" height="34" rx="4" stroke="var(--trackb)" stroke-width="1.5" width="112" x="318" y="40"></rect>
+<text fill="var(--trackb)" font-size="9" font-weight="600" text-anchor="middle" x="374" y="54">軌道 B</text>
+<text fill="var(--trackb)" font-size="9" text-anchor="middle" x="374" y="67">因子殘差價格共動</text>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="95" x2="95" y1="74" y2="96"></line>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="165" x2="225" y1="74" y2="96"></line>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="256" x2="290" y1="74" y2="96"></line>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="374" x2="345" y1="74" y2="96"></line>
+<rect fill="var(--grid)" height="34" rx="4" stroke="var(--border)" stroke-width="1" width="170" x="10" y="96"></rect>
+<text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="95" y="110">M0：無網路基線</text>
+<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="95" y="123">不含網路特徵（共 20 個）</text>
+<rect fill="var(--grid)" height="34" rx="4" stroke="var(--border)" stroke-width="1" width="230" x="200" y="96"></rect>
+<text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="315" y="110">M1：M0 ＋ 雙軌網路</text>
+<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="315" y="123">加入鄰居的近期報酬、網路位置等（合計約 42 個）</text>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="95" x2="95" y1="130" y2="150"></line>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="315" x2="315" y1="130" y2="150"></line>
+<rect fill="var(--grid)" height="22" rx="4" stroke="var(--border)" stroke-width="1" width="420" x="10" y="150"></rect>
+<text fill="var(--ink)" font-size="9" text-anchor="middle" x="220" y="165">M0 與 M1 採用同一種模型比較：Ridge（事前指定的裁定模型）；XGBoost 為非線性參照</text>
+<line marker-end="url(#fa)" stroke="var(--ink-3)" stroke-width="1" x1="220" x2="220" y1="172" y2="186"></line>
+<rect fill="none" height="48" rx="4" stroke="var(--accent)" stroke-width="1.5" width="420" x="10" y="186"></rect>
+<text fill="var(--ink)" font-size="9" font-weight="600" text-anchor="middle" x="220" y="200">每個預測日，兩者各自排序股票，與未來 <tspan font-style="italic">H</tspan> 日累積報酬的實際名次比較，並於評估期取平均（IC）</text>
+<text fill="var(--ink)" font-size="9" text-anchor="middle" x="220" y="213">ΔIC = IC(M1) − IC(M0)（事後補充判準）；負值代表加入網路後排序較差</text>
+<text fill="var(--ink-2)" font-size="9" text-anchor="middle" x="220" y="226">期距 <tspan font-style="italic">H</tspan> = 5／20／30／60 個交易日；五項命題依事前指定的裁定規則裁定</text>
+<!-- Timeline annotation -->
+<text fill="var(--ink-3)" font-size="9" text-anchor="middle" x="220" y="247">初始訓練 2012–2017，之後逐季擴張並重新訓練 ｜ 樣本外評估 2018–2025（約 1,948 個交易日）</text>
+</svg></figure>
+<p>研究計畫於取得結果前即指定 Ridge 迴歸為裁定模型，並訂定五項命題的裁定規則；XGBoost 為非線性參照（Chen &amp; Guestrin, 2016），LightGBM 與 CatBoost 為計畫書外的補充。模型逐季擴張訓練窗口並重新訓練，訓練集排除報酬尚未實現的標籤，交叉驗證另以 2<i>H</i> 個日曆日隔離；持股依揭露期限落後一季使用。樣本為至少兩檔 ETF 持有且流動性合格的股票，每個交易日納入排序的股票有限（平均約 22–36 檔）；持股取自 MOPS，涵蓋 76 檔 ETF。</p>
+<h3>（二）去偏與網路建構</h3>
+<p>去偏是將各 ETF 對某股的持股權重減去基準權重，僅保留超配或低配的部分，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。此處的去偏僅指減去指定的基準權重，偏離仍可能包含編製規則與共同低配等成分。主規格以市場市值權重為基準，產業基準與配置基準為事後的敏感度分析。</p>
+<figure class="wide"><svg aria-labelledby="network-title network-desc" id="network-chart" role="img" viewbox="0 0 660 362">
+<title id="network-title">同五檔股票、同三檔 ETF，三種去偏基準下的餘弦相似度網路</title>
+<desc id="network-desc">邊依 2023Q4 示例的實際餘弦相似度繪製：實線為餘弦至少 +0.5，虛線為至多 −0.5，線寬隨絕對值增加；絕對值低於 0.5 不繪。主要數值標於各圖下方。</desc>
+<rect fill="var(--bg)" height="300" rx="6" stroke="var(--border)" width="210" x="5" y="5"></rect>
+<text fill="var(--ink)" font-size="14" text-anchor="middle" x="110" y="31">市場基準（主規格）</text>
+<text fill="var(--accent)" font-size="17" text-anchor="middle" x="110" y="56"><tspan font-style="italic">B</tspan> − <tspan font-style="italic">w</tspan>ᵐᵏᵗ</text>
+<line data-baseline="market" data-pair="2330-3034" data-value="-0.554070" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="1.2703" x1="55" x2="45" y1="100" y2="185"></line>
+<line data-baseline="market" data-pair="2330-2379" data-value="-0.584805" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="1.4240" x1="55" x2="110" y1="100" y2="222"></line>
+<line data-baseline="market" data-pair="2454-2303" data-value="0.746620" stroke="var(--accent)" stroke-width="2.2331" x1="165" x2="175" y1="100" y2="185"></line>
+<line data-baseline="market" data-pair="3034-2379" data-value="0.999114" stroke="var(--accent)" stroke-width="3.4956" x1="45" x2="110" y1="185" y2="222"></line>
+<line data-baseline="market" data-pair="3034-2303" data-value="0.935160" stroke="var(--accent)" stroke-width="3.1758" x1="45" x2="175" y1="185" y2="185"></line>
+<line data-baseline="market" data-pair="2379-2303" data-value="0.920208" stroke="var(--accent)" stroke-width="3.1010" x1="110" x2="175" y1="222" y2="185"></line>
+<circle cx="55" cy="100" fill="var(--surface)" r="23" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="55" y="104">台積電</text>
+<circle cx="165" cy="100" fill="var(--surface)" r="23" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="165" y="104">聯發科</text>
+<circle cx="45" cy="185" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="45" y="189">聯詠</text>
+<circle cx="110" cy="222" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="110" y="226">瑞昱</text>
+<circle cx="175" cy="185" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="175" y="189">聯電</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="17" y="258">聯詠–瑞昱 +0.999</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="17" y="277">聯發科–聯電 +0.747</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="17" y="296">台積電–聯發科 +0.470，未繪</text>
+<rect fill="var(--bg)" height="300" rx="6" stroke="var(--border)" width="210" x="225" y="5"></rect>
+<text fill="var(--ink)" font-size="14" text-anchor="middle" x="330" y="31">產業基準（敏感度）</text>
+<text fill="var(--accent)" font-size="17" text-anchor="middle" x="330" y="56"><tspan font-style="italic">B</tspan> − <tspan font-style="italic">c</tspan></text>
+<line data-baseline="sector" data-pair="2330-2454" data-value="0.995827" stroke="var(--accent)" stroke-width="3.4791" x1="275" x2="385" y1="100" y2="100"></line>
+<line data-baseline="sector" data-pair="2330-3034" data-value="-0.620799" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="1.6040" x1="275" x2="265" y1="100" y2="185"></line>
+<line data-baseline="sector" data-pair="2330-2379" data-value="-0.601380" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="1.5069" x1="275" x2="330" y1="100" y2="222"></line>
+<line data-baseline="sector" data-pair="2330-2303" data-value="0.526308" stroke="var(--accent)" stroke-width="1.1315" x1="275" x2="395" y1="100" y2="185"></line>
+<line data-baseline="sector" data-pair="2454-3034" data-value="-0.587382" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="1.4369" x1="385" x2="265" y1="100" y2="185"></line>
+<line data-baseline="sector" data-pair="2454-2379" data-value="-0.568810" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="1.3441" x1="385" x2="330" y1="100" y2="222"></line>
+<line data-baseline="sector" data-pair="2454-2303" data-value="0.562582" stroke="var(--accent)" stroke-width="1.3129" x1="385" x2="395" y1="100" y2="185"></line>
+<line data-baseline="sector" data-pair="3034-2379" data-value="0.999567" stroke="var(--accent)" stroke-width="3.4978" x1="265" x2="330" y1="185" y2="222"></line>
+<circle cx="275" cy="100" fill="var(--surface)" r="23" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="275" y="104">台積電</text>
+<circle cx="385" cy="100" fill="var(--surface)" r="23" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="385" y="104">聯發科</text>
+<circle cx="265" cy="185" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="265" y="189">聯詠</text>
+<circle cx="330" cy="222" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="330" y="226">瑞昱</text>
+<circle cx="395" cy="185" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="395" y="189">聯電</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="237" y="258">聯詠–瑞昱 ≈+1.000</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="237" y="277">台積電–聯發科 +0.996</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="237" y="296">台積電–聯詠 −0.621</text>
+<rect fill="var(--bg)" height="300" rx="6" stroke="var(--border)" width="210" x="445" y="5"></rect>
+<text fill="var(--ink)" font-size="14" text-anchor="middle" x="550" y="31">配置基準（敏感度）</text>
+<text fill="var(--accent)" font-size="17" text-anchor="middle" x="550" y="56"><tspan font-style="italic">B</tspan> − <tspan font-style="italic">a</tspan>·<tspan font-style="italic">c</tspan></text>
+<line data-baseline="allocation" data-pair="2330-2454" data-value="-0.571388" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="1.3569" x1="495" x2="605" y1="100" y2="100"></line>
+<line data-baseline="allocation" data-pair="2330-3034" data-value="-0.906640" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="3.0332" x1="495" x2="485" y1="100" y2="185"></line>
+<line data-baseline="allocation" data-pair="2330-2379" data-value="-0.909618" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="3.0481" x1="495" x2="550" y1="100" y2="222"></line>
+<line data-baseline="allocation" data-pair="2330-2303" data-value="-0.885490" stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="2.9275" x1="495" x2="615" y1="100" y2="185"></line>
+<line data-baseline="allocation" data-pair="2454-3034" data-value="0.784172" stroke="var(--accent)" stroke-width="2.4209" x1="605" x2="485" y1="100" y2="185"></line>
+<line data-baseline="allocation" data-pair="2454-2379" data-value="0.763462" stroke="var(--accent)" stroke-width="2.3173" x1="605" x2="550" y1="100" y2="222"></line>
+<line data-baseline="allocation" data-pair="2454-2303" data-value="0.825946" stroke="var(--accent)" stroke-width="2.6297" x1="605" x2="615" y1="100" y2="185"></line>
+<line data-baseline="allocation" data-pair="3034-2379" data-value="0.999410" stroke="var(--accent)" stroke-width="3.4971" x1="485" x2="550" y1="185" y2="222"></line>
+<line data-baseline="allocation" data-pair="3034-2303" data-value="0.997476" stroke="var(--accent)" stroke-width="3.4874" x1="485" x2="615" y1="185" y2="185"></line>
+<line data-baseline="allocation" data-pair="2379-2303" data-value="0.994677" stroke="var(--accent)" stroke-width="3.4734" x1="550" x2="615" y1="222" y2="185"></line>
+<circle cx="495" cy="100" fill="var(--surface)" r="23" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="495" y="104">台積電</text>
+<circle cx="605" cy="100" fill="var(--surface)" r="23" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="605" y="104">聯發科</text>
+<circle cx="485" cy="185" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="485" y="189">聯詠</text>
+<circle cx="550" cy="222" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="550" y="226">瑞昱</text>
+<circle cx="615" cy="185" fill="var(--surface)" r="19" stroke="var(--ink-3)" stroke-width="1.2"></circle>
+<text fill="var(--ink)" font-size="12" text-anchor="middle" x="615" y="189">聯電</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="457" y="258">台積電–聯發科 −0.571</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="457" y="277">其餘四檔間 +0.763 至 +0.999</text>
+<text class="cos-note" fill="var(--ink-2)" font-size="12" text-anchor="start" x="457" y="296">台積電–其餘三檔 −0.910 至 −0.885</text>
+<line stroke="var(--accent)" stroke-width="3" x1="8" x2="38" y1="329" y2="329"></line>
+<text fill="var(--ink-2)" font-size="12" text-anchor="start" x="46" y="333">餘弦 ≥ +0.5（線寬隨絕對值增大）</text>
+<line stroke="var(--neg)" stroke-dasharray="5 4" stroke-width="3" x1="250" x2="280" y1="329" y2="329"></line>
+<text fill="var(--ink-2)" font-size="12" text-anchor="start" x="288" y="333">餘弦 ≤ −0.5；絕對值低於 0.5 不繪</text>
+<text fill="var(--ink-2)" font-size="12" text-anchor="start" x="8" y="355">圖中僅繪示 |餘弦| ≥ 0.5 者；預測所用的軌道 A 僅連結餘弦 &gt; <tspan font-style="italic">τ</tspan> = 0.05 的正相似鄰居。</text>
+</svg></figure>
+<div class="note">此圖以 0050、0053、0056 三檔 ETF 的 2023Q4 實際持股說明三種基準的差異，並非模型估計結果。</div>
+<p>基準的選擇會實質改變網路：同一份持股，台積電與聯發科在三種基準下依序為弱正相似、強正相似與負相似。軌道 A 為每檔股票保留相似度最高的鄰居（至多 30 檔），軌道 B 以因子殘差相關挑選鄰居（52 週）；兩軌合計 24 個候選網路特徵，皆於取得結果前固定。</p>
+<h3>（三）評估指標與推論方法</h3>
+<p>每個交易日，將同一產業股票的預測名次與其後實際報酬的名次比較，兩者的 Spearman 等級相關即資訊係數（IC）；ΔIC = IC(M1) − IC(M0) 為網路帶來的增量排序資訊。P1 的事前裁定判準為合併樣本外 <i>R</i>²、平均 IC 與 Clark–West 檢定（Clark &amp; West, 2007）；由於合併 <i>R</i>² 可能在選股未改善時上升，本研究另以 ΔIC 為事後補充判準。排列安慰劑將股票與網路特徵的對應隨機排列 99 次，以檢驗效果是否來自真實的連結；等效界限 <i>δ</i><sub><i>H</i></sub> 依主動管理基本定律推得（Grinold, 1989），屬情境假設而非精確的經濟門檻。</p>
+</section>
+
+<section class="c" id="glossary">
+<h2 style="font-size:24pt">名詞解釋</h2>
+<div class="gloss">
+<p><b>合併樣本外 <i>R</i>²</b> 是 M1 相對 M0 減少的預測誤差平方比例，合併所有股票與交易日計算，同時反映擇時與選股。</p>
+<p><b>排名 <i>p</i></b> 為（安慰劑結果不劣於真實結果的次數 + 1）／（安慰劑次數 + 1）。</p>
+<p><b>不支持</b>指未達事前的支持條件，非證明其錯誤；<b>無法裁定</b>指依事前條款與安慰劑處置排除全部期距；<b>不予裁定</b>指前提不成立。</p>
+</div>
+</section>
+
+<section class="c" id="references">
+<h2 style="font-size:24pt">主要參考文獻</h2>
+<ul class="references" lang="en">
+<li>Anton, M., &amp; Polk, C. (2014). Connected stocks. <em>Journal of Finance</em>, <em>69</em>(3), 1099–1127.</li>
+<li>Clark, T. E., &amp; West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. <em>Journal of Econometrics</em>, <em>138</em>(1), 291–311.</li>
+<li>Da, Z., &amp; Shive, S. (2018). Exchange traded funds and asset return correlations. <em>European Financial Management</em>, <em>24</em>(1), 136–168.</li>
+<li>Grinold, R. C. (1989). The fundamental law of active management. <em>Journal of Portfolio Management</em>, <em>15</em>(3), 30–37.</li>
+<li>Jiang, H., Verbeek, M., &amp; Wang, Y. (2014). Information content when mutual funds deviate from benchmarks. <em>Management Science</em>, <em>60</em>(8), 2038–2053.</li>
+<li>Ying, J. (2024). Gradual information diffusion across commonly owned firms. <em>Journal of Financial Economics</em>, <em>156</em>, Article 103852.</li>
+</ul>
+</section>
+</div>
+
+<div class="col">
+<section class="c result" id="results">
+<h2>三、研究結果</h2>
+<h3>（一）加入網路特徵後排序能力全面下降</h3>
+<p class="lead">加入網路後，Ridge 的 ΔIC 在 24 格皆為負（基準 × 產業 × 期距的每一種組合為一格）。以市場基準為例，半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）。</p>
+<table class="nt" id="delta-table">
+<thead>
+<tr><th scope="col">產業 × 期距</th><th scope="col">M0 的 IC<br/>（各基準相同）</th><th scope="col">市場 <i>B</i> − <i>w</i><sup>mkt</sup></th><th scope="col">產業 <i>B</i> − <i>c</i></th><th scope="col">配置 <i>B</i> − <i>a</i>·<i>c</i></th></tr>
+</thead>
+<tbody>
+<tr><td>半導體 5 日</td><td>0.0590</td><td class="red hz-b">−0.0151</td><td class="red hz-b">−0.0160</td><td class="red hz-b">−0.0125</td></tr>
+<tr><td>半導體 20 日</td><td>0.0416</td><td class="red hz-d">−0.0310</td><td class="red hz-c">−0.0285</td><td class="red hz-d">−0.0313</td></tr>
+<tr><td>半導體 30 日</td><td>0.0483</td><td class="red hz-d">−0.0341</td><td class="red hz-d">−0.0301</td><td class="red hz-d">−0.0345</td></tr>
+<tr><td>半導體 60 日</td><td>0.0771</td><td class="red hz-e">−0.0414</td><td class="red hz-d">−0.0309</td><td class="red hz-d">−0.0316</td></tr>
+<tr><td>金融保險 5 日</td><td>0.0718</td><td class="red hz-a">−0.0068</td><td class="red hz-b">−0.0156</td><td class="red hz-b">−0.0130</td></tr>
+<tr><td>金融保險 20 日</td><td>0.1271</td><td class="red hz-b">−0.0108</td><td class="red hz-c">−0.0269</td><td class="red hz-c">−0.0254</td></tr>
+<tr><td>金融保險 30 日</td><td>0.1477</td><td class="red hz-b">−0.0162</td><td class="red hz-d">−0.0397</td><td class="red hz-d">−0.0315</td></tr>
+<tr><td>金融保險 60 日</td><td>0.1353</td><td class="red hz-b">−0.0184</td><td class="red hz-e">−0.0499</td><td class="red hz-d">−0.0392</td></tr>
+<tr class="sep"><th colspan="5" scope="colgroup">以下兩列為各基準八格中最小的 <i>p</i> 值（未經多重比較校正），三種基準皆未低於 0.05</th></tr>
+<tr class="key-row"><td>單尾 <i>p</i> 值（對立假設：ΔIC 為正）</td><td></td><td>0.875</td><td>0.946</td><td>0.917</td></tr>
+<tr class="key-row"><td>排名 <i>p</i> 值（無條件排列）</td><td></td><td>0.08</td><td>0.54</td><td>0.42</td></tr>
+</tbody>
+</table>
+<div class="note">顏色越深表示 ΔIC 的點估計越負；<i>B</i> 為 ETF 持股比重，<i>w</i><sup>mkt</sup>、<i>c</i> 與 <i>a</i>·<i>c</i> 為三種基準權重。單尾 <i>p</i> 採 Newey–West 標準誤（Newey &amp; West, 1987）。</div>
+<p>下降本身不足以證明網路無用：隨機排列後的網路，ΔIC 中位數亦為負，因此比較對象應是排列分布而非零。真實網路未顯著優於排列後的網路，最佳的一格亦然（表末列，排名 <i>p</i> 最小為 0.08）。</p>
+<h3>（二）研究命題的正式裁定</h3>
+<table class="st">
+<thead><tr><th>命題</th><th>裁定</th><th>依據</th></tr></thead>
+<tbody>
+<tr><td>P1 網路可改善半導體排序</td><td class="na">無法裁定<br/>（實質：不支持）</td><td>形式上，執行階段因 XGBoost 的檢定失準而排除全部期距；實質上，只看裁定模型 Ridge 亦未通過。</td></tr>
+<tr><td>P2 去偏為必要</td><td class="fail">不支持</td><td>未去偏的網路並未顯著較差。</td></tr>
+<tr><td>P3 半導體效果較強</td><td class="fail">不支持</td><td>交互作用在四個期距皆不顯著（<span class="nw"><i>p</i> = 0.17–0.75</span>）。</td></tr>
+<tr><td>P4 共同持有梯度</td><td class="fail">不支持</td><td>交互作用皆不顯著；經排列校準後<span class="nw">排名 <i>p</i> = 0.45–0.85</span>。</td></tr>
+<tr><td>P5 差異來自價格網路</td><td class="na">不予裁定</td><td>前提 P3 不成立。</td></tr>
+</tbody>
+</table>
+<h3>（三）多數格可排除有意義的改善</h3>
+<div class="side s58"><figure><svg aria-labelledby="eq-title eq-desc" id="equivalence-chart" role="img" viewbox="0 0 660 544">
+<title id="eq-title">Ridge 雙軌 ΔIC 的單尾上界與事後等效界限（24 格，Hansen–Hodrick 標準誤）</title>
+<desc id="eq-desc">每列為一個基準、產業與期距。圓點為 ΔIC 點估計，實線延伸到 Hansen–Hodrick 標準誤下的未校正單尾 95% 上界，虛線再延伸到 Bonferroni 上界（越過界限者加粗）；橘色短豎線為該期距的等效界限 δ_H，點線為固定 0.01 界限。上界落在界限左側即排除該幅度的改善。</desc>
+<circle cx="14" cy="12" fill="var(--accent)" r="3.5"></circle><text fill="var(--ink-2)" font-size="12" x="24" y="16">ΔIC 點估計</text>
+<line stroke="var(--accent)" stroke-width="2" x1="108" x2="136" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="142" y="16">未校正單尾 95% 上界</text>
+<line stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="282" x2="310" y1="12" y2="12"></line><text fill="var(--ink-2)" font-size="12" x="316" y="16">Bonferroni 上界</text>
+<line stroke="#C8791E" stroke-width="2.5" x1="14" x2="14" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="24" y="38">等效界限 <tspan font-style="italic">δ</tspan><tspan baseline-shift="sub" font-size="9" font-style="italic">H</tspan></text>
+<line stroke="var(--ink-3)" stroke-dasharray="1.5 3" stroke-width="1.5" x1="142" x2="142" y1="26" y2="40"></line><text fill="var(--ink-2)" font-size="12" x="152" y="38">固定 0.01 界限</text>
+<line stroke="var(--grid)" x1="212.75" x2="212.75" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="212.75" y="516">−0.05</text>
+<line stroke="var(--grid)" x1="258.25" x2="258.25" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="258.25" y="516">−0.04</text>
+<line stroke="var(--grid)" x1="303.75" x2="303.75" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="303.75" y="516">−0.03</text>
+<line stroke="var(--grid)" x1="349.25" x2="349.25" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="349.25" y="516">−0.02</text>
+<line stroke="var(--grid)" x1="394.75" x2="394.75" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="394.75" y="516">−0.01</text>
+<line stroke="var(--grid)" x1="440.25" x2="440.25" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="440.25" y="516">0</text>
+<line stroke="var(--grid)" x1="485.75" x2="485.75" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="485.75" y="516">+0.01</text>
+<line stroke="var(--grid)" x1="531.25" x2="531.25" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="531.25" y="516">+0.02</text>
+<line stroke="var(--grid)" x1="576.75" x2="576.75" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="576.75" y="516">+0.03</text>
+<line stroke="var(--grid)" x1="622.25" x2="622.25" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="middle" x="622.25" y="516">+0.04</text>
+<line stroke="var(--ink-3)" stroke-width="1.2" x1="440.25" x2="440.25" y1="52" y2="500"></line>
+<line data-bound="fixed" data-value="0.01" stroke="var(--ink-3)" stroke-dasharray="1.5 3" stroke-width="1.5" x1="485.75" x2="485.75" y1="52" y2="500"></line>
+<text fill="var(--ink-2)" font-size="12" text-anchor="middle" x="417.5" y="536">ΔIC = IC(M1) − IC(M0)；界限右側為「無法排除」</text>
+<text fill="var(--ink)" font-size="12" x="8" y="82.5">半導體 5 日</text>
+<line data-bound="fl" data-horizon="5" data-industry="半導體業" data-value="0.006429306248420496" stroke="#C8791E" stroke-width="2.5" x1="469.503" x2="469.503" y1="55" y2="105"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="68">市場</text>
+<line data-baseline="market" data-horizon="5" data-industry="半導體業" data-ub-bonf8="-0.0014773829464278573" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="412.404" x2="433.528" y1="64" y2="64"></line>
+<line data-baseline="market" data-horizon="5" data-industry="半導體業" data-ub-unadj="-0.0061200786229563195" stroke="var(--accent)" stroke-width="2" x1="371.662" x2="412.404" y1="64" y2="64"></line>
+<circle data-baseline="market" data-horizon="5" data-industry="半導體業" cx="371.662" cy="64" data-value="-0.015074218600615" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="84">產業</text>
+<line data-baseline="sector" data-horizon="5" data-industry="半導體業" data-ub-bonf8="-0.0039839362218784015" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="403.474" x2="422.123" y1="80" y2="80"></line>
+<line data-baseline="sector" data-horizon="5" data-industry="半導體業" data-ub-unadj="-0.008082646002972593" stroke="var(--accent)" stroke-width="2" x1="367.506" x2="403.474" y1="80" y2="80"></line>
+<circle data-baseline="sector" data-horizon="5" data-industry="半導體業" cx="367.506" cy="80" data-value="-0.015987627002106" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="100">配置</text>
+<line data-baseline="allocation" data-horizon="5" data-industry="半導體業" data-ub-bonf8="0.0005465579237649461" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="422.46" x2="442.737" y1="96" y2="96"></line>
+<line data-baseline="allocation" data-horizon="5" data-industry="半導體業" data-ub-unadj="-0.003909898692221973" stroke="var(--accent)" stroke-width="2" x1="383.353" x2="422.46" y1="96" y2="96"></line>
+<circle data-baseline="allocation" data-horizon="5" data-industry="半導體業" cx="383.353" cy="96" data-value="-0.0125048485067546" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink)" font-size="12" x="8" y="138.5">半導體 20 日</text>
+<line data-bound="fl" data-horizon="20" data-industry="半導體業" data-value="0.012858612496840992" stroke="#C8791E" stroke-width="2.5" x1="498.757" x2="498.757" y1="111" y2="161"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="124">市場</text>
+<line data-baseline="market" data-horizon="20" data-industry="半導體業" data-ub-bonf8="0.005637525925445187" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="408.983" x2="465.901" y1="120" y2="120"></line>
+<line data-baseline="market" data-horizon="20" data-industry="半導體業" data-ub-unadj="-0.006871784249368681" stroke="var(--accent)" stroke-width="2" x1="299.21" x2="408.983" y1="120" y2="120"></line>
+<circle data-baseline="market" data-horizon="20" data-industry="半導體業" cx="299.21" cy="120" data-value="-0.0309978786853039" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="140">產業</text>
+<line data-baseline="sector" data-horizon="20" data-industry="半導體業" data-ub-bonf8="0.0034436587699438227" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="406.217" x2="455.919" y1="136" y2="136"></line>
+<line data-baseline="sector" data-horizon="20" data-industry="半導體業" data-ub-unadj="-0.00747974507100551" stroke="var(--accent)" stroke-width="2" x1="310.36" x2="406.217" y1="136" y2="136"></line>
+<circle data-baseline="sector" data-horizon="20" data-industry="半導體業" cx="310.36" cy="136" data-value="-0.0285471795614547" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="156">配置</text>
+<line data-baseline="allocation" data-horizon="20" data-industry="半導體業" data-ub-bonf8="0.0035796751798105736" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="402.337" x2="456.538" y1="152" y2="152"></line>
+<line data-baseline="allocation" data-horizon="20" data-industry="半導體業" data-ub-unadj="-0.008332535466594522" stroke="var(--accent)" stroke-width="2" x1="297.803" x2="402.337" y1="152" y2="152"></line>
+<circle data-baseline="allocation" data-horizon="20" data-industry="半導體業" cx="297.803" cy="152" data-value="-0.0313070332590116" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink)" font-size="12" x="8" y="194.5">半導體 30 日</text>
+<line data-bound="fl" data-horizon="30" data-industry="半導體業" data-value="0.0157485197087178" stroke="#C8791E" stroke-width="2.5" x1="511.906" x2="511.906" y1="167" y2="217"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="180">市場</text>
+<line data-baseline="market" data-horizon="30" data-industry="半導體業" data-ub-bonf8="0.011397480423680523" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="421.464" x2="492.109" y1="176" y2="176"></line>
+<line data-baseline="market" data-horizon="30" data-industry="半導體業" data-ub-unadj="-0.004128889008885146" stroke="var(--accent)" stroke-width="2" x1="285.214" x2="421.464" y1="176" y2="176"></line>
+<circle data-baseline="market" data-horizon="30" data-industry="半導體業" cx="285.214" cy="176" data-value="-0.0340738380062722" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="196">產業</text>
+<line data-baseline="sector" data-horizon="30" data-industry="半導體業" data-ub-bonf8="0.011346398995762182" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="427.426" x2="491.876" y1="192" y2="192"></line>
+<line data-baseline="sector" data-horizon="30" data-industry="半導體業" data-ub-unadj="-0.002818487774335285" stroke="var(--accent)" stroke-width="2" x1="303.124" x2="427.426" y1="192" y2="192"></line>
+<circle data-baseline="sector" data-horizon="30" data-industry="半導體業" cx="303.124" cy="192" data-value="-0.030137611779891" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="212">配置</text>
+<line data-baseline="allocation" data-horizon="30" data-industry="半導體業" data-ub-bonf8="0.0098788086397468" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="416.193" x2="485.199" y1="208" y2="208"></line>
+<line data-baseline="allocation" data-horizon="30" data-industry="半導體業" data-ub-unadj="-0.005287183798481216" stroke="var(--accent)" stroke-width="2" x1="283.106" x2="416.193" y1="208" y2="208"></line>
+<circle data-baseline="allocation" data-horizon="30" data-industry="半導體業" cx="283.106" cy="208" data-value="-0.034537091320645" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink)" font-size="12" x="8" y="250.5">半導體 60 日</text>
+<line data-bound="fl" data-horizon="60" data-industry="半導體業" data-value="0.0222717701593687" stroke="#C8791E" stroke-width="2.5" x1="541.587" x2="541.587" y1="223" y2="273"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="236">市場</text>
+<line data-baseline="market" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.023346731446271037" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="445.855" x2="546.478" y1="232" y2="232"></line>
+<line data-baseline="market" data-horizon="60" data-industry="半導體業" data-ub-unadj="0.0012318517109166302" stroke="var(--accent)" stroke-width="2" x1="251.789" x2="445.855" y1="232" y2="232"></line>
+<circle data-baseline="market" data-horizon="60" data-industry="半導體業" cx="251.789" cy="232" data-value="-0.0414200347223374" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="252">產業</text>
+<line data-baseline="sector" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.025949539047185586" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="469.962" x2="558.32" y1="248" y2="248"></line>
+<line data-baseline="sector" data-horizon="60" data-industry="半導體業" data-ub-unadj="0.006530013782201357" stroke="var(--accent)" stroke-width="2" x1="299.548" x2="469.962" y1="248" y2="248"></line>
+<circle data-baseline="sector" data-horizon="60" data-industry="半導體業" cx="299.548" cy="248" data-value="-0.0309234743715537" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="268">配置</text>
+<line data-baseline="allocation" data-horizon="60" data-industry="半導體業" data-ub-bonf8="0.03936935325552794" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="509.096" x2="619.381" y1="264" y2="264"></line>
+<line data-baseline="allocation" data-horizon="60" data-industry="半導體業" data-ub-unadj="0.015131048948844317" stroke="var(--accent)" stroke-width="2" x1="296.396" x2="509.096" y1="264" y2="264"></line>
+<circle data-baseline="allocation" data-horizon="60" data-industry="半導體業" cx="296.396" cy="264" data-value="-0.0316161825529667" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink)" font-size="12" x="8" y="306.5">金融保險 5 日</text>
+<line data-bound="fl" data-horizon="5" data-industry="金融保險業" data-value="0.006429306248420496" stroke="#C8791E" stroke-width="2.5" x1="469.503" x2="469.503" y1="279" y2="329"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="292">市場</text>
+<line data-baseline="market" data-horizon="5" data-industry="金融保險業" data-ub-bonf8="0.004141361869315607" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="442.072" x2="459.093" y1="288" y2="288"></line>
+<line data-baseline="market" data-horizon="5" data-industry="金融保險業" data-ub-unadj="0.0004003617357690144" stroke="var(--accent)" stroke-width="2" x1="409.243" x2="442.072" y1="288" y2="288"></line>
+<circle data-baseline="market" data-horizon="5" data-industry="金融保險業" cx="409.243" cy="288" data-value="-0.006814722169378" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="308">產業</text>
+<line data-baseline="sector" data-horizon="5" data-industry="金融保險業" data-ub-bonf8="-0.005619265819561018" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="399.151" x2="414.682" y1="304" y2="304"></line>
+<line data-baseline="sector" data-horizon="5" data-industry="金融保險業" data-ub-unadj="-0.009032790095296228" stroke="var(--accent)" stroke-width="2" x1="369.196" x2="399.151" y1="304" y2="304"></line>
+<circle data-baseline="sector" data-horizon="5" data-industry="金融保險業" cx="369.196" cy="304" data-value="-0.015616287337339" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="324">配置</text>
+<line data-baseline="allocation" data-horizon="5" data-industry="金融保險業" data-ub-bonf8="-0.002339792371463565" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="413.007" x2="429.604" y1="320" y2="320"></line>
+<line data-baseline="allocation" data-horizon="5" data-industry="金融保險業" data-ub-unadj="-0.005987568587081339" stroke="var(--accent)" stroke-width="2" x1="380.996" x2="413.007" y1="320" y2="320"></line>
+<circle data-baseline="allocation" data-horizon="5" data-industry="金融保險業" cx="380.996" cy="320" data-value="-0.0130228560832971" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink)" font-size="12" x="8" y="362.5">金融保險 20 日</text>
+<line data-bound="fl" data-horizon="20" data-industry="金融保險業" data-value="0.012858612496840992" stroke="#C8791E" stroke-width="2.5" x1="498.757" x2="498.757" y1="335" y2="385"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="348">市場</text>
+<line data-baseline="market" data-horizon="20" data-industry="金融保險業" data-ub-bonf8="0.01679712208899861" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="473.829" x2="516.677" y1="344" y2="344"></line>
+<line data-baseline="market" data-horizon="20" data-industry="金融保險業" data-ub-unadj="0.007380074088397762" stroke="var(--accent)" stroke-width="2" x1="391.191" x2="473.829" y1="344" y2="344"></line>
+<circle data-baseline="market" data-horizon="20" data-industry="金融保險業" cx="391.191" cy="344" data-value="-0.0107821256008917" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="364">產業</text>
+<line data-baseline="sector" data-horizon="20" data-industry="金融保險業" data-ub-bonf8="7.050643587625666e-06" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="398.407" x2="440.282" y1="360" y2="360"></line>
+<line data-baseline="sector" data-horizon="20" data-industry="金融保險業" data-ub-unadj="-0.009196329281503234" stroke="var(--accent)" stroke-width="2" x1="317.644" x2="398.407" y1="360" y2="360"></line>
+<circle data-baseline="sector" data-horizon="20" data-industry="金融保險業" cx="317.644" cy="360" data-value="-0.0269464378086376" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="380">配置</text>
+<line data-baseline="allocation" data-horizon="20" data-industry="金融保險業" data-ub-bonf8="0.00506466386423262" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="415.968" x2="463.294" y1="376" y2="376"></line>
+<line data-baseline="allocation" data-horizon="20" data-industry="金融保險業" data-ub-unadj="-0.0053367358791107135" stroke="var(--accent)" stroke-width="2" x1="324.692" x2="415.968" y1="376" y2="376"></line>
+<circle data-baseline="allocation" data-horizon="20" data-industry="金融保險業" cx="324.692" cy="376" data-value="-0.0253974066089055" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink)" font-size="12" x="8" y="418.5">金融保險 30 日</text>
+<line data-bound="fl" data-horizon="30" data-industry="金融保險業" data-value="0.0157485197087178" stroke="#C8791E" stroke-width="2.5" x1="511.906" x2="511.906" y1="391" y2="441"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="404">市場</text>
+<line data-baseline="market" data-horizon="30" data-industry="金融保險業" data-ub-bonf8="0.017731182945784685" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="468.181" x2="520.927" y1="400" y2="400"></line>
+<line data-baseline="market" data-horizon="30" data-industry="金融保險業" data-ub-unadj="0.006138637916349714" stroke="var(--accent)" stroke-width="2" x1="366.452" x2="468.181" y1="400" y2="400"></line>
+<circle data-baseline="market" data-horizon="30" data-industry="金融保險業" cx="366.452" cy="400" data-value="-0.0162193364423076" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="420">產業</text>
+<line data-baseline="sector" data-horizon="30" data-industry="金融保險業" data-ub-bonf8="-0.005330684020270669" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="362.553" x2="415.995" y1="416" y2="416"></line>
+<line data-baseline="sector" data-horizon="30" data-industry="金融保險業" data-ub-unadj="-0.017076191591254807" stroke="var(--accent)" stroke-width="2" x1="259.482" x2="362.553" y1="416" y2="416"></line>
+<circle data-baseline="sector" data-horizon="30" data-industry="金融保險業" cx="259.482" cy="416" data-value="-0.0397291773191246" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="436">配置</text>
+<line data-baseline="allocation" data-horizon="30" data-industry="金融保險業" data-ub-bonf8="0.007645784274880794" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="414.212" x2="475.038" y1="432" y2="432"></line>
+<line data-baseline="allocation" data-horizon="30" data-industry="金融保險業" data-ub-unadj="-0.005722683584230462" stroke="var(--accent)" stroke-width="2" x1="296.899" x2="414.212" y1="432" y2="432"></line>
+<circle data-baseline="allocation" data-horizon="30" data-industry="金融保險業" cx="296.899" cy="432" data-value="-0.0315057934060701" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink)" font-size="12" x="8" y="474.5">金融保險 60 日</text>
+<line data-bound="fl" data-horizon="60" data-industry="金融保險業" data-value="0.0222717701593687" stroke="#C8791E" stroke-width="2.5" x1="541.587" x2="541.587" y1="447" y2="497"></line>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="460">市場</text>
+<line data-baseline="market" data-horizon="60" data-industry="金融保險業" data-ub-bonf8="0.028406153654446365" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="3.5" x1="496.755" x2="569.498" y1="456" y2="456"></line>
+<line data-baseline="market" data-horizon="60" data-industry="金融保險業" data-ub-unadj="0.012418687311189208" stroke="var(--accent)" stroke-width="2" x1="356.459" x2="496.755" y1="456" y2="456"></line>
+<circle data-baseline="market" data-horizon="60" data-industry="金融保險業" cx="356.459" cy="456" data-value="-0.018415556735725" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="476">產業</text>
+<line data-baseline="sector" data-horizon="60" data-industry="金融保險業" data-ub-bonf8="-0.0011628517654366788" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="359.184" x2="434.959" y1="472" y2="472"></line>
+<line data-baseline="sector" data-horizon="60" data-industry="金融保險業" data-ub-unadj="-0.017816648142107885" stroke="var(--accent)" stroke-width="2" x1="213.041" x2="359.184" y1="472" y2="472"></line>
+<circle data-baseline="sector" data-horizon="60" data-industry="金融保險業" cx="213.041" cy="472" data-value="-0.0499360103199974" fill="var(--accent)" r="3.5"></circle>
+<text fill="var(--ink-2)" font-size="11" text-anchor="end" x="176" y="492">配置</text>
+<line data-baseline="allocation" data-horizon="60" data-industry="金融保險業" data-ub-bonf8="0.00955899927843381" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.5" x1="407.996" x2="483.743" y1="488" y2="488"></line>
+<line data-baseline="allocation" data-horizon="60" data-industry="金融保險業" data-ub-unadj="-0.007088745886187624" stroke="var(--accent)" stroke-width="2" x1="261.906" x2="407.996" y1="488" y2="488"></line>
+<circle data-baseline="allocation" data-horizon="60" data-industry="金融保險業" cx="261.906" cy="488" data-value="-0.0391964373874911" fill="var(--accent)" r="3.5"></circle>
+</svg></figure><div>
+<p>未達顯著不等於改善不存在；若 ΔIC 的單尾信賴上界低於等效界限 <i>δ</i><sub><i>H</i></sub>，即可排除該幅度的改善。採較保守的 Hansen–Hodrick 標準誤並作 Bonferroni 校正後，四分之三的格可排除（18/24；採 Newey–West 標準誤時為 23/24）；但主規格（市場基準）僅半數可排除（4/8），且可排除部分源於 ΔIC 本身為負。</p>
+
+<p>無法排除的六格為三種基準下的半導體 <span class="nw"><i>H</i> = 60</span>，以及市場基準的金融保險 <span class="nw"><i>H</i> = 20</span>、30 與 60。</p>
+<p><i>δ</i><sub><i>H</i></sub> 為每期對約 30 檔股票排序、每 <i>H</i> 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（<span class="nw"><i>δ</i><sub><i>H</i></sub> = 0.25/√(30·252/<i>H</i>)</span>）。</p>
+<p>顯著性檢定僅在短期距具足夠檢定力（重新訓練 4,800 次；<span class="nw"><i>H</i> = 5</span> 平均 ΔIC +0.014 時偵測率 97% 以上，<span class="nw"><i>H</i> = 20</span> 為 +0.017 時僅 20%）。</p>
+</div></div>
+<h3>（四）安慰劑與穩健性</h3>
+<p>限於同規模三分位內排列、改用單一軌道、十一種事後設計變體或固定股票母體，結論皆不變（同規模排列下排名 <i>p</i> 最小為 0.09）。扣除交易成本後，加入網路亦未改善多空投資組合（<span class="nw"><i>H</i> = 20</span> 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）。</p>
+</section>
+
+<section class="c" id="discussion">
+<h2>四、討論與研究限制</h2>
+<div class="side s50"><figure><svg aria-labelledby="quad-title quad-desc" id="quadrant-chart" role="img" viewbox="0 0 660 462">
+<title id="quad-title">合併樣本外 R² 與 ΔIC（市場基準，四種模型 × 兩產業 × 四期距）</title>
+<desc id="quad-desc">每點為一格。橫軸為 ΔIC，縱軸為合併樣本外 R²。左上象限為合併 R² 上升而排序能力下降的格。</desc>
+<rect fill="#C8791E" fill-opacity="0.10" height="249.33" width="474.93" x="92" y="64"></rect>
+<text fill="#9A5A12" font-size="14" x="100" y="84">合併 R² 上升、排序下降</text>
+<line stroke="var(--grid)" x1="128.53" x2="128.53" y1="64" y2="404"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="128.53" y="424">−0.06</text>
+<line stroke="var(--grid)" x1="201.6" x2="201.6" y1="64" y2="404"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="201.6" y="424">−0.05</text>
+<line stroke="var(--grid)" x1="274.67" x2="274.67" y1="64" y2="404"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="274.67" y="424">−0.04</text>
+<line stroke="var(--grid)" x1="347.73" x2="347.73" y1="64" y2="404"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="347.73" y="424">−0.03</text>
+<line stroke="var(--grid)" x1="420.8" x2="420.8" y1="64" y2="404"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="420.8" y="424">−0.02</text>
+<line stroke="var(--grid)" x1="493.87" x2="493.87" y1="64" y2="404"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="493.87" y="424">−0.01</text>
+<line stroke="var(--grid)" x1="566.93" x2="566.93" y1="64" y2="404"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="566.93" y="424">0</text>
+<line stroke="var(--grid)" x1="640" x2="640" y1="64" y2="404"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="640" y="424">+0.01</text>
+<line stroke="var(--grid)" x1="92" x2="640" y1="370" y2="370"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="end" x="86" y="374.5">−0.005</text>
+<line stroke="var(--grid)" x1="92" x2="640" y1="313.33" y2="313.33"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="end" x="86" y="317.83">0</text>
+<line stroke="var(--grid)" x1="92" x2="640" y1="256.67" y2="256.67"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="end" x="86" y="261.17">+0.005</text>
+<line stroke="var(--grid)" x1="92" x2="640" y1="200" y2="200"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="end" x="86" y="204.5">+0.010</text>
+<line stroke="var(--grid)" x1="92" x2="640" y1="143.33" y2="143.33"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="end" x="86" y="147.83">+0.015</text>
+<line stroke="var(--grid)" x1="92" x2="640" y1="86.67" y2="86.67"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="end" x="86" y="91.17">+0.020</text>
+<line stroke="var(--ink-3)" stroke-width="1.4" x1="566.93" x2="566.93" y1="64" y2="404"></line>
+<line stroke="var(--ink-3)" stroke-width="1.4" x1="92" x2="640" y1="313.33" y2="313.33"></line>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" x="366" y="448">ΔIC = IC(M1) − IC(M0)（右側為排序改善）</text>
+<text fill="var(--ink-2)" font-size="13" text-anchor="middle" transform="rotate(-90 22 234)" x="22" y="234">合併樣本外 R²（上方為誤差減少）</text>
+<circle  cx="24" cy="22" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+<text fill="var(--ink-2)" font-size="13" x="36" y="27">Ridge（裁定模型）</text>
+<circle  cx="161.54" cy="22" fill="var(--accent)" r="5"></circle>
+<text fill="var(--ink-2)" font-size="13" x="173.54000000000002" y="27">XGBoost</text>
+<rect  fill="var(--trackb)" height="9" width="9" x="239.46" y="17.5"></rect>
+<text fill="var(--ink-2)" font-size="13" x="255.96000000000004" y="27">LightGBM</text>
+<path  d="M334.44 16.5 L339.94 26.5 L328.94 26.5 Z" fill="#C8791E"></path>
+<text fill="var(--ink-2)" font-size="13" x="346.44000000000005" y="27">CatBoost</text>
+<circle data-model="xgboost" data-industry="半導體業" data-horizon="5" data-dic="-0.01210832105339281" data-r2="0.001293350323706921" cx="478.46" cy="298.68" fill="var(--accent)" r="5"></circle>
+<circle data-model="xgboost" data-industry="半導體業" data-horizon="20" data-dic="0.002465606551994362" data-r2="0.0032957771961501514" cx="584.95" cy="275.98" fill="var(--accent)" r="5"></circle>
+<circle data-model="xgboost" data-industry="半導體業" data-horizon="30" data-dic="-0.006937191449752529" data-r2="0.000598801825401285" cx="516.25" cy="306.55" fill="var(--accent)" r="5"></circle>
+<circle data-model="xgboost" data-industry="半導體業" data-horizon="60" data-dic="-0.007302316187947994" data-r2="-0.0037211481713090855" cx="513.58" cy="355.51" fill="var(--accent)" r="5"></circle>
+<rect data-model="lightgbm" data-industry="半導體業" data-horizon="5" data-dic="-0.01285646486390863" data-r2="0.00047160031259096957" fill="var(--trackb)" height="9" width="9" x="468.5" y="303.49"></rect>
+<rect data-model="lightgbm" data-industry="半導體業" data-horizon="20" data-dic="-0.005005503307510477" data-r2="0.007070455568684797" fill="var(--trackb)" height="9" width="9" x="525.86" y="228.7"></rect>
+<rect data-model="lightgbm" data-industry="半導體業" data-horizon="30" data-dic="-0.019501906135267588" data-r2="0.002608699912469259" fill="var(--trackb)" height="9" width="9" x="419.94" y="279.27"></rect>
+<rect data-model="lightgbm" data-industry="半導體業" data-horizon="60" data-dic="-0.02491325433808303" data-r2="-0.0007266550418207895" fill="var(--trackb)" height="9" width="9" x="380.4" y="317.07"></rect>
+<path data-model="catboost" data-industry="半導體業" data-horizon="5" data-dic="-0.013959400439191846" data-r2="0.0013910184042228435" d="M464.94 292.07 L470.44 302.07 L459.44 302.07 Z" fill="#C8791E"></path>
+<path data-model="catboost" data-industry="半導體業" data-horizon="20" data-dic="-0.027126962729625413" data-r2="0.0060472585583712934" d="M368.73 239.3 L374.23 249.3 L363.23 249.3 Z" fill="#C8791E"></path>
+<path data-model="catboost" data-industry="半導體業" data-horizon="30" data-dic="-0.02289125265907349" data-r2="0.009775934409861242" d="M399.67 197.04 L405.17 207.04 L394.17 207.04 Z" fill="#C8791E"></path>
+<path data-model="catboost" data-industry="半導體業" data-horizon="60" data-dic="-0.061646908951182244" data-r2="-0.006127675333687632" d="M116.5 377.28 L122 387.28 L111 387.28 Z" fill="#C8791E"></path>
+<circle data-model="xgboost" data-industry="金融保險業" data-horizon="5" data-dic="-0.004946008690835169" data-r2="-0.0004951637455283819" cx="530.79" cy="318.95" fill="var(--accent)" r="5"></circle>
+<circle data-model="xgboost" data-industry="金融保險業" data-horizon="20" data-dic="-0.02982175346373056" data-r2="0.00775465202593828" cx="349.04" cy="225.45" fill="var(--accent)" r="5"></circle>
+<circle data-model="xgboost" data-industry="金融保險業" data-horizon="30" data-dic="-0.04179815576699786" data-r2="0.0016302307411641959" cx="261.53" cy="294.86" fill="var(--accent)" r="5"></circle>
+<circle data-model="xgboost" data-industry="金融保險業" data-horizon="60" data-dic="-0.020202167021518558" data-r2="0.007038037809673048" cx="419.32" cy="233.57" fill="var(--accent)" r="5"></circle>
+<rect data-model="lightgbm" data-industry="金融保險業" data-horizon="5" data-dic="-0.0023556566195035156" data-r2="-0.0010506434249546448" fill="var(--trackb)" height="9" width="9" x="545.22" y="320.74"></rect>
+<rect data-model="lightgbm" data-industry="金融保險業" data-horizon="20" data-dic="-0.012710304436989658" data-r2="0.0013170985746152608" fill="var(--trackb)" height="9" width="9" x="469.56" y="293.91"></rect>
+<rect data-model="lightgbm" data-industry="金融保險業" data-horizon="30" data-dic="-0.0038044630134224655" data-r2="0.015712673468021743" fill="var(--trackb)" height="9" width="9" x="534.64" y="130.76"></rect>
+<rect data-model="lightgbm" data-industry="金融保險業" data-horizon="60" data-dic="0.0013180755288028645" data-r2="0.012378412689239449" fill="var(--trackb)" height="9" width="9" x="572.06" y="168.54"></rect>
+<path data-model="catboost" data-industry="金融保險業" data-horizon="5" data-dic="-0.010105693887499073" data-r2="-0.0011984521187937691" d="M493.09 321.42 L498.59 331.42 L487.59 331.42 Z" fill="#C8791E"></path>
+<path data-model="catboost" data-industry="金融保險業" data-horizon="20" data-dic="-0.022797509333309707" data-r2="0.007977852966779109" d="M400.36 217.42 L405.86 227.42 L394.86 227.42 Z" fill="#C8791E"></path>
+<path data-model="catboost" data-industry="金融保險業" data-horizon="30" data-dic="-0.024531879551967034" data-r2="0.0017944672583821708" d="M387.69 287.5 L393.19 297.5 L382.19 297.5 Z" fill="#C8791E"></path>
+<path data-model="catboost" data-industry="金融保險業" data-horizon="60" data-dic="-0.027444675706887897" data-r2="0.01924069557741437" d="M366.4 89.77 L371.9 99.77 L360.9 99.77 Z" fill="#C8791E"></path>
+<circle data-model="ridge" data-industry="半導體業" data-horizon="5" data-dic="-0.015074218600615044" data-r2="-0.0009635052157661583" cx="456.79" cy="324.25" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+<circle data-model="ridge" data-industry="半導體業" data-horizon="20" data-dic="-0.030997878685303903" data-r2="-0.003500469864632816" cx="340.44" cy="353.01" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+<circle data-model="ridge" data-industry="半導體業" data-horizon="30" data-dic="-0.03407383800627227" data-r2="-0.004922746261481592" cx="317.97" cy="369.12" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+<circle data-model="ridge" data-industry="半導體業" data-horizon="60" data-dic="-0.04142003472233743" data-r2="-0.007110945076328923" cx="264.29" cy="393.92" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+<circle data-model="ridge" data-industry="金融保險業" data-horizon="5" data-dic="-0.006814722169377993" data-r2="-0.0005199605763872572" cx="517.14" cy="319.23" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+<circle data-model="ridge" data-industry="金融保險業" data-horizon="20" data-dic="-0.010782125600891812" data-r2="-0.0015232987036124523" cx="488.15" cy="330.6" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+<circle data-model="ridge" data-industry="金融保險業" data-horizon="30" data-dic="-0.016219336442307636" data-r2="-0.0025630021038707262" cx="448.42" cy="342.38" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+<circle data-model="ridge" data-industry="金融保險業" data-horizon="60" data-dic="-0.018415556735724994" data-r2="-0.004787466087141867" cx="432.38" cy="367.59" fill="none" r="5" stroke="var(--ink-3)" stroke-width="1.8"></circle>
+</svg>
+</figure><div>
+<p>合併 <i>R</i>² 與排序可以脫鉤。市場基準下三種樹模型的 24 格中，合併 <i>R</i>² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越其中 13 格的增益。</p>
+
+<p>可能原因包括連結只反映編製規則、資訊在持股揭露時已反映於價格（Jiang et al., 2014），或橫斷面過小而無法偵測。本研究的限制包括：偏離混合編製規則與追蹤誤差，ΔIC 與等效界限皆為事後判準。</p>
+</div></div>
+</section>
+
+<section class="c" id="conclusion">
+<h2>五、結論</h2>
+<h3>（一）雙軌網路未帶來排序增量</h3>
+<p>在本研究的樣本與設計下，加入雙軌網路未提升排序能力，事前判準亦同；此結論不外推至其他市場、模型與連結定義。</p>
+<h3>（二）Clark–West 檢定不宜裁定 XGBoost 的增量</h3>
+<p>以 99 次排列安慰劑量測，XGBoost 的拒絕比例達 0.253–0.990，遠高於名目水準 5%。</p>
+<h3>（三）報告合併 <i>R</i>² 前應檢查尺度</h3>
+<p>報告前應對預測施加不改變名次的尺度調整，檢查指標是否隨之變動。</p>
+</section>
+
+</div>
+</main>
+
+<footer><span>© 2026 黃晨瑋、鐘珮甄、黃苡晴　All rights reserved.｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題</span></footer>
+</div></body>
+</html>

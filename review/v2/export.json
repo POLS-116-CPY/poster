@@ -1,0 +1,55 @@
+{
+  "layout": {
+    "fonts": [
+      [
+        "Noto Sans TC 400",
+        true
+      ],
+      [
+        "Noto Sans TC 700",
+        true
+      ],
+      [
+        "Noto Serif TC 900",
+        true
+      ]
+    ],
+    "cols": [
+      {
+        "col": 1,
+        "height_mm": 896.7,
+        "slack_mm": 17.7
+      },
+      {
+        "col": 2,
+        "height_mm": 896.7,
+        "slack_mm": 3.5
+      }
+    ],
+    "pageOverflow": 0,
+    "svgCount": 4,
+    "clipped": [],
+    "escapes": [],
+    "min_pt": {
+      "body": 18,
+      "table": 17,
+      "note": 12,
+      "figure": 11.46
+    }
+  },
+  "jpg": {
+    "px": [
+      9296,
+      12896
+    ],
+    "dpi": 300,
+    "mb": 12.9
+  },
+  "pdf": {
+    "pages": 1,
+    "size_mm": [
+      787.1,
+      1091.9
+    ]
+  }
+}

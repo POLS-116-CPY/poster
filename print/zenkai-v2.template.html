@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ETF 共同持股網路海報 v2（全開直式）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&amp;family=Noto+Sans+TC:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Built by scripts/build_print.py from zenkai.template.html; edit the template, not the built html. -->
+<style>
+/* 全開 (四六版) portrait, read at arm's length. Fixed-size composition: never scale to fit. */
+@page{size:787mm 1092mm;margin:0}
+:root{color-scheme:light;--hero-bg:#1B2A4A;--hero-ink:#FFF;--positive:#276B3E;--bg:#F4F2ED;--surface:#FFF;
+  --ink:#1B2A4A;--ink-2:#39475C;--ink-3:#596579;--accent:#2169BA;--neg:#B23830;--trackb:#1F6F72;--border:#B8BEC7;--grid:#D5DAE0;--vbg:#FDF6F3;--pbg:#F0F7ED}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:787mm;height:1092mm;padding:14mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7mm;overflow:hidden}
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:10mm 12mm;display:flex;flex-direction:column;gap:3mm}
+.hero h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:58pt;line-height:1.18;letter-spacing:.01em}
+.hero .subtitle{font-size:32pt;font-weight:400}
+.hero .auth{font-size:18pt;opacity:.92}
+.cols{display:grid;grid-template-columns:44fr 56fr;gap:12mm;min-height:0}
+/* Sections spread to fill each column; the exporter measures slack with this switched off. */
+.col{display:flex;flex-direction:column;justify-content:space-between;gap:6mm;min-height:0}
+.c{border-top:1.6mm solid var(--ink);padding-top:3mm}
+.c.result{border-top-color:var(--accent)}
+.c.cont{border-top:0;padding-top:0}
+.c.cont>h3:first-child{margin-top:0}
+.c h2{font-family:'Noto Serif TC',serif;font-weight:900;font-size:34pt;line-height:1.25;margin-bottom:2.5mm}
+.c h3{font-size:25pt;line-height:1.35;margin:4mm 0 1.5mm;font-weight:700}
+.c p,.c li,.note{text-align:justify}
+.c p,.c li{font-size:20pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
+.c p.lead{color:var(--ink)}
+/* Chinese prose paragraphs open with a two-character indent; notes, glossary entries, tables and lists do not. */
+.c p{text-indent:2em}
+.c p.note,.c .gloss p{text-indent:0}
+/* The conclusion is set larger than the body, using the room the right column has. */
+#conclusion p{font-size:22pt;color:var(--ink)}
+.c p.rq-main{text-indent:0;color:var(--ink)}
+.c ul.rq{list-style:none;margin-left:6mm}
+.c ul.rq li{color:var(--ink-2)}
+.c p.note,.note{font-size:15.5pt;line-height:1.45;color:var(--ink-3);margin-top:1.5mm}
+.box{border:.4mm solid var(--ink);padding:3mm 4.5mm;margin:3mm 0}
+.box h3{margin-top:0;color:var(--ink)}
+.box p:last-child{margin-bottom:0}
+svg{display:block;width:100%;height:auto}
+/* Noto Sans TC lacks Greek (Δ, δ, τ) and modifier letters (ᵐᵏᵗ); without Noto Sans they fall back to system fonts. */
+svg text{font-family:'Noto Sans TC','Noto Sans',sans-serif}
+/* Bold is kept for the title and headings only, figure labels included. */
+svg text,svg tspan{font-weight:400!important}
+figure{margin:2mm 0 1mm}
+/* Figure beside its explanation, so a wide or tall chart does not take the full column width. */
+.side{display:grid;grid-template-columns:63% minmax(0,1fr);gap:6mm;align-items:start;margin:2mm 0}
+.side figure{margin:0}
+.side.s60{grid-template-columns:52% minmax(0,1fr)}
+.side.s60n{grid-template-columns:60% minmax(0,1fr)}
+.side p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:17pt;line-height:1.35;font-variant-numeric:tabular-nums;margin:2mm 0}
+th,td{padding:1.2mm 1.5mm;border-bottom:.3mm solid var(--grid);vertical-align:top;color:var(--ink-2);text-align:left}
+th{color:var(--ink);font-weight:400;border-bottom:.6mm solid var(--border)}
+.nt td,.nt th{text-align:right;white-space:nowrap}
+.nt td:first-child,.nt th:first-child{text-align:left;white-space:normal}
+.red,.fail{color:var(--neg)}
+.na{color:var(--ink-3)}
+.fail,.na,.nw{white-space:nowrap}
+.st td:first-child{white-space:nowrap}
+.key-row td{background:var(--bg);color:var(--ink)}
+/* The glossary is reference matter, set like the notes and the reference list rather than as body text. */
+.c .gloss p{font-size:16pt;line-height:1.4;margin-bottom:1mm}
+/* Glossary terms are the one place outside headings that stays bold. */
+.gloss b{color:var(--ink);font-weight:700}
+.references{list-style:none;columns:2;column-gap:8mm}
+.c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere;hyphens:auto}
+footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
+/* v2: three key numbers under the title, so the result is read before any section. */
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8mm;margin-top:3mm}
+.key{border-top:1.2mm solid #87C99A;padding-top:2.5mm}
+.key .n{font-family:'Noto Serif TC',serif;font-weight:900;font-size:64pt;line-height:1}
+.key .l{font-size:22pt;line-height:1.35;margin-top:2mm}
+.key .s{font-size:17pt;line-height:1.35;opacity:.85}
+.hero .claim{font-size:21pt;line-height:1.45;margin-top:2mm}
+/* ΔIC heat map: letter classes set by build_print.py by size of the decline (a: 0 to −0.01 … e: below −0.04). */
+#delta-table td.hz-a{background:#FBE9E6}#delta-table td.hz-b{background:#F5CFC8}#delta-table td.hz-c{background:#EBAA9F}
+#delta-table td.hz-d{background:#DB8374}#delta-table td.hz-e{background:#C65C4C;color:#FFF}
+#delta-table td.red{color:var(--ink)}#delta-table td.hz-e.red{color:#FFF}
+.wide{margin:2mm auto;width:78%}
+.side.s58{grid-template-columns:58% minmax(0,1fr)}
+.side.s50{grid-template-columns:50% minmax(0,1fr)}
+/* Narrow text beside a chart: left-aligned, because justifying around unbreakable formulas opens wide gaps. */
+.side p{text-align:left}
+</style>
+</head>
+<body><div class="page">
+<header class="hero">
+<h1>去偏的 ETF 共同持股網路與價格共動網路能改善股票報酬的橫斷面排序嗎？</h1>
+<div class="subtitle">臺灣上市半導體業與金融保險業的樣本外檢驗</div>
+<div class="auth">黃晨瑋、鐘珮甄、黃苡晴｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題｜2026</div>
+<div class="keys">
+<div class="key"><div class="n">24/24</div><div class="l">格的 Ridge 排序能力在加入網路後下降</div><div class="s">三種基準 × 兩產業 × 四期距</div></div>
+<div class="key"><div class="n">18/24</div><div class="l">格可排除有意義幅度的改善</div><div class="s">保守估計；主規格為 4/8</div></div>
+<div class="key"><div class="n">16/18</div><div class="l">合併 <i>R</i>² 上升的格，排序反而下降</div><div class="s">市場基準下的三種樹模型</div></div>
+</div>
+<p class="claim">在臺灣上市半導體業與金融保險業的樣本外檢驗中，加入雙軌網路未能改善股票報酬的排序；預測誤差的減少，也未必伴隨選股能力的提升。</p>
+</header>
+
+<main class="cols">
+<div class="col">
+<section class="c" id="background">
+<h2>一、研究背景與動機</h2>
+<p class="lead">ETF 相對市場超配或低配哪些股票，多由成分母體與事先訂定的編製規則決定，例如 0050 僅納入大型股、0056 依預估殖利率選股。共同被超配或低配的股票，可能在 ETF 資金進出時被同時買賣；過去研究發現，共同持有的股票報酬會同步變動（Anton &amp; Polk, 2014; Da &amp; Shive, 2018），且可由共同持有同儕的落後報酬部分預測（Ying, 2024）。本研究據此推論：掌握哪些股票被共同超配或低配，應有助於判斷哪些股票未來報酬較高。就作者檢索所及，此推論尚無以 ETF 為對象的直接證據。</p>
+<p>本研究關注橫斷面排序，即在同一交易日、同一產業內，模型能否將未來報酬較高的股票排在前面。研究以臺灣上市半導體業為主要場域，並以供應鏈結構不同的金融保險業為比較產業。</p>
+<h3>研究問題</h3>
+<p class="rq-main">P1 主要問題：在個股與市場資訊之外，去偏的 ETF 共同持股網路與價格共動網路能否提升半導體業報酬的橫斷面排序？</p>
+<ul class="rq">
+<li>P2 去偏的必要性：改用未去偏的網路時，預測是否較差？</li>
+<li>P3 產業差異：網路效果在半導體業是否強於金融保險業？</li>
+<li>P4 共同持有梯度：被越多檔 ETF 持有的股票，網路效果是否越強？</li>
+<li>P5 差異來源：兩產業若有差異，是否主要來自價格共動網路？</li>
+</ul>
+</section>
+
+<section class="c" id="method">
+<h2>二、研究方法</h2>
+<h3>（一）研究設計</h3>
+<p>同一模型進行兩次樣本外預測：無網路基線 M0 僅用個股與市場特徵，完整模型 M1 另加雙軌網路特徵（軌道 A 為去偏的 ETF 共同持股網路，軌道 B 為扣除共同因子的價格共動網路），兩者之差即增量。</p>
+<figure class="wide"><!--@svg:aria-label="Research design flowchart--></figure>
+<p>研究計畫於取得結果前即指定 Ridge 迴歸為裁定模型，並訂定五項命題的裁定規則；XGBoost 為非線性參照（Chen &amp; Guestrin, 2016），LightGBM 與 CatBoost 為計畫書外的補充。模型逐季擴張訓練窗口並重新訓練，訓練集排除報酬尚未實現的標籤，交叉驗證另以 2<i>H</i> 個日曆日隔離；持股依揭露期限落後一季使用。樣本為至少兩檔 ETF 持有且流動性合格的股票，每個交易日納入排序的股票有限（平均約 22–36 檔）；持股取自 MOPS，涵蓋 76 檔 ETF。</p>
+<h3>（二）去偏與網路建構</h3>
+<p>去偏是將各 ETF 對某股的持股權重減去基準權重，僅保留超配或低配的部分，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。此處的去偏僅指減去指定的基準權重，偏離仍可能包含編製規則與共同低配等成分。主規格以市場市值權重為基準，產業基準與配置基準為事後的敏感度分析。</p>
+<figure class="wide"><!--@svg:network-chart--></figure>
+<div class="note">此圖以 0050、0053、0056 三檔 ETF 的 2023Q4 實際持股說明三種基準的差異，並非模型估計結果。</div>
+<p>基準的選擇會實質改變網路：同一份持股，台積電與聯發科在三種基準下依序為弱正相似、強正相似與負相似。軌道 A 為每檔股票保留相似度最高的鄰居（至多 30 檔），軌道 B 以因子殘差相關挑選鄰居（52 週）；兩軌合計 24 個候選網路特徵，皆於取得結果前固定。</p>
+<h3>（三）評估指標與推論方法</h3>
+<p>每個交易日，將同一產業股票的預測名次與其後實際報酬的名次比較，兩者的 Spearman 等級相關即資訊係數（IC）；ΔIC = IC(M1) − IC(M0) 為網路帶來的增量排序資訊。P1 的事前裁定判準為合併樣本外 <i>R</i>²、平均 IC 與 Clark–West 檢定（Clark &amp; West, 2007）；由於合併 <i>R</i>² 可能在選股未改善時上升，本研究另以 ΔIC 為事後補充判準。排列安慰劑將股票與網路特徵的對應隨機排列 99 次，以檢驗效果是否來自真實的連結；等效界限 <i>δ</i><sub><i>H</i></sub> 依主動管理基本定律推得（Grinold, 1989），屬情境假設而非精確的經濟門檻。</p>
+</section>
+
+<section class="c" id="glossary">
+<h2 style="font-size:24pt">名詞解釋</h2>
+<div class="gloss">
+<p><b>合併樣本外 <i>R</i>²</b> 是 M1 相對 M0 減少的預測誤差平方比例，合併所有股票與交易日計算，同時反映擇時與選股。</p>
+<p><b>排名 <i>p</i></b> 為（安慰劑結果不劣於真實結果的次數 + 1）／（安慰劑次數 + 1）。</p>
+<p><b>不支持</b>指未達事前的支持條件，非證明其錯誤；<b>無法裁定</b>指依事前條款與安慰劑處置排除全部期距；<b>不予裁定</b>指前提不成立。</p>
+</div>
+</section>
+
+<section class="c" id="references">
+<h2 style="font-size:24pt">主要參考文獻</h2>
+<ul class="references" lang="en">
+<li>Anton, M., &amp; Polk, C. (2014). Connected stocks. <em>Journal of Finance</em>, <em>69</em>(3), 1099–1127.</li>
+<li>Clark, T. E., &amp; West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. <em>Journal of Econometrics</em>, <em>138</em>(1), 291–311.</li>
+<li>Da, Z., &amp; Shive, S. (2018). Exchange traded funds and asset return correlations. <em>European Financial Management</em>, <em>24</em>(1), 136–168.</li>
+<li>Grinold, R. C. (1989). The fundamental law of active management. <em>Journal of Portfolio Management</em>, <em>15</em>(3), 30–37.</li>
+<li>Jiang, H., Verbeek, M., &amp; Wang, Y. (2014). Information content when mutual funds deviate from benchmarks. <em>Management Science</em>, <em>60</em>(8), 2038–2053.</li>
+<li>Ying, J. (2024). Gradual information diffusion across commonly owned firms. <em>Journal of Financial Economics</em>, <em>156</em>, Article 103852.</li>
+</ul>
+</section>
+</div>
+
+<div class="col">
+<section class="c result" id="results">
+<h2>三、研究結果</h2>
+<h3>（一）加入網路特徵後排序能力全面下降</h3>
+<p class="lead">加入網路後，Ridge 的 ΔIC 在 24 格皆為負（基準 × 產業 × 期距的每一種組合為一格）。以市場基準為例，半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）。</p>
+<!--@table:delta-table|heat-->
+<div class="note">顏色越深表示 ΔIC 的點估計越負；<i>B</i> 為 ETF 持股比重，<i>w</i><sup>mkt</sup>、<i>c</i> 與 <i>a</i>·<i>c</i> 為三種基準權重。單尾 <i>p</i> 採 Newey–West 標準誤（Newey &amp; West, 1987）。</div>
+<p>下降本身不足以證明網路無用：隨機排列後的網路，ΔIC 中位數亦為負，因此比較對象應是排列分布而非零。真實網路未顯著優於排列後的網路，最佳的一格亦然（表末列，排名 <i>p</i> 最小為 0.08）。</p>
+<h3>（二）研究命題的正式裁定</h3>
+<table class="st">
+<thead><tr><th>命題</th><th>裁定</th><th>依據</th></tr></thead>
+<tbody>
+<tr><td>P1 網路可改善半導體排序</td><td class="na">無法裁定<br/>（實質：不支持）</td><td>形式上，執行階段因 XGBoost 的檢定失準而排除全部期距；實質上，只看裁定模型 Ridge 亦未通過。</td></tr>
+<tr><td>P2 去偏為必要</td><td class="fail">不支持</td><td>未去偏的網路並未顯著較差。</td></tr>
+<tr><td>P3 半導體效果較強</td><td class="fail">不支持</td><td>交互作用在四個期距皆不顯著（<span class="nw"><i>p</i> = 0.17–0.75</span>）。</td></tr>
+<tr><td>P4 共同持有梯度</td><td class="fail">不支持</td><td>交互作用皆不顯著；經排列校準後<span class="nw">排名 <i>p</i> = 0.45–0.85</span>。</td></tr>
+<tr><td>P5 差異來自價格網路</td><td class="na">不予裁定</td><td>前提 P3 不成立。</td></tr>
+</tbody>
+</table>
+<h3>（三）多數格可排除有意義的改善</h3>
+<div class="side s58"><figure><!--@svg:equivalence-chart--></figure><div>
+<p>未達顯著不等於改善不存在；若 ΔIC 的單尾信賴上界低於等效界限 <i>δ</i><sub><i>H</i></sub>，即可排除該幅度的改善。採較保守的 Hansen–Hodrick 標準誤並作 Bonferroni 校正後，四分之三的格可排除（18/24；採 Newey–West 標準誤時為 23/24）；但主規格（市場基準）僅半數可排除（4/8），且可排除部分源於 ΔIC 本身為負。</p>
+
+<p>無法排除的六格為三種基準下的半導體 <span class="nw"><i>H</i> = 60</span>，以及市場基準的金融保險 <span class="nw"><i>H</i> = 20</span>、30 與 60。</p>
+<p><i>δ</i><sub><i>H</i></sub> 為每期對約 30 檔股票排序、每 <i>H</i> 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（<span class="nw"><i>δ</i><sub><i>H</i></sub> = 0.25/√(30·252/<i>H</i>)</span>）。</p>
+<p>顯著性檢定僅在短期距具足夠檢定力（重新訓練 4,800 次；<span class="nw"><i>H</i> = 5</span> 平均 ΔIC +0.014 時偵測率 97% 以上，<span class="nw"><i>H</i> = 20</span> 為 +0.017 時僅 20%）。</p>
+</div></div>
+<h3>（四）安慰劑與穩健性</h3>
+<p>限於同規模三分位內排列、改用單一軌道、十一種事後設計變體或固定股票母體，結論皆不變（同規模排列下排名 <i>p</i> 最小為 0.09）。扣除交易成本後，加入網路亦未改善多空投資組合（<span class="nw"><i>H</i> = 20</span> 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）。</p>
+</section>
+
+<section class="c" id="discussion">
+<h2>四、討論與研究限制</h2>
+<div class="side s50"><figure><!--@file:quadrant-chart.svg--></figure><div>
+<p>合併 <i>R</i>² 與排序可以脫鉤。市場基準下三種樹模型的 24 格中，合併 <i>R</i>² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越其中 13 格的增益。</p>
+
+<p>可能原因包括連結只反映編製規則、資訊在持股揭露時已反映於價格（Jiang et al., 2014），或橫斷面過小而無法偵測。本研究的限制包括：偏離混合編製規則與追蹤誤差，ΔIC 與等效界限皆為事後判準。</p>
+</div></div>
+</section>
+
+<section class="c" id="conclusion">
+<h2>五、結論</h2>
+<h3>（一）雙軌網路未帶來排序增量</h3>
+<p>在本研究的樣本與設計下，加入雙軌網路未提升排序能力，事前判準亦同；此結論不外推至其他市場、模型與連結定義。</p>
+<h3>（二）Clark–West 檢定不宜裁定 XGBoost 的增量</h3>
+<p>以 99 次排列安慰劑量測，XGBoost 的拒絕比例達 0.253–0.990，遠高於名目水準 5%。</p>
+<h3>（三）報告合併 <i>R</i>² 前應檢查尺度</h3>
+<p>報告前應對預測施加不改變名次的尺度調整，檢查指標是否隨之變動。</p>
+</section>
+
+</div>
+</main>
+
+<footer><span>© 2026 黃晨瑋、鐘珮甄、黃苡晴　All rights reserved.｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題</span></footer>
+</div></body>
+</html>
