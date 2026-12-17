@@ -691,6 +691,9 @@ numtok = lambda s: {x.replace(',', '') for x in re.findall(r'\d+(?:[.,]\d+)*', s
 # pooled R² against ΔIC chart, whose 32 points are re-derived here from the same exports.
 ridge_neg = sum(c.startswith('−') for row in delta[:8] for c in row[2:5])
 eq('Ridge ΔIC negative cells', f'{ridge_neg}/24', '24/24')
+market_cells = {f'market/{i}/H{h}' for i in industries for h in horizons}
+eq('HH excluded market', sorted(market_cells - set(hh['not_excluded_fl_bonf8'])),
+   sorted(['market/半導體業/H5', 'market/半導體業/H20', 'market/半導體業/H30', 'market/金融保險業/H5']))
 QX0, QX1, QXLO, QXHI = 92, 640, -0.065, 0.01  # scripts/build_quadrant_chart.py
 QY0, QY1, QYLO, QYHI = 64, 404, -0.008, 0.022
 
@@ -711,9 +714,9 @@ def check_quadrant(pdoc):
         if el.name == 'circle':
             cx, cy = float(el['cx']), float(el['cy'])
         elif el.name == 'rect':
-            cx, cy = float(el['x']) + 4.5, float(el['y']) + 4.5
+            cx, cy = float(el['x']) + 6, float(el['y']) + 6
         else:
-            cx, cy = map(float, re.match(r'M([\d.]+) ([\d.]+)', el['d']).groups()); cy += 5.5
+            cx, cy = map(float, re.match(r'M([\d.]+) ([\d.]+)', el['d']).groups()); cy += 7
         assert abs(cx - x) < 0.01 and abs(cy - y) < 0.01, (key, cx, x, cy, y)
     quad = [el for el in pts if el['data-model'] != 'ridge' and float(el['data-r2']) > 0 and float(el['data-dic']) < 0]
     eq('quadrant upper-left tree cells', len(quad), 16)
@@ -736,14 +739,16 @@ PRINT_CLAIMS_V2 = [
     ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
     ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
     ('三種基準的半導體 H = 60，及市場基準的金融保險 H = 20、30 與 60', ['HH not excluded']),
-    ('每期對約 30 檔股票排序、每 H 日再平衡時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
-    ('重新訓練 4,800 次；H = 5 平均 ΔIC +0.014 時偵測率 97% 以上，H = 20 為 +0.017 時僅 20%）', ['power refits', 'H5 detected ΔIC', 'H5 detected rate', 'H20 ΔIC', 'H20 rate']),
+    ('每 H 日再平衡、每次對約 30 檔股票排序時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
+    ('H = 20 時 +0.017 的改善僅 20% 被偵測', ['H20 ΔIC', 'H20 rate']),
     ('同規模排列下排名 p 最小為 0.09', ['stratified ΔIC rank min']),
     ('其餘五格亦有 66%–84% 可由縮放重現', ['remaining matching lower percent', 'remaining matching upper percent']),
     ('ΔIC 為 +0.0016 至 +0.0039，單尾 p = 0.26–0.43', ['track A financial lower ΔIC', 'track A financial upper ΔIC', 'track A financial lower p', 'track A financial upper p']),
     ('（H = 20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
-    ('市場基準下三種樹模型的 24 格中，合併 R² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越其中 13 格的增益', ['positive pooled cells', 'positive pooled cells with negative ΔIC', 'matching >= 100% cells']),
-    ('以 99 次排列安慰劑量測，XGBoost 的 Clark–West 檢定拒絕比例達 0.253–0.990', ['XGBoost per-cell BH (market)', 'XGBoost family-wise rejections (market)']),
+    ('市場基準下三種樹模型的 24 格中，合併 R² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越這 18 格中 13 格的增益', ['positive pooled cells', 'positive pooled cells with negative ΔIC', 'matching >= 100% cells']),
+    ('以 99 次排列安慰劑量測，XGBoost 的 Clark–West 檢定拒絕比例達 0.253–0.990（裁定模型 Ridge 為 0.020–0.071）', ['XGBoost per-cell BH (market)', 'XGBoost family-wise rejections (market)', 'CW range/market/ridge']),
+    ('M1 合計約 42 個特徵', ['M1 feature count (paper ch. 6, rounded)']),
+    ('即半導體 H = 5、20、30 與金融保險 H = 5', ['HH excluded market']),
 ]
 
 
