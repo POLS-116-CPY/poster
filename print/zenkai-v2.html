@@ -153,7 +153,7 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <!-- Timeline annotation -->
 <text fill="var(--ink-3)" font-size="9" text-anchor="middle" x="220" y="247">初始訓練 2012–2017，之後逐季擴張並重新訓練 ｜ 樣本外評估 2018–2025（約 1,948 個交易日）</text>
 </svg></figure>
-<p>研究計畫於取得結果前即指定 Ridge 迴歸為裁定模型，並訂定五項命題的裁定規則；XGBoost 為非線性參照（Chen &amp; Guestrin, 2016），LightGBM 與 CatBoost 為計畫書外的補充。模型逐季擴張訓練窗口並重新訓練，訓練集排除報酬尚未實現的標籤，交叉驗證另以 2<i>H</i> 個日曆日隔離；持股依揭露期限落後一季使用。樣本為至少兩檔 ETF 持有且流動性合格的股票，每個交易日納入排序的股票有限（平均約 22–36 檔）；持股取自 MOPS，涵蓋 76 檔 ETF。</p>
+<p>研究計畫於取得結果前即指定 Ridge 迴歸為裁定模型，並訂定五項命題的裁定規則；XGBoost 為非線性參照（Chen &amp; Guestrin, 2016），LightGBM 與 CatBoost 為計畫書外的補充。模型逐季擴張訓練窗口並重新訓練，訓練集排除報酬尚未實現的標籤，交叉驗證另以 2<i>H</i> 個日曆日隔離；持股依揭露期限落後一季使用。樣本為至少兩檔 ETF 持有且流動性合格的股票：半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔，金融保險業每季 22–26 檔，故每個交易日納入排序的股票有限；持股取自 MOPS（涵蓋 76 檔 ETF），股價與報酬取自臺灣經濟新報（TEJ）。</p>
 <h3>（二）去偏與網路建構</h3>
 <p>去偏是將各 ETF 對某股的持股權重減去基準權重，僅保留超配或低配的部分，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。此處的去偏僅指減去指定的基準權重，偏離仍可能包含編製規則與共同低配等成分。主規格以市場市值權重為基準，產業基準與配置基準為事後的敏感度分析；三者的差別在於偏離中保留哪些成分。</p>
 <div class="side s80"><figure><svg aria-labelledby="network-title network-desc" id="network-chart" role="img" viewbox="0 0 660 362">
@@ -237,18 +237,9 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <text fill="var(--ink-2)" font-size="12" text-anchor="start" x="288" y="333">餘弦 ≤ −0.5；絕對值低於 0.5 不繪</text>
 <text fill="var(--ink-2)" font-size="12" text-anchor="start" x="8" y="355">圖中僅繪示 |餘弦| ≥ 0.5 者；預測所用的軌道 A 僅連結餘弦 &gt; <tspan font-style="italic">τ</tspan> = 0.05 的正相似鄰居。</text>
 </svg></figure><div class="note">此圖以 0050、0053、0056 三檔 ETF 的 2023Q4 實際持股說明三種基準的差異，並非模型估計結果。</div></div>
-<p>基準的選擇會實質改變網路：同一份持股，台積電與聯發科在三種基準下依序為弱正相似、強正相似與負相似。軌道 A 為每檔股票保留相似度最高的鄰居（至多 30 檔），軌道 B 以因子殘差相關挑選鄰居（52 週）；兩軌合計 24 個候選網路特徵，皆於取得結果前固定。</p>
+<p>基準的選擇會實質改變網路：台積電與聯發科在三種基準下依序為弱正相似、強正相似與負相似：市場基準下，0056 未持有台積電，僅弱正相似；產業基準下，各 ETF 產業總權重 <i>a</i> 皆小於 1，兩股皆低配而相似，反映基準而非選股；配置基準下，0053、0056 在產業內低配台積電、超配聯發科，呈負相似。軌道 A 為每檔股票保留相似度最高的鄰居（至多 30 檔），軌道 B 以因子殘差相關挑選鄰居（52 週）；兩軌合計 24 個候選網路特徵，皆事先固定。</p>
 <h3>（三）評估指標與推論方法</h3>
-<p>每個交易日，將同一產業股票的預測名次與其後實際報酬的名次比較，兩者的 Spearman 等級相關即資訊係數（IC）；ΔIC = IC(M1) − IC(M0) 為網路帶來的增量排序資訊。P1 的事前裁定判準為合併樣本外 <i>R</i>²、平均 IC 與 Clark–West 檢定（Clark &amp; West, 2007）；由於合併 <i>R</i>² 可能在選股未改善時上升，本研究另以 ΔIC 為事後補充判準。排列安慰劑將股票與網路特徵的對應隨機排列 99 次，以檢驗效果是否來自真實的連結；等效界限 <i>δ</i><sub><i>H</i></sub> 依主動管理基本定律推得（Grinold, 1989），屬情境假設而非精確的經濟門檻，其計算方式見第三節（三）。</p>
-</section>
-
-<section class="c" id="glossary">
-<h2 style="font-size:24pt">名詞解釋</h2>
-<div class="gloss">
-<p><b>合併樣本外 <i>R</i>²</b> 是 M1 相對 M0 減少的預測誤差平方比例，合併所有股票與交易日計算，同時反映擇時與選股。</p>
-<p><b>排名 <i>p</i></b> 為（安慰劑結果不劣於真實結果的次數 + 1）／（安慰劑次數 + 1）。</p>
-<p><b>不支持</b>指未達事前的支持條件，非證明其錯誤；<b>無法裁定</b>指依事前條款與安慰劑處置排除全部期距；<b>不予裁定</b>指前提不成立。</p>
-</div>
+<p>每個交易日，將同一產業股票的預測名次與其後實際報酬的名次比較，兩者的 Spearman 等級相關即資訊係數（IC）；ΔIC = IC(M1) − IC(M0) 為網路帶來的增量排序資訊。P1 的事前裁定判準為合併樣本外 <i>R</i>²（M1 相對 M0 減少的預測誤差平方比例，同時反映擇時與選股）、平均 IC 與 Clark–West 檢定（Clark &amp; West, 2007）；由於合併 <i>R</i>² 可能在選股未改善時上升，本研究另以 ΔIC 為事後補充判準。排列安慰劑將股票與網路特徵的對應隨機排列 99 次，檢驗效果是否來自真實連結，排名 <i>p</i> 即安慰劑結果不劣於真實結果的比例（含真實結果）；等效界限 <i>δ</i><sub><i>H</i></sub> 依主動管理基本定律推得（Grinold, 1989），屬情境假設而非精確的經濟門檻，其計算方式見第三節（三）。</p>
 </section>
 
 <section class="c" id="references">
@@ -300,6 +291,7 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <tr><td>P5 差異來自價格網路</td><td class="na">不予裁定</td><td>前提 P3 不成立。</td></tr>
 </tbody>
 </table>
+<div class="note">「不支持」指未達事前的支持條件，並非證明命題錯誤；「不予裁定」指命題的前提不成立。</div>
 <h3>（三）多數格可排除有意義的改善</h3>
 <div class="side s58"><figure><svg aria-labelledby="eq-title eq-desc" id="equivalence-chart" role="img" viewbox="0 0 660 544">
 <title id="eq-title">Ridge 雙軌 ΔIC 的單尾上界與事後等效界限（24 格，Hansen–Hodrick 標準誤）</title>
@@ -452,7 +444,7 @@ footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;colo
 <p>顯著性檢定僅在短期距具足夠檢定力（重新訓練 4,800 次；<span class="nw"><i>H</i> = 5</span> 平均 ΔIC +0.014 時偵測率 97% 以上，<span class="nw"><i>H</i> = 20</span> 為 +0.017 時僅 20%）。</p>
 </div></div>
 <h3>（四）安慰劑與穩健性</h3>
-<p>限於同規模三分位內排列、改用單一軌道、十一種事後設計變體或固定股票母體，結論皆不變（同規模排列下排名 <i>p</i> 最小為 0.09）；唯一為正的是市場基準僅用軌道 A 的金融保險業，但不顯著（ΔIC 為 +0.0016 至 +0.0039，單尾 <span class="nw"><i>p</i> = 0.26–0.43</span>）。扣除交易成本後，加入網路亦未改善多空投資組合（<span class="nw"><i>H</i> = 20</span> 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）。</p>
+<p>同規模三分位內排列、單一軌道、十一種事後變體或固定股票母體下，結論不變（同規模排列下排名 <i>p</i> 最小為 0.09）；唯一為正者為市場基準僅用軌道 A 的金融保險業，亦不顯著（ΔIC 為 +0.0016 至 +0.0039，單尾 <span class="nw"><i>p</i> = 0.26–0.43</span>）。扣除成本後，網路未改善多空投資組合（<span class="nw"><i>H</i> = 20</span> 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）。</p>
 </section>
 
 <section class="c" id="discussion">

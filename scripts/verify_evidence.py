@@ -721,8 +721,10 @@ def check_quadrant(pdoc):
 
 
 PRINT_CLAIMS_V2 = [
-    ('每個交易日納入排序的股票有限（平均約 22–36 檔）', ['cross-section size']),
-    ('持股取自 MOPS，涵蓋 76 檔 ETF', ['ETF holdings coverage (paper ch. 5)']),
+    ('半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔，金融保險業每季 22–26 檔', ['sample size (paper ch. 5)']),
+    ('市場基準下，0056 未持有台積電', ['example flip reasons']),
+    ('0053、0056 在產業內低配台積電、超配聯發科', ['example flip reasons']),
+    ('持股取自 MOPS（涵蓋 76 檔 ETF）', ['ETF holdings coverage (paper ch. 5)']),
     ('此圖以 0050、0053、0056 三檔 ETF', ['example ETFs']),
     ('保留相似度最高的鄰居（至多 30 檔）', ['track A kNN (paper ch. 5)']),
     ('因子殘差相關挑選鄰居（52 週）', ['track B window (paper ch. 5)']),
