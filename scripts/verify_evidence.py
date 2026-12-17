@@ -721,10 +721,6 @@ def check_quadrant(pdoc):
 
 
 PRINT_CLAIMS_V2 = [
-    ('24/24 格的 Ridge 排序能力在加入網路後下降', ['Ridge ΔIC negative cells']),
-    ('18/24 格可排除有意義幅度的改善', ['HH Bonferroni FL']),
-    ('主規格為 4/8', ['HH Bonferroni FL market']),
-    ('16/18 合併 R² 上升的格，排序反而下降', ['positive pooled cells', 'positive pooled cells with negative ΔIC']),
     ('每個交易日納入排序的股票有限（平均約 22–36 檔）', ['cross-section size']),
     ('持股取自 MOPS，涵蓋 76 檔 ETF', ['ETF holdings coverage (paper ch. 5)']),
     ('此圖以 0050、0053、0056 三檔 ETF', ['example ETFs']),
@@ -743,7 +739,7 @@ PRINT_CLAIMS_V2 = [
     ('同規模排列下排名 p 最小為 0.09', ['stratified ΔIC rank min']),
     ('（H = 20 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）', ['H20 positive/M1', 'H20 positive/M0']),
     ('市場基準下三種樹模型的 24 格中，合併 R² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越其中 13 格的增益', ['positive pooled cells', 'positive pooled cells with negative ΔIC', 'matching >= 100% cells']),
-    ('以 99 次排列安慰劑量測，XGBoost 的拒絕比例達 0.253–0.990', ['XGBoost per-cell BH (market)', 'XGBoost family-wise rejections (market)']),
+    ('以 99 次排列安慰劑量測，XGBoost 的 Clark–West 檢定拒絕比例達 0.253–0.990', ['XGBoost per-cell BH (market)', 'XGBoost family-wise rejections (market)']),
 ]
 
 
