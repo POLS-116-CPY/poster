@@ -27,13 +27,14 @@ html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans
 .c h3{font-size:25pt;line-height:1.35;margin:4mm 0 1.5mm;font-weight:700}
 .c p,.c li,.note{text-align:justify}
 .c p,.c li{font-size:22pt;line-height:1.5;color:var(--ink-2);margin-bottom:2.2mm}
-.c p.lead{color:var(--ink)}
+/* Prose is one colour: with bold gone, a darker lead paragraph read as a mistake beside the next one. */
+.c p.lead{color:var(--ink-2)}
 /* Chinese prose paragraphs open with a two-character indent; notes, glossary entries, tables and lists do not. */
 .c p{text-indent:2em}
 .c p.note,.c .gloss p{text-indent:0}
 /* The conclusion is set larger than the body, using the room the right column has. */
-#conclusion p{font-size:23.5pt;color:var(--ink)}
-.c p.rq-main{text-indent:0;color:var(--ink)}
+#conclusion p{font-size:23.5pt}
+.c p.rq-main{text-indent:0}
 .c ul.rq{list-style:none;margin-left:6mm}
 .c ul.rq li{color:var(--ink-2)}
 .c p.note,.note{font-size:15.5pt;line-height:1.45;color:var(--ink-3);margin-top:1.5mm}
