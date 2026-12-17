@@ -11,11 +11,14 @@
   --ink:#1B2A4A;--ink-2:#39475C;--ink-3:#596579;--accent:#2169BA;--neg:#B23830;--trackb:#1F6F72;--border:#B8BEC7;--grid:#D5DAE0;--vbg:#FDF6F3;--pbg:#F0F7ED}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans',sans-serif;-webkit-font-smoothing:antialiased}
-.page{width:787mm;height:1092mm;padding:14mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:7mm;overflow:hidden}
-.hero{background:var(--hero-bg);color:var(--hero-ink);padding:10mm 12mm;display:flex;flex-direction:column;gap:3mm}
+.page{width:787mm;height:1092mm;padding:14mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6mm;overflow:hidden}
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:8mm 12mm;display:flex;flex-direction:column;gap:2mm}
 .hero h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:58pt;line-height:1.18;letter-spacing:.01em}
 .hero .subtitle{font-size:32pt;font-weight:400}
 .hero .auth{font-size:18pt;opacity:.92}
+/* Reading note for the equivalence chart, laid over the empty top-right of its legend; kept outside the SVG so the copied figure stays identical to the web edition's. */
+.eqfig{position:relative}.eqfig .eqnote{position:absolute;right:1%;top:4.6%;font-size:13.5pt;font-weight:700;color:var(--ink);line-height:1}
+.hero .finding{font-size:24pt;font-weight:500;border-left:1.6mm solid #8FB6E8;padding-left:4mm}
 .cols{display:grid;grid-template-columns:44fr 56fr;gap:12mm;min-height:0}
 /* Sections spread to fill each column; the exporter measures slack with this switched off. */
 .col{display:flex;flex-direction:column;justify-content:space-between;gap:6mm;min-height:0}
@@ -100,6 +103,7 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <header class="hero">
 <h1>去偏的 ETF 共同持股網路與價格共動網路能改善股票報酬的橫斷面排序嗎？</h1>
 <div class="subtitle">臺灣上市半導體業與金融保險業的樣本外檢驗</div>
+<div class="finding">研究發現：加入去偏的 ETF 共同持股網路後，股票報酬的橫斷面排序並未改善；合併樣本外 <i>R</i>² 的增益多可僅由縮放預測重現。</div>
 <div class="auth">黃晨瑋、鐘珮甄、黃苡晴｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題｜2026</div>
 </header>
 
@@ -159,7 +163,7 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <table class="st">
 <thead><tr><th>命題</th><th>裁定</th><th>依據</th></tr></thead>
 <tbody>
-<tr><td>P1 網路可改善半導體排序</td><td class="v-cant">無法裁定<br/>（實質：不支持）</td><td>形式上，事前條款與安慰劑判讀（XGBoost 檢定失準）使全部期距遭排除；實質上，Ridge 亦未通過。</td></tr>
+<tr><td>P1 網路可改善半導體排序</td><td class="v-cant">無法裁定<br/>（實質：不支持）</td><td>依事前規則與執行階段的安慰劑診斷，無可採期距完成正式裁定；單獨考察事前指定的 Ridge，亦未達支持條件。</td></tr>
 <tr><td>P2 去偏為必要</td><td class="v-no">不支持</td><td>未去偏的網路並未顯著較差。</td></tr>
 <tr><td>P3 半導體效果較強</td><td class="v-no">不支持</td><td>交互作用在四個期距皆不顯著（<span class="nw"><i>p</i> = 0.17–0.75</span>）。</td></tr>
 <tr><td>P4 共同持有梯度</td><td class="v-no">不支持</td><td>交互作用皆不顯著；經排列校準後<span class="nw">排名 <i>p</i> = 0.45–0.85</span>。</td></tr>
@@ -168,7 +172,7 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 </table>
 <div class="note">「不支持」指未達事前的支持條件，並非證明命題錯誤；「無法裁定」指可用期距為空；「不予裁定」指命題的前提未獲支持。</div>
 <h3>（三）多數格可排除有意義之改善（主規格半數）</h3>
-<div class="side s58"><figure><!--@svg:equivalence-chart--></figure><div>
+<div class="side s58"><figure class="eqfig"><!--@svg:equivalence-chart--><div class="eqnote">藍色虛線右端未達橘線，即可排除該幅度的改善</div></figure><div>
 <p>未達顯著不等於改善不存在；若 ΔIC 的單尾信賴上界低於等效界限 <i>δ</i><sub><i>H</i></sub>，即可排除該幅度的改善。採較保守的 Hansen–Hodrick 標準誤並作 Bonferroni 校正（每種基準八格為一族）後，四分之三的格可排除（18/24；採 Newey–West 標準誤時為 23/24）；但主規格（市場基準）僅半數可排除（4/8），即半導體 <span class="nw"><i>H</i> = 5</span>、20、30 與金融保險 <span class="nw"><i>H</i> = 5</span>，且部分是因 ΔIC 點估計本身為負。</p>
 
 <p>無法排除的六格為三種基準的半導體 <span class="nw"><i>H</i> = 60</span>，及市場基準的金融保險 <span class="nw"><i>H</i> = 20</span>、30 與 60。這六格的 ΔIC 皆為負，但上界越過界限。</p>
