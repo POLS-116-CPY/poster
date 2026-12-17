@@ -67,7 +67,7 @@ out = [f'<svg aria-labelledby="quad-title quad-desc" id="quadrant-chart" role="i
        '<desc id="quad-desc">每點為一格。橫軸為 ΔIC，縱軸為合併樣本外 R²。左上象限為合併 R² 上升而排序能力下降的格。</desc>']
 # Quadrant where pooled R² rises while ranking falls.
 out.append(f'<rect fill="#C8791E" fill-opacity="0.10" height="{f(sy(0) - Y0)}" width="{f(sx(0) - X0)}" x="{X0}" y="{Y0}"></rect>')
-out.append(f'<text fill="#9A5A12" font-size="14" x="{X0 + 8}" y="{Y0 + 20}">合併 R² 上升、排序下降</text>')
+out.append(f'<text fill="#9A5A12" font-size="14" x="{X0 + 8}" y="{Y0 + 20}">合併 R² 上升、排序下降（{len(quad)} 格）</text>')
 for k in range(-6, 2):
     v = k / 100
     out.append(f'<line stroke="var(--grid)" x1="{f(sx(v))}" x2="{f(sx(v))}" y1="{Y0}" y2="{Y1}"></line>')
