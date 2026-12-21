@@ -12,6 +12,8 @@ import html
 import json
 import re
 import sys
+
+import scale_facts
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -55,6 +57,10 @@ def main():
     body = poster_html[poster_html.index('<body'):]
     poster = tokens(plain(re.sub(r'<style.*?</style>', ' ', body, flags=re.S)))
     years = tokens(section(paper, '## 參考文獻'))
+    # The scale cards cite numbers the thesis does not print; they pass only against a fresh measurement.
+    scale_text = (ROOT / 'print/scale_facts.json').read_text(encoding='utf-8')
+    assert json.loads(scale_text) == scale_facts.compute(a.research_root), 'print/scale_facts.json is stale: run scripts/scale_facts.py --write'
+    scale = tokens(scale_text)
 
     data = json.loads((ROOT / 'print/annotations.json').read_text(encoding='utf-8'))
     regions = {r['id'] for r in data['regions']}
@@ -66,6 +72,8 @@ def main():
         for s in c['src']:
             if s == 'poster':
                 allowed |= poster
+            elif s == 'scale':
+                allowed |= scale
             elif s.startswith('paper:'):
                 allowed |= tokens(section(paper, s[6:]))
             elif s.startswith('proposal:'):
