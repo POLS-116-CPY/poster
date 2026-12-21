@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"/>
+<title>ETF 共同持股網路海報 v2（加註版）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&amp;family=Noto+Sans+TC:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Built by scripts/build_annotated.py: the v2 poster is copied in verbatim; cards come from print/annotations.json. -->
+<!--@poster-style-->
+<style>
+/* Digital-only board: the poster keeps its print size and the cards sit on white margins around it. */
+html,body{background:#FFF}
+body{margin:0}
+.board{position:relative}
+.slot{position:absolute}
+.slot .page{box-shadow:0 0 0 .5mm #C9CED6}
+.grp,.topband{position:absolute;box-sizing:border-box}
+.grp{display:flex;flex-direction:column;gap:5mm;padding:0 0 0 6mm;border-left:2mm solid #2169BA}
+.grp.right{padding:0 6mm 0 0;border-left:0;border-right:2mm solid #2169BA}
+.glabel{font-family:'Noto Sans TC',sans-serif;font-size:19pt;font-weight:700;color:#1B2A4A;display:flex;align-items:center;gap:3mm;line-height:1.2}
+.gid{display:inline-flex;align-items:center;justify-content:center;width:11mm;height:11mm;border-radius:50%;background:#2169BA;color:#FFF;font-size:17pt;font-weight:700;flex:none}
+.card{font-family:'Noto Sans TC','Noto Sans',sans-serif;color:#1B2A4A;border-radius:2.5mm;padding:4.5mm 6mm 5mm;border:.5mm solid}
+.card.k-say,.card.k-abs{background:#EEF4FB;border-color:#A9C6EA}
+.card.k-faq{background:#FBF4E8;border-color:#E3C79A}
+.card .ch{display:flex;align-items:baseline;gap:3mm;margin-bottom:1.5mm}
+.card .cid{font-size:14pt;font-weight:700;color:#2169BA}
+.card.k-faq .cid{color:#9A5A12}
+.card .kind{font-size:13pt;font-weight:500;color:#596579}
+.card h4{font-size:19pt;line-height:1.4;font-weight:700;margin:0 0 1.5mm}
+.card p{font-size:17pt;line-height:1.55;color:#2C3A50;margin:0 0 1.5mm;text-align:justify}
+.card p:last-child{margin-bottom:0}
+.card.k-abs h4{font-family:'Noto Serif TC',serif;font-size:26pt;font-weight:900}
+.card.k-abs p{font-size:18.5pt}
+.topband{display:grid;gap:8mm;align-items:start}
+.topband .stack{display:flex;flex-direction:column;gap:5mm}
+.topband .glabel{position:absolute;top:-16mm;left:0}
+svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+</style>
+</head>
+<body>
+<div class="board" id="board">
+<div class="slot" id="slot"><!--@poster--></div>
+<!--@cards-->
+<svg class="links" id="links" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<script id="regions" type="application/json"><!--@regions--></script>
+<script>
+(() => {
+  const MM = 96 / 25.4;
+  // Layout in mm: outer margin, side column width, gutter between cards and poster, gap above the poster, gap between groups.
+  const L = { M: 30, W: 500, G: 48, TG: 42, GG: 9, PW: 787, PH: 1092 };
+  const regions = JSON.parse(document.getElementById('regions').textContent);
+  const board = document.getElementById('board'), slot = document.getElementById('slot'), svg = document.getElementById('links');
+  const px = v => v * MM;
+  const BW = 2 * L.M + 2 * L.W + 2 * L.G + L.PW;
+  const posX = L.M + L.W + L.G;
+  board.style.width = px(BW) + 'px';
+  const box = el => { const r = el.getBoundingClientRect(), b = board.getBoundingClientRect(); return { x: (r.left - b.left) / MM, y: (r.top - b.top) / MM, w: r.width / MM, h: r.height / MM }; };
+  const place = (el, x, y, w) => { el.style.left = px(x) + 'px'; el.style.top = px(y) + 'px'; if (w) el.style.width = px(w) + 'px'; };
+
+  function run() {
+    const problems = [];
+    // Top band: abstract over the poster, the other header cards in the side columns.
+    const top = document.querySelector('.topband');
+    place(top, L.M, L.M + 16, BW - 2 * L.M);
+    top.style.gridTemplateColumns = `${px(L.W)}px ${px(L.PW + 2 * L.G - 16)}px ${px(L.W)}px`;
+    const tb = box(top);
+    const posY = tb.y + tb.h + L.TG;
+    place(slot, posX, posY);
+
+    // Region boxes: the direct children of a section from one heading up to the next one named.
+    const rbox = {};
+    for (const r of regions) {
+      let els;
+      if (r.section === 'hero') els = [slot.querySelector('header.hero')];
+      else {
+        const sec = slot.querySelector('#' + r.section);
+        const kids = [...sec.children];
+        const idx = t => t === null ? -1 : kids.findIndex(k => k.textContent.trim().startsWith(t));
+        const a = r.from === null ? 0 : idx(r.from), b = r.to === null ? kids.length : idx(r.to);
+        if (a < 0 || b < 0 || b <= a) { problems.push(`region ${r.id}: cannot find ${r.from} .. ${r.to}`); continue; }
+        els = kids.slice(a, b);
+      }
+      const bs = els.map(box);
+      const x0 = Math.min(...bs.map(q => q.x)), y0 = Math.min(...bs.map(q => q.y));
+      const x1 = Math.max(...bs.map(q => q.x + q.w)), y1 = Math.max(...bs.map(q => q.y + q.h));
+      rbox[r.id] = { x: x0 - 2, y: y0 - 2, w: x1 - x0 + 4, h: y1 - y0 + 4 };
+    }
+
+    // Side columns: each region's cards form one group, centred on its box, then pushed apart without reordering.
+    for (const side of ['left', 'right']) {
+      const gs = regions.filter(r => r.side === side).map(r => ({ r, el: document.querySelector(`.grp[data-region="${r.id}"]`) })).filter(g => g.el);
+      const x = side === 'left' ? L.M : posX + L.PW + L.G;
+      for (const g of gs) { place(g.el, x, 0, L.W); g.h = box(g.el).h; const b = rbox[g.r.id]; g.y = b.y + b.h / 2 - g.h / 2; }
+      let prev = posY - L.GG;
+      for (const g of gs) { g.y = Math.max(g.y, prev + L.GG); prev = g.y + g.h; }
+      let next = posY + L.PH + L.GG;
+      for (let i = gs.length - 1; i >= 0; i--) { const g = gs[i]; g.y = Math.max(Math.min(g.y, next - L.GG - g.h), posY); next = g.y; }
+      prev = -Infinity;
+      for (const g of gs) { g.y = Math.max(g.y, prev + L.GG); prev = g.y + g.h; place(g.el, x, g.y); }
+    }
+
+    // Board height covers whatever extends lowest.
+    const all = [...document.querySelectorAll('.grp, .topband')].map(box);
+    const BH = Math.max(posY + L.PH, ...all.map(q => q.y + q.h)) + L.M;
+    board.style.height = px(BH) + 'px';
+    svg.setAttribute('width', px(BW)); svg.setAttribute('height', px(BH));
+    svg.setAttribute('viewBox', `0 0 ${BW} ${BH}`);
+
+    // Boxes, badges and one straight leader per group; groups and boxes are both in reading order, so leaders cannot cross.
+    const ns = 'http://www.w3.org/2000/svg', add = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
+    const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+    for (const r of regions) {
+      const b = rbox[r.id]; if (!b) continue;
+      add('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 2, fill: 'none', stroke: '#2169BA', 'stroke-width': .8, 'stroke-dasharray': '4 2.5' });
+      const g = document.querySelector(r.side === 'top' ? '.topband' : `.grp[data-region="${r.id}"]`);
+      if (!g) { problems.push(`region ${r.id}: no cards`); continue; }
+      const q = box(g);
+      let p1, p2;
+      if (r.side === 'top') {
+        const abs = box(document.querySelector('.card.k-abs'));
+        p1 = [abs.x + abs.w / 2, abs.y + abs.h]; p2 = [abs.x + abs.w / 2, b.y];
+      } else {
+        const gy = clamp(b.y + b.h / 2, q.y + 8, q.y + q.h - 8), by = clamp(q.y + q.h / 2, b.y + 4, b.y + b.h - 4);
+        p1 = r.side === 'left' ? [q.x + q.w, gy] : [q.x, gy];
+        p2 = r.side === 'left' ? [b.x, by] : [b.x + b.w, by];
+      }
+      add('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: '#2169BA', 'stroke-width': .7 });
+      add('circle', { cx: p1[0], cy: p1[1], r: 1.4, fill: '#2169BA' });
+      add('circle', { cx: p2[0], cy: p2[1], r: 1.4, fill: '#2169BA' });
+      const bx = r.side === 'right' ? b.x + b.w : b.x, byy = r.side === 'top' ? b.y : b.y;
+      add('circle', { cx: bx, cy: byy, r: 5.5, fill: '#2169BA' });
+      const t = add('text', { x: bx, y: byy + 2.4, 'text-anchor': 'middle', 'font-size': 7, 'font-weight': 700, fill: '#FFF', 'font-family': 'Noto Sans TC, sans-serif' });
+      t.textContent = r.id;
+    }
+
+    // Defects the exporter refuses: overlapping groups, cards off the board.
+    const rects = [...document.querySelectorAll('.grp, .topband')].map(e => [e.dataset.region || 'A', box(e)]);
+    for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+      const [a, p] = rects[i], [c, q] = rects[j];
+      if (p.x < q.x + q.w && q.x < p.x + p.w && p.y < q.y + q.h && q.y < p.y + p.h) problems.push(`groups ${a} and ${c} overlap`);
+    }
+    for (const [id, q] of rects) if (q.x < 0 || q.y < 0 || q.x + q.w > BW + .5 || q.y + q.h > BH + .5) problems.push(`group ${id} off the board`);
+    const st = document.createElement('style'); st.textContent = `@page{size:${BW}mm ${BH}mm;margin:0}`; document.head.appendChild(st);
+    window.__ANN = { w: BW, h: +BH.toFixed(2), problems, cards: document.querySelectorAll('.card').length, boxes: Object.keys(rbox).length };
+  }
+  document.fonts.ready.then(() => requestAnimationFrame(run));
+})();
+</script>
+</body>
+</html>
