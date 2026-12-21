@@ -43,8 +43,9 @@ body{margin:0}
 .card.k-brief p{font-size:18.5pt}
 .topband{display:grid;gap:8mm;align-items:start}
 .topband .stack{display:flex;flex-direction:column;gap:5mm}
-/* The abstract column is as wide as the poster; set its text in two columns, and the two FAQ cards side by side. */
-.topband .card.k-abs p,.topband .card.k-brief p,#card-A2{columns:2;column-gap:8mm}
+/* The two FAQ cards beside the abstract sit side by side. */
+/* Both abstracts stay in one column: split in two, the text read as if it broke off mid-sentence. */
+#card-A2{columns:2;column-gap:8mm}
 #card-A2 h4,#card-A2 .ch{column-span:all}
 .topband .stack.pair{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
 .topband .glabel{position:absolute;top:-16mm;left:0}
@@ -139,8 +140,9 @@ svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
       const q = box(g);
       let p1, p2;
       if (r.side === 'top') {
-        const abs = box(document.querySelector('.card.k-abs'));
-        p1 = [abs.x + abs.w / 2, abs.y + abs.h]; p2 = [abs.x + abs.w / 2, b.y];
+        // Leave from the lowest card of the centre stack, so the line never crosses the 30-second version.
+        const c = box(document.querySelector('.card.k-brief'));
+        p1 = [c.x + c.w / 2, c.y + c.h]; p2 = [c.x + c.w / 2, b.y];
       } else if (r.side === 'bottom') {
         const x = b.x + b.w / 2;
         p1 = [x, q.y]; p2 = [x, b.y + b.h];
