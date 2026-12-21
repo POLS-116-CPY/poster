@@ -67,7 +67,14 @@ const FLOOR_PT = 12;
   const foreign = [...new Set(fonts.split('\n').slice(2).map(l => l.split(/\s+/)[0].replace(/^[A-Z]+\+/, '')).filter(f => f && !f.startsWith('Noto')))];
   assert.deepEqual(foreign, [], 'non-Noto fonts in PDF');
   const text = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 });
-  for (const s of ['研究背景與動機', '讀這張海報需要的五個詞', '結論到底是']) assert(text.includes(s), `PDF text lacks ${s}`);
+  // Every card title must be extractable. Taken from the data rather than hard-coded, so retitling a card
+  // cannot fail the export (a fixed sentinel did, after M1 was renamed) or quietly stop checking it.
+  const flat = text.replace(/\s+/g, '');
+  const ann = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'print', 'annotations.json'), 'utf8'));
+  const unescape = t => t.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, '');
+  const missing = ann.cards.map(c => unescape(c.title).slice(0, 8)).filter(t => !flat.includes(t));
+  assert.deepEqual(missing, [], 'card titles missing from PDF text');
+  assert(flat.includes('研究背景與動機'), 'poster text missing from PDF');
 
   const report = { board_mm: [m.w, m.h], cards: m.cards, boxes: m.boxes, pdf: { pages }, mb: +(fs.statSync(pdfPath).size / 1e6).toFixed(1) };
   fs.writeFileSync(path.join(out, 'export.json'), JSON.stringify(report, null, 2) + '\n');
