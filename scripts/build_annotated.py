@@ -9,13 +9,15 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KIND = {'abstract': ('k-abs', '摘要'), 'say': ('k-say', '說明'), 'faq': ('k-faq', '問答')}
+KIND = {'abstract': ('k-abs', '摘要'), 'brief': ('k-brief', '口頭版'), 'guide': ('k-guide', '導讀'),
+        'say': ('k-say', '說明'), 'faq': ('k-faq', '問答'), 'ref': ('k-ref', '文獻')}
 
 
 def card(c):
     cls, label = KIND[c['kind']]
-    head = '' if c['kind'] == 'abstract' else f'<div class="ch"><span class="cid">{c["id"]}</span><span class="kind">{label}</span></div>'
-    return f'<article class="card {cls}" id="card-{c["id"]}">{head}<h4>{c["title"]}</h4>{c["body"]}</article>'
+    head = '' if c['kind'] in ('abstract', 'brief', 'guide') else f'<div class="ch"><span class="cid">{c["id"]}</span><span class="kind">{label}</span></div>'
+    cite = f'<p class="cite">{c["cite"]}</p>' if c['kind'] == 'ref' else ''
+    return f'<article class="card {cls}" id="card-{c["id"]}">{head}<h4>{c["title"]}</h4>{cite}{c["body"]}</article>'
 
 
 def main():
@@ -29,10 +31,11 @@ def main():
     assert sum(map(len, by_region.values())) == len(cards), 'card in unknown region'
 
     top = by_region['A']
-    abstract = [c for c in top if c['kind'] == 'abstract']
-    assert len(abstract) == 1 and [c['id'] for c in top] == ['A0', 'A1', 'A2', 'A3'], 'top band expects A0 abstract and A1–A3'
+    assert [(c['id'], c['kind']) for c in top][:2] == [('A0', 'abstract'), ('A1', 'brief')] and [c['id'] for c in top] == ['A0', 'A1', 'A2', 'A3', 'A4'], 'top band expects A0 abstract, A1 brief, A2–A4'
+    t = {c['id']: c for c in top}
     parts = ['<div class="topband" data-region="A"><div class="glabel"><span class="gid">A</span>頁首：摘要與整體問答</div>',
-             card(top[1]), card(top[0]), '<div class="stack">' + card(top[2]) + card(top[3]) + '</div></div>']
+             '<div class="stack">' + card(t['A2']) + '</div>', '<div class="stack">' + card(t['A0']) + card(t['A1']) + '</div>',
+             '<div class="stack">' + card(t['A3']) + card(t['A4']) + '</div></div>']
     for r in regions:
         if r['side'] == 'top' or not by_region[r['id']]:
             continue

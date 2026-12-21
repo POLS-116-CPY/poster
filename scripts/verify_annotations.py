@@ -61,7 +61,7 @@ def main():
     failures, checked = [], 0
     for c in data['cards']:
         assert c['region'] in regions, f"{c['id']}: unknown region {c['region']}"
-        assert c['kind'] in {'abstract', 'say', 'faq'}, f"{c['id']}: kind {c['kind']}"
+        assert c['kind'] in {'abstract', 'brief', 'guide', 'say', 'faq', 'ref'}, f"{c['id']}: kind {c['kind']}"
         allowed = set()
         for s in c['src']:
             if s == 'poster':
@@ -74,7 +74,7 @@ def main():
                 allowed |= tokens(hits[0])
             else:
                 raise AssertionError(f"{c['id']}: bad source {s!r}")
-        for t in sorted(tokens(plain(c['title'] + ' ' + c['body']))):
+        for t in sorted(tokens(plain(c['title'] + ' ' + c.get('cite', '') + ' ' + c['body']))):
             checked += 1
             if t in allowed or (len(t) == 4 and t in years):
                 continue
