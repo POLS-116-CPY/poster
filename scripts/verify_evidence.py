@@ -426,6 +426,9 @@ assert '0.013–0.022' in paper
 eqtext = text_of('#equivalence')
 for v in ['24 個組合', '23/24', '18/24', '0.0254', '0.0223', '0.013–0.022', '0.01']:
     assert v in eqtext, v
+# The print explains the dotted line; its source is the one the thesis gives for the fixed bound.
+assert '0.01，取自關聯／圖網路股票排序研究中作者視為有意義改善的下端（Xu et al., 2021; Li et al., 2024）' in paper
+checks.append({'label': 'fixed bound source (thesis §8.6)', 'value': '0.01 from Xu et al. (2021) and Li et al. (2024)'})
 
 power = csvrows('docs/findings/25-delta-ic-power-summary.csv')
 pw = lambda ind, h, rho: next(r for r in power if r['industry'] == ind and r['horizon'] == str(h) and float(r['rho']) == rho)
@@ -443,6 +446,10 @@ for r in power:
     if d >= eqj['delta_fl'][h]: assert float(r['excl_fl_vs_m0']) == 0, r
     if d >= .01: assert float(r['excl_001_vs_m0']) == 0, r
 checks.append({'label': 'false exclusion of injected improvements', 'value': '0 in every cell reaching a bound'})
+# Table D-4 counts a cell once its injection reaches either bound: finance H=20 reaches only the 0.01 line.
+reached = [r for r in power if float(r['mean_delta_vs_m0']) >= min(eqj['delta_fl'][r['horizon']], .01)]
+eq('injected cells reaching a bound', len(reached), 6)
+eq('horizons of injected cells reaching a bound', sorted({int(r['horizon']) for r in reached}), [5, 20])
 # The print limits that statement to the horizons where an injection reached the bound.
 eq('horizons with an injection reaching δ_H', sorted({int(r['horizon']) for r in power if float(r['mean_delta_vs_m0']) >= eqj['delta_fl'][r['horizon']]}), [5, 20])
 for v in ['4,800', '+0.014', '97%', '+0.017', '20%', '+0.009', '21 個種子', '0.25%', '0.17%', '0.05%', '0.5%']:
@@ -739,8 +746,10 @@ PRINT_CLAIMS_V2 = [
     ('（18/24；採 Newey–West 標準誤時為 23/24）', ['HH Bonferroni FL', 'Bonferroni excluded (FL)']),
     ('主規格（市場基準）僅半數可排除（4/8）', ['HH Bonferroni FL market']),
     ('三種基準的半導體 H = 60，及市場基準的金融保險 H = 20、30 與 60', ['HH not excluded']),
+    ('圖中點線為固定的 0.01 界限，取自圖網路股票排序研究視為有意義改善的下端', ['fixed bound source (thesis §8.6)']),
     ('每 H 日再平衡、每次對約 30 檔股票排序時，使年化資訊比率增加 0.25 所需的 IC（δH = 0.25/√(30·252/H)）', ['δ_H formula']),
-    ('H = 20 的 +0.017 僅 20% 被顯著性檢定偵測，但誤判為已排除的比例為 0', ['H20 ΔIC', 'H20 rate', 'false exclusion of injected improvements']),
+    ('H = 20 的 +0.017 僅 20% 被顯著性檢定偵測；注入使平均 ΔIC 達到任一界限的六格（H = 5 與 20）皆未被錯誤排除，H = 30、60 是否會錯誤排除則未經檢驗', ['H20 ΔIC', 'H20 rate', 'horizons of injected cells reaching a bound']),
+    # The six-cell count, the zero false exclusions and the H=30/60 shortfall carry no digit in the sentence; they are asserted above.
     ('18/24 格（主規格 4/8）可排除有意義幅度的改善', ['HH Bonferroni FL', 'HH Bonferroni FL market']),
     ('同規模排列下排名 p 最小為 0.09', ['stratified ΔIC rank min']),
     ('其餘五格亦有 66%–84% 可由縮放重現', ['remaining matching lower percent', 'remaining matching upper percent']),

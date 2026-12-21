@@ -17,13 +17,13 @@
     "cols": [
       {
         "col": 1,
-        "height_mm": 958.9,
-        "slack_mm": 4.6
+        "height_mm": 899.3,
+        "slack_mm": 6.7
       },
       {
         "col": 2,
-        "height_mm": 958.9,
-        "slack_mm": 2.1
+        "height_mm": 899.3,
+        "slack_mm": 0.8
       }
     ],
     "pageOverflow": 0,
@@ -34,7 +34,7 @@
       "body": 18,
       "table": 18,
       "note": 12,
-      "figure": 11.46
+      "figure": 11.16
     }
   },
   "jpg": {
@@ -43,7 +43,7 @@
       12896
     ],
     "dpi": 300,
-    "mb": 15.1
+    "mb": 15.3
   },
   "pdf": {
     "pages": 1,
