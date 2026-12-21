@@ -91,6 +91,8 @@ svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
     const rbox = {};
     for (const r of regions) {
       let els;
+      // A region with no section (study scale) describes the whole study: it gets cards but no box or leader.
+      if (r.section === null) continue;
       if (r.section === 'hero') els = [slot.querySelector('header.hero')];
       else {
         const sec = slot.querySelector('#' + r.section);
@@ -121,7 +123,8 @@ svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 
     // Bottom band (references) below whatever extends lowest, across the full board.
     const sideLow = Math.max(posY + L.PH, ...[...document.querySelectorAll('.grp.left, .grp.right')].map(e => { const q = box(e); return q.y + q.h; }));
-    for (const el of document.querySelectorAll('.grp.bottom')) place(el, L.M, sideLow + L.BG, BW - 2 * L.M);
+    let low = sideLow;
+    for (const el of document.querySelectorAll('.grp.bottom')) { place(el, L.M, low + L.BG, BW - 2 * L.M); const q = box(el); low = q.y + q.h; }
     // Board height covers whatever extends lowest.
     const all = [...document.querySelectorAll('.grp, .topband')].map(box);
     const BH = Math.max(posY + L.PH, ...all.map(q => q.y + q.h)) + L.M;
@@ -133,6 +136,7 @@ svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
     const ns = 'http://www.w3.org/2000/svg', add = (t, a) => { const e = document.createElementNS(ns, t); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
     const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
     for (const r of regions) {
+      if (r.section === null) continue;
       const b = rbox[r.id]; if (!b) continue;
       add('rect', { x: b.x, y: b.y, width: b.w, height: b.h, rx: 2, fill: 'none', stroke: '#2169BA', 'stroke-width': .8, 'stroke-dasharray': '4 2.5' });
       const g = document.querySelector(r.side === 'top' ? '.topband' : `.grp[data-region="${r.id}"]`);

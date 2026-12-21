@@ -1,0 +1,77 @@
+{
+ "model_parts": 288,
+ "specs": 9,
+ "models": 4,
+ "industries": 2,
+ "horizons": 4,
+ "retrains": 9216,
+ "tunings": 4032,
+ "retrains_per_part": [
+  32
+ ],
+ "rows_semi_H5": 70739,
+ "rows_fin_H5": 47558,
+ "rows_all_datasets": 472333,
+ "stages": 17,
+ "main_hours": 6.4,
+ "main_models_hours": 4.4,
+ "main_gat_hours": 1.6,
+ "sweeps": {
+  "市場基準": {
+   "variants": 243,
+   "perm": 99,
+   "cperm": 99,
+   "hours": 183.0
+  },
+  "產業基準": {
+   "variants": 232,
+   "perm": 99,
+   "cperm": 99,
+   "hours": 171.1
+  },
+  "配置基準（初版）": {
+   "variants": 132,
+   "perm": 99,
+   "cperm": 0,
+   "hours": 98.5
+  },
+  "配置基準（修正版）": {
+   "variants": 232,
+   "perm": 99,
+   "cperm": 99,
+   "hours": 175.4
+  }
+ },
+ "sweep_variants": 839,
+ "placebo_draws": 396,
+ "size_stratified_draws": 297,
+ "other_variants": 146,
+ "sweep_hours": 628,
+ "bases": {
+  "市場基準": {
+   "stages": 17,
+   "hours": 6.4
+  },
+  "產業基準": {
+   "stages": 11,
+   "hours": 4.5
+  },
+  "配置基準（初版）": {
+   "stages": 11,
+   "hours": 4.5
+  },
+  "配置基準（修正版）": {
+   "stages": 11,
+   "hours": 4.5
+  }
+ },
+ "base_hours": 19.9,
+ "total_hours": 648,
+ "total_days": 27,
+ "pipeline_output_gb": 781,
+ "data_total_gb": 785,
+ "src_py_files": 97,
+ "src_py_lines": 23212,
+ "commits": 245,
+ "first_commit": "2026-07-17"
+}
