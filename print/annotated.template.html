@@ -20,6 +20,13 @@ body{margin:0}
 .card{font-family:'Noto Sans TC','Noto Sans',sans-serif;color:#1B2A4A;border-radius:2.5mm;padding:4.5mm 6mm 5mm;border:.5mm solid}
 .card.k-say,.card.k-abs{background:#EEF4FB;border-color:#A9C6EA}
 .card.k-faq{background:#FBF4E8;border-color:#E3C79A}
+.card.k-brief{background:#EEF4FB;border-color:#A9C6EA}
+/* The guide opens each group: white with a heavy rule, so it reads as a heading for the cards below it. */
+.card.k-guide{background:#FFF;border:.5mm solid #1B2A4A;border-left:3mm solid #1B2A4A}
+.card.k-guide h4{font-size:20pt}
+.card.k-ref{background:#F4F5F7;border-color:#C3C9D2}
+.card.k-ref .cid{color:#39475C}
+.card p.cite{font-size:13.5pt;line-height:1.45;color:#596579;text-align:left;margin-bottom:2.5mm}
 .card .ch{display:flex;align-items:baseline;gap:3mm;margin-bottom:1.5mm}
 .card .cid{font-size:14pt;font-weight:700;color:#2169BA}
 .card.k-faq .cid{color:#9A5A12}
@@ -28,10 +35,14 @@ body{margin:0}
 .card p{font-size:17pt;line-height:1.55;color:#2C3A50;margin:0 0 1.5mm;text-align:justify}
 .card p:last-child{margin-bottom:0}
 .card.k-abs h4{font-family:'Noto Serif TC',serif;font-size:26pt;font-weight:900}
-.card.k-abs p{font-size:18.5pt}
+.card.k-abs p{font-size:18.5pt;text-indent:2em}
+.card.k-brief h4{font-size:21pt}
+.card.k-brief p{font-size:18.5pt}
 .topband{display:grid;gap:8mm;align-items:start}
 .topband .stack{display:flex;flex-direction:column;gap:5mm}
 .topband .glabel{position:absolute;top:-16mm;left:0}
+.grp.bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm;align-items:start;padding:6mm 0 0;border-left:0;border-top:2mm solid #2169BA}
+.grp.bottom .glabel,.grp.bottom .k-guide{grid-column:1/-1}
 svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 </style>
 </head>
@@ -46,7 +57,7 @@ svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 (() => {
   const MM = 96 / 25.4;
   // Layout in mm: outer margin, side column width, gutter between cards and poster, gap above the poster, gap between groups.
-  const L = { M: 30, W: 500, G: 48, TG: 42, GG: 9, PW: 787, PH: 1092 };
+  const L = { M: 60, W: 540, G: 55, TG: 45, GG: 10, BG: 50, PW: 787, PH: 1092 };
   const regions = JSON.parse(document.getElementById('regions').textContent);
   const board = document.getElementById('board'), slot = document.getElementById('slot'), svg = document.getElementById('links');
   const px = v => v * MM;
@@ -98,6 +109,9 @@ svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
       for (const g of gs) { g.y = Math.max(g.y, prev + L.GG); prev = g.y + g.h; place(g.el, x, g.y); }
     }
 
+    // Bottom band (references) below whatever extends lowest, across the full board.
+    const sideLow = Math.max(posY + L.PH, ...[...document.querySelectorAll('.grp.left, .grp.right')].map(e => { const q = box(e); return q.y + q.h; }));
+    for (const el of document.querySelectorAll('.grp.bottom')) place(el, L.M, sideLow + L.BG, BW - 2 * L.M);
     // Board height covers whatever extends lowest.
     const all = [...document.querySelectorAll('.grp, .topband')].map(box);
     const BH = Math.max(posY + L.PH, ...all.map(q => q.y + q.h)) + L.M;
@@ -118,6 +132,9 @@ svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
       if (r.side === 'top') {
         const abs = box(document.querySelector('.card.k-abs'));
         p1 = [abs.x + abs.w / 2, abs.y + abs.h]; p2 = [abs.x + abs.w / 2, b.y];
+      } else if (r.side === 'bottom') {
+        const x = b.x + b.w / 2;
+        p1 = [x, q.y]; p2 = [x, b.y + b.h];
       } else {
         const gy = clamp(b.y + b.h / 2, q.y + 8, q.y + q.h - 8), by = clamp(q.y + q.h / 2, b.y + 4, b.y + b.h - 4);
         p1 = r.side === 'left' ? [q.x + q.w, gy] : [q.x, gy];

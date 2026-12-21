@@ -1,6 +1,6 @@
 // node scripts/export_annotated.cjs [out-dir]
 // Renders print/zenkai-v2-annotated.html to poster-v2-annotated.pdf (one page, board-sized, digital only)
-// and rasterises that PDF to poster-v2-annotated.jpg. Fails on any layout or PDF defect, and on any
+// Fails on any layout or PDF defect, and on any
 // difference between the poster copied into the board and the printed v2 poster.
 // PREVIEW=1 only writes a low-resolution preview.png and the layout report to the out-dir.
 const { chromium } = require('playwright');
@@ -11,7 +11,6 @@ const { execFileSync } = require('node:child_process');
 
 const MM = 96 / 25.4;
 const FLOOR_PT = 12;
-const DPI = 150;
 
 (async () => {
   const root = path.resolve(__dirname, '..');
@@ -70,12 +69,7 @@ const DPI = 150;
   const text = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8', maxBuffer: 64 << 20 });
   for (const s of ['研究背景與動機', '讀這張海報需要的五個詞', '結論到底是']) assert(text.includes(s), `PDF text lacks ${s}`);
 
-  const jpgPath = path.join(root, 'poster-v2-annotated.jpg');
-  execFileSync('pdftoppm', ['-r', String(DPI), '-jpeg', '-jpegopt', 'quality=88', '-singlefile', pdfPath, jpgPath.replace(/\.jpg$/, '')], { stdio: ['ignore', 'ignore', 'ignore'] });
-  const px = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', jpgPath], { encoding: 'utf8' });
-  const [pw, ph] = ['pixelWidth', 'pixelHeight'].map(k => +px.match(new RegExp(k + ':\\s+(\\d+)'))[1]);
-  assert(Math.abs(pw - m.w / 25.4 * DPI) < 3 && Math.abs(ph - m.h / 25.4 * DPI) < 3, `JPG is ${pw} x ${ph}`);
-  const report = { board_mm: [m.w, m.h], cards: m.cards, boxes: m.boxes, pdf: { pages }, jpg: { px: [pw, ph], dpi: DPI, mb: +(fs.statSync(jpgPath).size / 1e6).toFixed(1) } };
+  const report = { board_mm: [m.w, m.h], cards: m.cards, boxes: m.boxes, pdf: { pages }, mb: +(fs.statSync(pdfPath).size / 1e6).toFixed(1) };
   fs.writeFileSync(path.join(out, 'export.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
 })().catch(e => { console.error(e.message); process.exit(1); });
