@@ -136,9 +136,11 @@ svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
         const x = b.x + b.w / 2;
         p1 = [x, q.y]; p2 = [x, b.y + b.h];
       } else {
-        const gy = clamp(b.y + b.h / 2, q.y + 8, q.y + q.h - 8), by = clamp(q.y + q.h / 2, b.y + 4, b.y + b.h - 4);
+        // Card end at the group heading, poster end on the region's own badge: ending anywhere along the box edge
+        // put the dot beside the next region's badge, so the leader read as pointing at the wrong section.
+        const lq = box(g.querySelector('.glabel')), gy = lq.y + lq.h / 2;
         p1 = r.side === 'left' ? [q.x + q.w, gy] : [q.x, gy];
-        p2 = r.side === 'left' ? [b.x, by] : [b.x + b.w, by];
+        p2 = r.side === 'left' ? [b.x, b.y] : [b.x + b.w, b.y];
       }
       add('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: '#2169BA', 'stroke-width': .7 });
       add('circle', { cx: p1[0], cy: p1[1], r: 1.4, fill: '#2169BA' });
