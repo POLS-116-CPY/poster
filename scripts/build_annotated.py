@@ -35,7 +35,7 @@ def main():
     t = {c['id']: c for c in top}
     parts = ['<div class="topband" data-region="A"><div class="glabel"><span class="gid">A</span>頁首：摘要與整體問答</div>',
              '<div class="stack">' + card(t['A2']) + '</div>', '<div class="stack">' + card(t['A0']) + card(t['A1']) + '</div>',
-             '<div class="stack">' + card(t['A3']) + card(t['A4']) + '</div></div>']
+             '<div class="stack pair">' + card(t['A3']) + card(t['A4']) + '</div></div>']
     for r in regions:
         if r['side'] == 'top' or not by_region[r['id']]:
             continue

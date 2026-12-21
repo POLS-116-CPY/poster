@@ -11,7 +11,7 @@
   --ink:#1B2A4A;--ink-2:#39475C;--ink-3:#596579;--accent:#2169BA;--neg:#B23830;--trackb:#1F6F72;--border:#B8BEC7;--grid:#D5DAE0;--vbg:#FDF6F3;--pbg:#F0F7ED}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans',sans-serif;-webkit-font-smoothing:antialiased}
-.page{width:787mm;height:1092mm;padding:14mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6mm;overflow:hidden}
+.page{width:787mm;height:1092mm;padding:14mm;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:6mm;overflow:hidden}
 .hero{background:var(--hero-bg);color:var(--hero-ink);padding:8mm 12mm;display:flex;flex-direction:column;gap:2mm}
 .hero h1{font-family:'Noto Serif TC',serif;font-weight:900;font-size:58pt;line-height:1.18;letter-spacing:.01em}
 .hero .subtitle{font-size:32pt;font-weight:400}
@@ -37,8 +37,9 @@ html,body{background:#FFF;color:var(--ink);font-family:'Noto Sans TC','Noto Sans
 /* Chinese prose paragraphs open with a two-character indent; notes, glossary entries, tables and lists do not. */
 .c p{text-indent:2em}
 .c p.note,.c .gloss p{text-indent:0}
-/* The conclusion is set larger than the body, using the room the right column has. */
-#conclusion p{font-size:23.5pt}
+/* The full-width reference band took the room the right column had, so its prose runs a point under the body
+   size and the conclusion no longer sits above it; still above the 18 pt floor. */
+#results p,#discussion p,#conclusion p{font-size:21pt}
 .c p.rq-main{text-indent:0}
 .c ul.rq{list-style:none;margin-left:0}
 .c ul.rq li{color:var(--ink-2)}
@@ -72,7 +73,9 @@ th{color:var(--ink);font-weight:400;border-bottom:.6mm solid var(--border)}
 .c .gloss p{font-size:16pt;line-height:1.4;margin-bottom:1mm}
 /* Glossary terms are the one place outside headings that stays bold. */
 .gloss b{color:var(--ink);font-weight:700}
-.references{list-style:none;columns:2;column-gap:8mm}
+.references{list-style:none;columns:4;column-gap:8mm}
+#references{padding-top:2mm}
+#references h2{margin-bottom:1.5mm}
 .c .references li{break-inside:avoid;font-size:12pt;line-height:1.4;margin:0 0 1.2mm 6mm;text-indent:-6mm;overflow-wrap:anywhere;hyphens:auto}
 footer{display:flex;justify-content:flex-end;align-items:end;font-size:13pt;color:var(--ink-3);border-top:.4mm solid var(--border);padding-top:2.5mm}
 /* v2: three key numbers under the title, so the result is read before any section. */
@@ -91,9 +94,13 @@ td.v-no{background:#F6DCD8}td.v-cant{background:#F8E6CC}td.v-skip{background:#E8
 td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 /* A rule between the two industries in the ΔIC table. */
 #delta-table tbody tr:nth-child(5) td{border-top:.7mm solid var(--border)}
-.wide{margin:2mm auto;width:82%}
-.side.s58{grid-template-columns:58% minmax(0,1fr)}
-.side.s50{grid-template-columns:56% minmax(0,1fr)}
+.wide{margin:2mm auto;width:76%}
+.side.s58{grid-template-columns:46% minmax(0,1fr)}
+/* The equivalence chart runs narrower here than in the web edition, so its 11-unit labels are enlarged to stay above
+   the 11 pt figure floor; done in this template so index.html and the v1 poster keep the original sizes. */
+#equivalence-chart text[font-size="11"]{font-size:13.5px}
+#equivalence-chart text[font-size="12"]{font-size:13.5px}
+.side.s50{grid-template-columns:48% minmax(0,1fr)}
 .side.s80{grid-template-columns:80% minmax(0,1fr);gap:4mm;align-items:center}
 /* The caption beside the example figure is a few characters wide; justifying it would scatter the words. */
 .side.s80 .note{text-align:left}
@@ -130,7 +137,7 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <figure class="wide"><!--@svg:aria-label="Research design flowchart--></figure>
 <p>計畫書於取得結果前即指定 Ridge 迴歸為裁定模型，並訂定五項命題的裁定規則；XGBoost 為非線性參照（Chen &amp; Guestrin, 2016），LightGBM 與 CatBoost 為計畫書外的補充。模型逐季擴張訓練窗口並重新訓練，訓練集排除報酬尚未實現的標籤，交叉驗證另以 2<i>H</i> 個日曆日隔離；持股依揭露期限落後一季使用。樣本為至少兩檔 ETF 持有且流動性合格的股票：半導體業訓練期平均 22.1 檔、評估期平均 36.4 檔，金融保險業每季 22–26 檔，故每個交易日納入排序的股票有限；持股取自 MOPS（涵蓋 76 檔 ETF），股價與報酬取自臺灣經濟新報（TEJ）。</p>
 <h3>（二）去偏與網路建構</h3>
-<p>去偏是將各 ETF 對某股的持股權重減去基準權重，僅保留超配或低配的部分，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。此處的去偏僅指減去指定的基準權重，偏離仍可能包含編製規則與共同低配等成分。主規格以市場市值權重為基準，產業基準與配置基準為事後的敏感度分析；產業基準 <i>c</i> 為股票在產業內的市值比，配置基準 <i>a</i>·<i>c</i> 再乘以 ETF 對該產業的配置比重 <i>a</i>。</p>
+<p>去偏是將各 ETF 對某股的持股權重 <i>B</i> 減去基準權重，僅保留超配或低配的部分，再以兩檔股票偏離方向的一致程度（餘弦相似度）建立連結。此處的去偏僅指減去指定的基準權重，偏離仍可能包含編製規則與共同低配等成分。主規格以市場市值權重 <i>w</i><sup>mkt</sup>（股票市值占全市場的比重）為基準，產業基準與配置基準為事後的敏感度分析；產業基準 <i>c</i> 為股票在產業內的市值比，配置基準 <i>a</i>·<i>c</i> 再乘以 ETF 對該產業的配置比重 <i>a</i>。</p>
 <div class="side s80"><figure><!--@svg:network-chart--></figure><div class="note">此圖以 0050、0053、0056 三檔 ETF 的 2023Q4 實際持股說明三種基準的差異，並非模型估計結果。</div></div>
 <p>基準的選擇會實質改變網路，台積電與聯發科在三種基準下依序呈弱正、強正與負相似：市場基準下，0056 未持有台積電，僅弱正相似；產業基準下，各 ETF 產業總權重 <i>a</i> 皆小於 1，兩股皆低配而相似，反映基準而非選股；配置基準下，0053、0056 在產業內低配台積電、超配聯發科，呈負相似。</p>
 <p>軌道 A 為每檔股票保留相似度最高的鄰居（至多 30 檔），軌道 B 以因子殘差相關挑選鄰居（52 週）；再由鄰居計算加權的報酬、波動與流動性，以及鄰居集中度與網路中心性等，兩軌合計 24 個候選網路特徵，皆事前指定，每季刪除共線者後 M1 合計約 42 個特徵。</p>
@@ -138,17 +145,6 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <p>每個交易日，將同一產業股票的預測名次與其後實際報酬的名次比較，兩者的 Spearman 等級相關即資訊係數（IC）；ΔIC = IC(M1) − IC(M0) 為網路帶來的增量排序資訊。P1 的事前裁定判準為合併樣本外 <i>R</i>²（M1 相對 M0 減少的預測誤差平方比例，同時反映擇時與選股）、平均 IC 與 Clark–West 檢定（Clark &amp; West, 2007）；由於合併 <i>R</i>² 可能在選股未改善時上升，本研究另以 ΔIC 為事後補充判準。排列安慰劑將股票與網路特徵的對應隨機排列 99 次，檢驗效果是否來自真實連結，排名 <i>p</i> 即安慰劑結果不劣於真實結果的比例（含真實結果）；等效界限 <i>δ</i><sub><i>H</i></sub> 依主動管理基本定律推得（Grinold, 1989），屬情境假設而非精確的經濟門檻，其計算方式見第三節（三）。</p>
 </section>
 
-<section class="c" id="references">
-<h2 style="font-size:24pt">主要參考文獻</h2>
-<ul class="references" lang="en">
-<li>Anton, M., &amp; Polk, C. (2014). Connected stocks. <em>Journal of Finance</em>, <em>69</em>(3), <span class="nw">1099–1127</span>.</li>
-<li>Clark, T. E., &amp; West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. <em>Journal of Econometrics</em>, <em>138</em>(1), 291–311.</li>
-<li>Da, Z., &amp; Shive, S. (2018). Exchange traded funds and asset return correlations. <em>European Financial Management</em>, <em>24</em>(1), 136–168.</li>
-<li>Grinold, R. C. (1989). The fundamental law of active management. <em>Journal of Portfolio Management</em>, <em>15</em>(3), 30–37.</li>
-<li>Jiang, H., Verbeek, M., &amp; Wang, Y. (2014). Information content when mutual funds deviate from benchmarks. <em>Management Science</em>, <em>60</em>(8), 2038–2053.</li>
-<li>Ying, J. (2024). Gradual information diffusion across commonly owned firms. <em>Journal of Financial Economics</em>, <em>156</em>, Article 103852.</li>
-</ul>
-</section>
 </div>
 
 <div class="col">
@@ -157,7 +153,7 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <h3>（一）增量排序資訊之點估計均為負</h3>
 <p class="lead">加入網路後，Ridge 的 ΔIC 在 24 格皆為負（基準 × 產業 × 期距的每一種組合為一格）。以市場基準為例，半導體業的 IC 比 M0 低四分之一至四分之三（26%–74%），金融保險業約低一成（8%–14%）。</p>
 <!--@table:delta-table|heat-->
-<div class="note">顏色越深表示 ΔIC 的點估計越負；<i>B</i> 為 ETF 持股比重，<i>w</i><sup>mkt</sup>、<i>c</i> 與 <i>a</i>·<i>c</i> 為三種基準權重。單尾 <i>p</i> 採 Newey–West 標準誤，落後期數為 <i>H</i> − 1（Newey &amp; West, 1987）。</div>
+<div class="note">顏色越深表示 ΔIC 的點估計越負；欄名中的符號定義見第二節（二）。單尾 <i>p</i> 採 Newey–West 標準誤，落後期數為 <i>H</i> − 1（Newey &amp; West, 1987）。</div>
 <p>下降本身不足以證明網路無用：排列後的網路，ΔIC 中位數亦為負，因此比較對象應是排列分布而非零。真實網路未顯著優於排列後的網路，最佳的一格亦然（表末列，排名 <i>p</i> 最小為 0.08）。</p>
 <h3>（二）研究命題的正式裁定</h3>
 <table class="st">
@@ -176,9 +172,11 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <p>未達顯著不等於改善不存在；若 ΔIC 的單尾信賴上界低於等效界限 <i>δ</i><sub><i>H</i></sub>，即可排除該幅度的改善。採較保守的 Hansen–Hodrick 標準誤並作 Bonferroni 校正（每種基準八格為一族）後，四分之三的格可排除（18/24；採 Newey–West 標準誤時為 23/24）；但主規格（市場基準）僅半數可排除（4/8），即半導體 <span class="nw"><i>H</i> = 5</span>、20、30 與金融保險 <span class="nw"><i>H</i> = 5</span>，且部分是因 ΔIC 點估計本身為負。</p>
 
 <p>無法排除的六格為三種基準的半導體 <span class="nw"><i>H</i> = 60</span>，及市場基準的金融保險 <span class="nw"><i>H</i> = 20</span>、30 與 60。這六格的 ΔIC 皆為負，但上界越過界限。</p>
-<p><i>δ</i><sub><i>H</i></sub> 為每 <i>H</i> 日再平衡、每次對約 30 檔股票排序時，使年化資訊比率增加 0.25 所需的 IC（<span class="nw"><i>δ</i><sub><i>H</i></sub> = 0.25/√(30·252/<i>H</i>)</span>）。</p>
-<p>注入訊號時，<span class="nw"><i>H</i> = 20</span> 的 +0.017 僅 20% 被顯著性檢定偵測，但誤判為已排除的比例為 0。</p>
+
+<p><i>δ</i><sub><i>H</i></sub> 為每 <i>H</i> 日再平衡、每次對約 30 檔股票排序時，使年化資訊比率增加 0.25 所需的 IC（<span class="nw"><i>δ</i><sub><i>H</i></sub> = 0.25/√(30·252/<i>H</i>)</span>）。圖中點線為固定的 0.01 界限，取自圖網路股票排序研究視為有意義改善的下端（Xu et al., 2021; Li et al., 2024）。</p>
 </div></div>
+<p>注入訊號時，<span class="nw"><i>H</i> = 20</span> 的 +0.017 僅 20% 被顯著性檢定偵測；注入使平均 ΔIC 達到任一界限的六格（<span class="nw"><i>H</i> = 5</span> 與 20）皆未被錯誤排除，<span class="nw"><i>H</i> = 30</span>、60 是否會錯誤排除則未經檢驗。</p>
+
 <h3>（四）安慰劑與穩健性</h3>
 <p>同規模三分位內排列、單一軌道、十一種事後變體或固定股票母體下，結論不變（同規模排列下排名 <i>p</i> 最小為 0.09）；唯一 ΔIC 為正者為市場基準僅用軌道 A 的金融保險業，亦不顯著（ΔIC 為 +0.0016 至 +0.0039，單尾 <span class="nw"><i>p</i> = 0.26–0.43</span>）。扣除成本後亦無改善（<span class="nw"><i>H</i> = 20</span> 的 16 個多空投資組合中，淨夏普比率為正者 M1 為 0 個、M0 為 1 個）。</p>
 </section>
@@ -188,8 +186,10 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 <div class="side s50"><figure><!--@file:quadrant-chart.svg--></figure><div>
 <p>樹模型的合併 <i>R</i>² 多為正，並不代表網路改善了選股。市場基準下三種樹模型的 24 格中，合併 <i>R</i>² 為正者有 18 格，但其中 16 格的 ΔIC 為負；僅將 M0 的預測縮放至 M1 的離散程度（名次不變），即可重現或超越這 18 格中 13 格的增益，其餘五格亦有 66%–84% 可由縮放重現。可見這些增益多來自預測的尺度而非排序；合併 <i>R</i>² 兼含擇時與選股，故本研究以 ΔIC 衡量增量。Ridge（空心圓）則兩項皆負。</p>
 
+
 <p>網路無效的可能原因包括連結只反映編製規則、資訊在持股揭露時已反映於價格（Jiang et al., 2014）、季度且落後的持股難以反映日頻資金進出，或可排序的股票過少。改以排序標籤重新訓練，ΔIC 仍全為負。本研究的限制包括：偏離混合編製規則與追蹤誤差，ΔIC 與等效界限皆為事後判準。</p>
 </div></div>
+
 </section>
 
 <section class="c" id="conclusion">
@@ -200,6 +200,22 @@ td.v-no,td.v-cant,td.v-skip{color:var(--ink);white-space:nowrap}
 
 </div>
 </main>
+
+<section class="c" id="references">
+<h2 style="font-size:24pt">參考文獻</h2>
+<ul class="references" lang="en">
+<li>Anton, M., &amp; Polk, C. (2014). Connected stocks. <em>Journal of Finance</em>, <em>69</em>(3), <span class="nw">1099–1127</span>.</li>
+<li>Chen, T., &amp; Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em> (pp. 785–794).</li>
+<li>Clark, T. E., &amp; West, K. D. (2007). Approximately normal tests for equal predictive accuracy in nested models. <em>Journal of Econometrics</em>, <em>138</em>(1), 291–311.</li>
+<li>Da, Z., &amp; Shive, S. (2018). Exchange traded funds and asset return correlations. <em>European Financial Management</em>, <em>24</em>(1), 136–168.</li>
+<li>Grinold, R. C. (1989). The fundamental law of active management. <em>Journal of Portfolio Management</em>, <em>15</em>(3), 30–37.</li>
+<li>Jiang, H., Verbeek, M., &amp; Wang, Y. (2014). Information content when mutual funds deviate from benchmarks. <em>Management Science</em>, <em>60</em>(8), 2038–2053.</li>
+<li>Li, T., Liu, Z., Shen, Y., Wang, X., Chen, H., &amp; Huang, S. (2024). MASTER: Market-guided stock transformer for stock price forecasting. In <em>Proceedings of the AAAI Conference on Artificial Intelligence</em> (Vol. 38).</li>
+<li>Newey, W. K., &amp; West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. <em>Econometrica</em>, <em>55</em>(3), 703–708.</li>
+<li>Xu, W., Liu, W., Wang, L., Xia, Y., Bian, J., Yin, J., &amp; Liu, T.-Y. (2021). <em>HIST: A graph-based framework for stock trend forecasting via mining concept-oriented shared information</em> (arXiv:2110.13716).</li>
+<li>Ying, J. (2024). Gradual information diffusion across commonly owned firms. <em>Journal of Financial Economics</em>, <em>156</em>, Article 103852.</li>
+</ul>
+</section>
 
 <footer><span>© 2026 黃晨瑋、鐘珮甄、黃苡晴　All rights reserved.｜國立臺灣師範大學 學習科學學士學位學程 116 級畢業專題</span></footer>
 </div></body>

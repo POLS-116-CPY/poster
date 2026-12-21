@@ -13,7 +13,10 @@ body{margin:0}
 .slot{position:absolute}
 .slot .page{box-shadow:0 0 0 .5mm #C9CED6}
 .grp,.topband{position:absolute;box-sizing:border-box}
-.grp{display:flex;flex-direction:column;gap:5mm;padding:0 0 0 6mm;border-left:2mm solid #2169BA}
+/* Side groups flow in two columns: one column the width of the band ran about 85 characters a line. */
+.grp{display:block;columns:2;column-gap:8mm;padding:0 0 0 6mm;border-left:2mm solid #2169BA}
+.grp .card{break-inside:avoid;margin-bottom:5mm}
+.grp .glabel{column-span:all;margin-bottom:5mm}
 .grp.right{padding:0 6mm 0 0;border-left:0;border-right:2mm solid #2169BA}
 .glabel{font-family:'Noto Sans TC',sans-serif;font-size:19pt;font-weight:700;color:#1B2A4A;display:flex;align-items:center;gap:3mm;line-height:1.2}
 .gid{display:inline-flex;align-items:center;justify-content:center;width:11mm;height:11mm;border-radius:50%;background:#2169BA;color:#FFF;font-size:17pt;font-weight:700;flex:none}
@@ -40,9 +43,15 @@ body{margin:0}
 .card.k-brief p{font-size:18.5pt}
 .topband{display:grid;gap:8mm;align-items:start}
 .topband .stack{display:flex;flex-direction:column;gap:5mm}
+/* The abstract column is as wide as the poster; set its text in two columns, and the two FAQ cards side by side. */
+.topband .card.k-abs p,.topband .card.k-brief p,#card-A2{columns:2;column-gap:8mm}
+#card-A2 h4,#card-A2 .ch{column-span:all}
+.topband .stack.pair{display:grid;grid-template-columns:1fr 1fr;gap:5mm;align-items:start}
 .topband .glabel{position:absolute;top:-16mm;left:0}
-.grp.bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6mm;align-items:start;padding:6mm 0 0;border-left:0;border-top:2mm solid #2169BA}
-.grp.bottom .glabel,.grp.bottom .k-guide{grid-column:1/-1}
+.grp.bottom{display:grid;columns:auto;grid-template-columns:repeat(6,minmax(0,1fr));gap:6mm;align-items:start;padding:6mm 0 0;border-left:0;border-top:2mm solid #2169BA}
+.grp.bottom .card{margin-bottom:0}
+.grp.bottom .glabel{grid-column:1/-1;margin-bottom:0}
+/* Twelve cards in six columns fill two rows exactly; a wider guide card left one card alone on a third. */
 svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 </style>
 </head>
