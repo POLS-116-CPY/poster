@@ -13,6 +13,8 @@ import json
 import re
 import sys
 
+import subprocess
+
 import scale_facts
 from pathlib import Path
 
@@ -50,8 +52,11 @@ def section(lines, prefix):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--research-root', required=True, type=Path)
+    # The annotated board cites the thesis as it stood when the poster was printed; see verify_evidence.py.
+    ap.add_argument('--paper-rev', default='522e4b3f4e24c35c8834beed3261cc2bda9abf6e')
     a = ap.parse_args()
-    paper = (a.research_root / 'docs/paper/paper.md').read_text(encoding='utf-8').splitlines()
+    paper = subprocess.run(['git', '-C', str(a.research_root), 'show', f'{a.paper_rev}:docs/paper/paper.md'],
+                           capture_output=True, check=True).stdout.decode('utf-8').splitlines()
     proposal = (a.research_root / 'docs/proposal/Research_Proposal_v2_中文版_潤稿版.md').read_text(encoding='utf-8').splitlines()
     poster_html = (ROOT / 'print/zenkai-v2.html').read_text(encoding='utf-8')
     body = poster_html[poster_html.index('<body'):]
@@ -59,7 +64,7 @@ def main():
     years = tokens(section(paper, '## 參考文獻'))
     # The scale cards cite numbers the thesis does not print; they pass only against a fresh measurement.
     scale_text = (ROOT / 'print/scale_facts.json').read_text(encoding='utf-8')
-    assert json.loads(scale_text) == scale_facts.compute(a.research_root), 'print/scale_facts.json is stale: run scripts/scale_facts.py --write'
+    assert json.loads(scale_text) == scale_facts.compute(a.research_root, a.paper_rev), 'print/scale_facts.json is stale: run scripts/scale_facts.py --write'
     scale = tokens(scale_text)
 
     data = json.loads((ROOT / 'print/annotations.json').read_text(encoding='utf-8'))
