@@ -42,7 +42,7 @@ def tree_bytes(p):
     return total
 
 
-def compute(rr):
+def compute(rr, rev=None):
     data = rr / 'data'
     fit = json.loads((rr / 'results/09_models/fit_log.json').read_text())['parts']
     assert len({p['part'] for p in fit}) == len(fit), 'fit_log parts not unique'
@@ -77,9 +77,16 @@ def compute(rr):
     dirs = [data / d for d in list(BASES.values()) + list(SWEEPS.values())]
     out_b = sum(tree_bytes(d) for d in dirs)
     all_b = tree_bytes(data)
-    py = [p for p in (rr / 'src').rglob('*.py') if '__pycache__' not in p.parts]
-    lines = sum(len(p.read_text(encoding='utf-8').splitlines()) for p in py)
     git = lambda *a: subprocess.run(['git', '-C', str(rr), *a], capture_output=True, text=True, check=True).stdout.strip()
+    # Code size and commit count are read at `rev` when one is given: the cards quote the repository as it
+    # stood when the poster was printed, and a live count would go stale with every later commit.
+    head = rev or 'HEAD'
+    if rev:
+        py = [f for f in git('ls-tree', '-r', '--name-only', rev, '--', 'src').splitlines() if f.endswith('.py')]
+        lines = sum(len(git('show', f'{rev}:{f}').splitlines()) for f in py)
+    else:
+        py = [p for p in (rr / 'src').rglob('*.py') if '__pycache__' not in p.parts]
+        lines = sum(len(p.read_text(encoding='utf-8').splitlines()) for p in py)
     total_h = (sweep_s + base_s) / 3600
     return {
         'model_parts': len(fit), 'specs': len(specs), 'models': len(models),
@@ -99,8 +106,8 @@ def compute(rr):
         'total_hours': round(total_h), 'total_days': round(total_h / 24),
         'pipeline_output_gb': round(out_b / 1e9), 'data_total_gb': round(all_b / 1e9),
         'src_py_files': len(py), 'src_py_lines': lines,
-        'commits': int(git('rev-list', '--count', 'HEAD')),
-        'first_commit': git('log', '--reverse', '--format=%ad', '--date=short').splitlines()[0],
+        'commits': int(git('rev-list', '--count', head)),
+        'first_commit': git('log', '--reverse', '--format=%ad', '--date=short', head).splitlines()[0],
     }
 
 
@@ -108,8 +115,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--research-root', required=True, type=Path)
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--rev', help='research-repo revision at which to count code and commits (default: the working tree)')
     a = ap.parse_args()
-    f = compute(a.research_root)
+    f = compute(a.research_root, a.rev)
     if a.write:
         OUT.write_text(json.dumps(f, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     print(json.dumps(f, ensure_ascii=False, indent=1))

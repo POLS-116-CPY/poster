@@ -18,6 +18,10 @@ from bs4 import BeautifulSoup
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--research-root', type=Path, required=True)
 parser.add_argument('--out', default='review/issue-28', help='review folder that receives evidence.json')
+# The poster was printed and presented against this revision of the thesis. The thesis text keeps being
+# reworded afterwards, so the literals asserted below are read from the pinned revision; a live read would
+# fail on every rewording without the poster having changed. Exports (results/, docs/findings/) stay live.
+parser.add_argument('--paper-rev', default='522e4b3f4e24c35c8834beed3261cc2bda9abf6e', help='research-repo revision of docs/paper/paper.md to check against')
 args = parser.parse_args()
 root = args.research_root.resolve()
 poster = Path(__file__).resolve().parents[1]
@@ -28,7 +32,10 @@ checks = []
 
 def read(path):
     assert path.startswith(('results/', 'docs/findings/', 'docs/paper/')), path
-    text = (root / path).read_text(encoding='utf-8-sig')
+    if path == 'docs/paper/paper.md':
+        text = subprocess.run(['git', '-C', str(root), 'show', f'{args.paper_rev}:{path}'], capture_output=True, check=True).stdout.decode('utf-8-sig')
+    else:
+        text = (root / path).read_text(encoding='utf-8-sig')
     sources[path] = hashlib.sha256(text.replace('\r\n', '\n').encode()).hexdigest()
     return text
 
